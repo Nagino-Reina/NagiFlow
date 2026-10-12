@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "RevisionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "title": "RevisionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "segment": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "voice": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "origin_occurrence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "segment",
+    "voice"
+  ],
+  "title": "SubmitGeneration",
+  "type": "object"
+}

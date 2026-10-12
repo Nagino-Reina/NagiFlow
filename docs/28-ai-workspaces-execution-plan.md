@@ -2,7 +2,7 @@
 
 建立日期：2026-10-12。用途：讓後續 session 按可驗收的階段，實作編輯、模型、素材三個工作區，以及自身聲音旁白的製作往返流程。
 
-本檔是執行計劃，依使用者的計劃檔偏好使用繁體中文。產品規格、程式、註解與實作證據文件沿用專案英文慣例。本計劃尚未執行，不代表 AI 生成、模型訓練或完整 D1 已完成。
+本檔是執行計劃，依使用者的計劃檔偏好使用繁體中文。產品規格、程式、註解與實作證據文件沿用專案英文慣例。2026-10-12 已完成 Session 1 的有界驗收，見[實作紀錄](d1/2026-10-12-narration-contracts.md)；其餘階段尚未執行，不代表 AI 生成、模型訓練或完整 D1 已完成。
 
 ## 1. 目標與本輪範圍
 
@@ -67,6 +67,8 @@
 主要檔案範圍：`d1/nagiflow_d1/contracts/`、`d1/contracts/`、`d1/tests/`、NF-05/27 的對應增補與當次實作紀錄。此階段不改使用者 workspace、不安裝模型、不啟動付費生成。
 
 完成條件：schemas 能再生成且一致；測試涵蓋錯誤角色／輸出、缺參考、來源修訂衝突、過時結果與兩個測試實作替換；明確記錄持久化版本規則與引擎檢查結果。下一階段依已完成契約實作，不留下待選產品方向。
+
+2026-10-12 驗收紀錄：[narration v1 契約](../d1/contracts/narration-v1.md)、可再生成 schemas、正反例、獨立測試實作與只讀引擎盤點已完成。公開操作仍標示為未實作；schema 3 持久化與 CLI/MCP 實際 transport 屬於 Session 2。尚未建立可驗收的真實自身聲音路徑，前置條件與實際檢查結果見[當次紀錄](d1/2026-10-12-narration-contracts.md)。本次未進入 Session 2。
 
 ## 5. Session 2：持久化核心與命令
 
@@ -174,4 +176,4 @@ QML、source/package 及 native proof 沿用 [studio 紀錄](d1/2026-10-07-studi
 
 下一個 session 可以直接使用以下任務描述：
 
-> 請依 `docs/28-ai-workspaces-execution-plan.md` 從 Session 1 開始執行。先確認 `AGENT.md`、交接文件與現有差異，完成自身聲音旁白流程的最小契約、正反例、兩個測試實作及引擎只讀檢查。通過驗收後更新交接紀錄；不要直接跳到介面或模型訓練實作，也不要改動既有審閱 workspace。
+> 請依 `docs/28-ai-workspaces-execution-plan.md` 從 Session 2 開始執行。先確認 `AGENT.md`、交接文件、Session 1 實作紀錄與現有差異，依 narration v1 契約建立新的 schema 3 測試 workspace、單一 writer 持久化／命令、候選工作生命週期與 CLI/MCP 實際 transport 驗證。保留既有 schema 2 審閱 workspace；不要直接跳到介面、模型下載或訓練。未完成 Session 2 驗收時留在該階段，並記錄剩餘工作。

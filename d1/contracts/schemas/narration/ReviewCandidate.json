@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected",
+        "issues"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "issues": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Issues",
+      "type": "array"
+    },
+    "expected_review_revision": {
+      "minimum": 0,
+      "title": "Expected Review Revision",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "verdict",
+    "expected_review_revision"
+  ],
+  "title": "ReviewCandidate",
+  "type": "object"
+}

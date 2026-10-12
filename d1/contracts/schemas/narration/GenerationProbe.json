@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "RevisionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "title": "RevisionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ready": {
+      "title": "Ready",
+      "type": "boolean"
+    },
+    "reference_conditioned": {
+      "title": "Reference Conditioned",
+      "type": "boolean"
+    },
+    "parameter_schemas": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RevisionRef"
+      },
+      "title": "Parameter Schemas",
+      "type": "array"
+    },
+    "cancellation": {
+      "default": "unsupported",
+      "enum": [
+        "unsupported",
+        "scoped"
+      ],
+      "title": "Cancellation",
+      "type": "string"
+    },
+    "reconciliation": {
+      "default": "unsupported",
+      "enum": [
+        "attempt_lookup",
+        "unsupported"
+      ],
+      "title": "Reconciliation",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ready",
+    "reference_conditioned"
+  ],
+  "title": "GenerationProbe",
+  "type": "object"
+}

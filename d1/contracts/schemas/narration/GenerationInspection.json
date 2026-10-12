@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "GenerationSubmission": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "provider_submission_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Provider Submission Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "input_sha256",
+        "provider_submission_id"
+      ],
+      "title": "GenerationSubmission",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "submission": {
+      "$ref": "#/$defs/GenerationSubmission"
+    },
+    "state": {
+      "enum": [
+        "queued",
+        "running",
+        "collecting",
+        "succeeded",
+        "failed",
+        "unknown",
+        "cancelled"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "reason": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "submission",
+    "state"
+  ],
+  "title": "GenerationInspection",
+  "type": "object"
+}

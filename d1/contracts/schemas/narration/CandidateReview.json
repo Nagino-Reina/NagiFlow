@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "RevisionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "title": "RevisionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "review": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "candidate_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected",
+        "issues"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "issues": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Issues",
+      "type": "array"
+    },
+    "quality_authority": {
+      "enum": [
+        "human",
+        "automated_check"
+      ],
+      "title": "Quality Authority",
+      "type": "string"
+    }
+  },
+  "required": [
+    "review",
+    "candidate_id",
+    "verdict",
+    "quality_authority"
+  ],
+  "title": "CandidateReview",
+  "type": "object"
+}

@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "RevisionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "title": "RevisionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "segment": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "script": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "source_start": {
+      "minimum": 0,
+      "title": "Source Start",
+      "type": "integer"
+    },
+    "source_end": {
+      "minimum": 1,
+      "title": "Source End",
+      "type": "integer"
+    },
+    "source_text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Source Text",
+      "type": "string"
+    },
+    "spoken_text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Spoken Text",
+      "type": "string"
+    },
+    "display_text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Display Text",
+      "type": "string"
+    },
+    "language": {
+      "maxLength": 40,
+      "minLength": 2,
+      "title": "Language",
+      "type": "string"
+    },
+    "direction": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Direction",
+      "type": "string"
+    },
+    "pronunciation_revision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "segment",
+    "script",
+    "source_start",
+    "source_end",
+    "source_text",
+    "spoken_text",
+    "display_text",
+    "language"
+  ],
+  "title": "SegmentRevision",
+  "type": "object"
+}

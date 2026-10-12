@@ -1,0 +1,77 @@
+{
+  "$defs": {
+    "OperationDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Operation",
+          "type": "string"
+        },
+        "input_model": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Input Model",
+          "type": "string"
+        },
+        "output_model": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Output Model",
+          "type": "string"
+        },
+        "effect": {
+          "enum": [
+            "query",
+            "metadata",
+            "job",
+            "plan"
+          ],
+          "title": "Effect",
+          "type": "string"
+        },
+        "permission": {
+          "enum": [
+            "project.read",
+            "project.edit",
+            "generation.submit",
+            "quality.review"
+          ],
+          "title": "Permission",
+          "type": "string"
+        },
+        "project_revision": {
+          "enum": [
+            "read",
+            "check",
+            "advance"
+          ],
+          "title": "Project Revision",
+          "type": "string"
+        },
+        "implemented": {
+          "const": false,
+          "default": false,
+          "title": "Implemented",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "operation",
+        "input_model",
+        "output_model",
+        "effect",
+        "permission",
+        "project_revision"
+      ],
+      "title": "OperationDescriptor",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/OperationDescriptor"
+  },
+  "title": "NarrationOperationCatalogue",
+  "type": "array"
+}

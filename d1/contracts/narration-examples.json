@@ -1,0 +1,2024 @@
+[
+  {
+    "name": "ScriptRevision",
+    "model": "ScriptRevision",
+    "valid": true,
+    "value": {
+      "script": {
+        "id": "script_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "source_text": "2026 ocean.",
+      "segments": [
+        {
+          "segment": {
+            "segment": {
+              "id": "segment_fixture",
+              "revision": 1
+            },
+            "script": {
+              "id": "script_fixture",
+              "revision": 1
+            },
+            "source_start": 0,
+            "source_end": 11,
+            "source_text": "2026 ocean.",
+            "spoken_text": "Twenty twenty-six ocean.",
+            "display_text": "2026 ocean.",
+            "language": "en",
+            "direction": "",
+            "pronunciation_revision": null
+          },
+          "source_start": 0,
+          "source_end": 11
+        }
+      ]
+    }
+  },
+  {
+    "name": "SegmentRevision",
+    "model": "SegmentRevision",
+    "valid": true,
+    "value": {
+      "segment": {
+        "id": "segment_fixture",
+        "revision": 1
+      },
+      "script": {
+        "id": "script_fixture",
+        "revision": 1
+      },
+      "source_start": 0,
+      "source_end": 11,
+      "source_text": "2026 ocean.",
+      "spoken_text": "Twenty twenty-six ocean.",
+      "display_text": "2026 ocean.",
+      "language": "en",
+      "direction": "",
+      "pronunciation_revision": null
+    }
+  },
+  {
+    "name": "SceneRevision",
+    "model": "SceneRevision",
+    "valid": true,
+    "value": {
+      "scene": {
+        "id": "scene_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "segments": [
+        {
+          "id": "segment_fixture",
+          "revision": 1
+        }
+      ],
+      "occurrences": [
+        {
+          "id": "clip_fixture",
+          "revision": 1
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption_fixture",
+          "revision": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "VoiceProfileRevision",
+    "model": "VoiceProfileRevision",
+    "valid": true,
+    "value": {
+      "profile": {
+        "id": "voice_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "mode": "reference_conditioned",
+      "binding": {
+        "module_id": "fixture.pulse",
+        "module_version": "1.0.0",
+        "contract_major": 1,
+        "environment_id": "test-only-no-model"
+      },
+      "model_bundle": {
+        "id": "model_fixture",
+        "revision": 1
+      },
+      "references": [
+        {
+          "role": "reference_voice",
+          "audio": {
+            "asset": {
+              "id": "reference_fixture",
+              "revision": 1
+            },
+            "project_id": "project_fixture",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sample_rate": 24000,
+            "sample_count": 2400,
+            "channels": 1
+          },
+          "samples": {
+            "start": 0,
+            "end": 2400
+          },
+          "transcript": "Synthetic test reference; no human speech.",
+          "consent_reference": "non-private-fixture"
+        }
+      ],
+      "settings": {
+        "schema_id": "fixture.speech",
+        "schema_revision": 1,
+        "parameters": [
+          {
+            "name": "tone_hz",
+            "value": 200
+          }
+        ],
+        "seed": null
+      }
+    }
+  },
+  {
+    "name": "GenerationIntent",
+    "model": "GenerationIntent",
+    "valid": true,
+    "value": {
+      "narration_contract_version": 1,
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "project_revision": 2,
+      "intent_id": "intent_fixture",
+      "segment": {
+        "segment": {
+          "id": "segment_fixture",
+          "revision": 1
+        },
+        "script": {
+          "id": "script_fixture",
+          "revision": 1
+        },
+        "source_start": 0,
+        "source_end": 11,
+        "source_text": "2026 ocean.",
+        "spoken_text": "Twenty twenty-six ocean.",
+        "display_text": "2026 ocean.",
+        "language": "en",
+        "direction": "",
+        "pronunciation_revision": null
+      },
+      "voice": {
+        "profile": {
+          "id": "voice_fixture",
+          "revision": 1
+        },
+        "project_id": "project_fixture",
+        "mode": "reference_conditioned",
+        "binding": {
+          "module_id": "fixture.pulse",
+          "module_version": "1.0.0",
+          "contract_major": 1,
+          "environment_id": "test-only-no-model"
+        },
+        "model_bundle": {
+          "id": "model_fixture",
+          "revision": 1
+        },
+        "references": [
+          {
+            "role": "reference_voice",
+            "audio": {
+              "asset": {
+                "id": "reference_fixture",
+                "revision": 1
+              },
+              "project_id": "project_fixture",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sample_rate": 24000,
+              "sample_count": 2400,
+              "channels": 1
+            },
+            "samples": {
+              "start": 0,
+              "end": 2400
+            },
+            "transcript": "Synthetic test reference; no human speech.",
+            "consent_reference": "non-private-fixture"
+          }
+        ],
+        "settings": {
+          "schema_id": "fixture.speech",
+          "schema_revision": 1,
+          "parameters": [
+            {
+              "name": "tone_hz",
+              "value": 200
+            }
+          ],
+          "seed": null
+        }
+      },
+      "origin_occurrence": null
+    }
+  },
+  {
+    "name": "GenerationRequest",
+    "model": "GenerationRequest",
+    "valid": true,
+    "value": {
+      "intent": {
+        "narration_contract_version": 1,
+        "workspace_id": "workspace_fixture",
+        "project_id": "project_fixture",
+        "project_revision": 2,
+        "intent_id": "intent_fixture",
+        "segment": {
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "script": {
+            "id": "script_fixture",
+            "revision": 1
+          },
+          "source_start": 0,
+          "source_end": 11,
+          "source_text": "2026 ocean.",
+          "spoken_text": "Twenty twenty-six ocean.",
+          "display_text": "2026 ocean.",
+          "language": "en",
+          "direction": "",
+          "pronunciation_revision": null
+        },
+        "voice": {
+          "profile": {
+            "id": "voice_fixture",
+            "revision": 1
+          },
+          "project_id": "project_fixture",
+          "mode": "reference_conditioned",
+          "binding": {
+            "module_id": "fixture.pulse",
+            "module_version": "1.0.0",
+            "contract_major": 1,
+            "environment_id": "test-only-no-model"
+          },
+          "model_bundle": {
+            "id": "model_fixture",
+            "revision": 1
+          },
+          "references": [
+            {
+              "role": "reference_voice",
+              "audio": {
+                "asset": {
+                  "id": "reference_fixture",
+                  "revision": 1
+                },
+                "project_id": "project_fixture",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "sample_rate": 24000,
+                "sample_count": 2400,
+                "channels": 1
+              },
+              "samples": {
+                "start": 0,
+                "end": 2400
+              },
+              "transcript": "Synthetic test reference; no human speech.",
+              "consent_reference": "non-private-fixture"
+            }
+          ],
+          "settings": {
+            "schema_id": "fixture.speech",
+            "schema_revision": 1,
+            "parameters": [
+              {
+                "name": "tone_hz",
+                "value": 200
+              }
+            ],
+            "seed": null
+          }
+        },
+        "origin_occurrence": null
+      },
+      "job_id": "job_fixture",
+      "attempt_id": "attempt_fixture",
+      "correlation_id": "request_fixture",
+      "input_sha256": "a54323c44d137af9c3af948175a193a299a34f9d161fb252ef96823b6a90fb75"
+    }
+  },
+  {
+    "name": "GenerationSubmission",
+    "model": "GenerationSubmission",
+    "valid": true,
+    "value": {
+      "attempt_id": "attempt_fixture",
+      "input_sha256": "a54323c44d137af9c3af948175a193a299a34f9d161fb252ef96823b6a90fb75",
+      "provider_submission_id": "provider_fixture"
+    }
+  },
+  {
+    "name": "SpeechArtifact",
+    "model": "SpeechArtifact",
+    "valid": true,
+    "value": {
+      "role": "speech",
+      "media_type": "audio/wav",
+      "path": "attempt/test-only.wav",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "bytes": 4844,
+      "sample_rate": 24000,
+      "sample_count": 2400,
+      "channels": 1,
+      "sample_width": 2
+    }
+  },
+  {
+    "name": "GenerationCollection",
+    "model": "GenerationCollection",
+    "valid": true,
+    "value": {
+      "submission": {
+        "attempt_id": "attempt_fixture",
+        "input_sha256": "a54323c44d137af9c3af948175a193a299a34f9d161fb252ef96823b6a90fb75",
+        "provider_submission_id": "provider_fixture"
+      },
+      "state": "complete",
+      "output": {
+        "role": "speech",
+        "media_type": "audio/wav",
+        "path": "attempt/test-only.wav",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 4844,
+        "sample_rate": 24000,
+        "sample_count": 2400,
+        "channels": 1,
+        "sample_width": 2
+      },
+      "reason": ""
+    }
+  },
+  {
+    "name": "TakeCandidate",
+    "model": "TakeCandidate",
+    "valid": true,
+    "value": {
+      "candidate_id": "candidate_fixture",
+      "intent": {
+        "narration_contract_version": 1,
+        "workspace_id": "workspace_fixture",
+        "project_id": "project_fixture",
+        "project_revision": 2,
+        "intent_id": "intent_fixture",
+        "segment": {
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "script": {
+            "id": "script_fixture",
+            "revision": 1
+          },
+          "source_start": 0,
+          "source_end": 11,
+          "source_text": "2026 ocean.",
+          "spoken_text": "Twenty twenty-six ocean.",
+          "display_text": "2026 ocean.",
+          "language": "en",
+          "direction": "",
+          "pronunciation_revision": null
+        },
+        "voice": {
+          "profile": {
+            "id": "voice_fixture",
+            "revision": 1
+          },
+          "project_id": "project_fixture",
+          "mode": "reference_conditioned",
+          "binding": {
+            "module_id": "fixture.pulse",
+            "module_version": "1.0.0",
+            "contract_major": 1,
+            "environment_id": "test-only-no-model"
+          },
+          "model_bundle": {
+            "id": "model_fixture",
+            "revision": 1
+          },
+          "references": [
+            {
+              "role": "reference_voice",
+              "audio": {
+                "asset": {
+                  "id": "reference_fixture",
+                  "revision": 1
+                },
+                "project_id": "project_fixture",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "sample_rate": 24000,
+                "sample_count": 2400,
+                "channels": 1
+              },
+              "samples": {
+                "start": 0,
+                "end": 2400
+              },
+              "transcript": "Synthetic test reference; no human speech.",
+              "consent_reference": "non-private-fixture"
+            }
+          ],
+          "settings": {
+            "schema_id": "fixture.speech",
+            "schema_revision": 1,
+            "parameters": [
+              {
+                "name": "tone_hz",
+                "value": 200
+              }
+            ],
+            "seed": null
+          }
+        },
+        "origin_occurrence": null
+      },
+      "submission": {
+        "attempt_id": "attempt_fixture",
+        "input_sha256": "a54323c44d137af9c3af948175a193a299a34f9d161fb252ef96823b6a90fb75",
+        "provider_submission_id": "provider_fixture"
+      },
+      "job_id": "job_fixture",
+      "audio": {
+        "asset": {
+          "id": "speech_fixture",
+          "revision": 1
+        },
+        "project_id": "project_fixture",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sample_rate": 24000,
+        "sample_count": 2400,
+        "channels": 1
+      },
+      "evidence_kind": "test_only"
+    }
+  },
+  {
+    "name": "CandidateReview",
+    "model": "CandidateReview",
+    "valid": true,
+    "value": {
+      "review": {
+        "id": "review_fixture",
+        "revision": 1
+      },
+      "candidate_id": "candidate_fixture",
+      "verdict": "issues",
+      "issues": [
+        "Synthetic fixture; not human speech."
+      ],
+      "quality_authority": "automated_check"
+    }
+  },
+  {
+    "name": "SelectionRevision",
+    "model": "SelectionRevision",
+    "valid": true,
+    "value": {
+      "selection": {
+        "id": "selection_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "segment": {
+        "id": "segment_fixture",
+        "revision": 1
+      },
+      "voice": {
+        "id": "voice_fixture",
+        "revision": 1
+      },
+      "candidate_id": "candidate_fixture",
+      "previous_selection": null,
+      "policy": "draft",
+      "review": null
+    }
+  },
+  {
+    "name": "NarrationTimeline",
+    "model": "NarrationTimeline",
+    "valid": true,
+    "value": {
+      "timeline": {
+        "id": "timeline_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "fps_num": 30,
+      "fps_den": 1,
+      "duration_frames": 60,
+      "occurrences": [
+        {
+          "occurrence": {
+            "id": "clip_fixture",
+            "revision": 1
+          },
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "selection": {
+            "id": "selection_old",
+            "revision": 1
+          },
+          "audio": {
+            "asset": {
+              "id": "speech_fixture",
+              "revision": 1
+            },
+            "project_id": "project_fixture",
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "sample_rate": 24000,
+            "sample_count": 2400,
+            "channels": 1
+          },
+          "samples": {
+            "start": 0,
+            "end": 2400
+          },
+          "start_frame": 0,
+          "duration_frames": 2,
+          "scene": null
+        }
+      ],
+      "captions": [
+        {
+          "caption": {
+            "id": "caption_fixture",
+            "revision": 1
+          },
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "narration_occurrence": {
+            "id": "clip_fixture",
+            "revision": 1
+          },
+          "text": "2026 ocean.",
+          "start_frame": 0,
+          "duration_frames": 2,
+          "manual_override": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "ReplacementImpact",
+    "model": "ReplacementImpact",
+    "valid": true,
+    "value": {
+      "plan_id": "plan_fixture",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "project_revision": 3,
+      "timeline": {
+        "id": "timeline_fixture",
+        "revision": 1
+      },
+      "occurrence": {
+        "id": "clip_fixture",
+        "revision": 1
+      },
+      "previous_selection": {
+        "id": "selection_old",
+        "revision": 1
+      },
+      "candidate_id": "candidate_fixture",
+      "segment": {
+        "id": "segment_fixture",
+        "revision": 1
+      },
+      "voice": {
+        "id": "voice_fixture",
+        "revision": 1
+      },
+      "candidate_audio": {
+        "asset": {
+          "id": "speech_fixture",
+          "revision": 1
+        },
+        "project_id": "project_fixture",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sample_rate": 24000,
+        "sample_count": 2400,
+        "channels": 1
+      },
+      "expires_at_unix_ms": 2000,
+      "timing_policy": "ripple",
+      "old_duration_frames": 2,
+      "new_duration_frames": 3,
+      "duration_delta_frames": 1,
+      "speech_overflow": "none",
+      "changes": [
+        {
+          "target": {
+            "id": "clip_fixture",
+            "revision": 1
+          },
+          "kind": "narration",
+          "action": "replace",
+          "delta_frames": 0,
+          "manual_override": false
+        },
+        {
+          "target": {
+            "id": "caption_fixture",
+            "revision": 1
+          },
+          "kind": "caption",
+          "action": "resize",
+          "delta_frames": 1,
+          "manual_override": false
+        },
+        {
+          "target": {
+            "id": "independent_visual",
+            "revision": 1
+          },
+          "kind": "visual_cue",
+          "action": "preserve",
+          "delta_frames": 0,
+          "manual_override": false
+        },
+        {
+          "target": {
+            "id": "lip_fixture",
+            "revision": 1
+          },
+          "kind": "lip_sync",
+          "action": "needs_update",
+          "delta_frames": 0,
+          "manual_override": false
+        }
+      ],
+      "expected_selection": {
+        "id": "selection_old",
+        "revision": 1
+      }
+    }
+  },
+  {
+    "name": "script.inspect",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "script.inspect",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": null,
+      "idempotency_key": null,
+      "arguments": {
+        "script_id": "script_fixture"
+      }
+    }
+  },
+  {
+    "name": "script.put",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "script.put",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": "intent_fixture",
+      "arguments": {
+        "script": {
+          "script": {
+            "id": "script_fixture",
+            "revision": 1
+          },
+          "project_id": "project_fixture",
+          "source_text": "2026 ocean.",
+          "segments": [
+            {
+              "segment": {
+                "segment": {
+                  "id": "segment_fixture",
+                  "revision": 1
+                },
+                "script": {
+                  "id": "script_fixture",
+                  "revision": 1
+                },
+                "source_start": 0,
+                "source_end": 11,
+                "source_text": "2026 ocean.",
+                "spoken_text": "Twenty twenty-six ocean.",
+                "display_text": "2026 ocean.",
+                "language": "en",
+                "direction": "",
+                "pronunciation_revision": null
+              },
+              "source_start": 0,
+              "source_end": 11
+            }
+          ]
+        },
+        "expected_script_revision": 0
+      }
+    }
+  },
+  {
+    "name": "scene.inspect",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "scene.inspect",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": null,
+      "idempotency_key": null,
+      "arguments": {
+        "scene_id": "scene_fixture"
+      }
+    }
+  },
+  {
+    "name": "scene.put",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "scene.put",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": "intent_fixture",
+      "arguments": {
+        "scene": {
+          "scene": {
+            "id": "scene_fixture",
+            "revision": 1
+          },
+          "project_id": "project_fixture",
+          "segments": [
+            {
+              "id": "segment_fixture",
+              "revision": 1
+            }
+          ],
+          "occurrences": [
+            {
+              "id": "clip_fixture",
+              "revision": 1
+            }
+          ],
+          "captions": [
+            {
+              "id": "caption_fixture",
+              "revision": 1
+            }
+          ]
+        },
+        "expected_scene_revision": 0
+      }
+    }
+  },
+  {
+    "name": "voice.profile.register",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "voice.profile.register",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": "intent_fixture",
+      "arguments": {
+        "voice": {
+          "profile": {
+            "id": "voice_fixture",
+            "revision": 1
+          },
+          "project_id": "project_fixture",
+          "mode": "reference_conditioned",
+          "binding": {
+            "module_id": "fixture.pulse",
+            "module_version": "1.0.0",
+            "contract_major": 1,
+            "environment_id": "test-only-no-model"
+          },
+          "model_bundle": {
+            "id": "model_fixture",
+            "revision": 1
+          },
+          "references": [
+            {
+              "role": "reference_voice",
+              "audio": {
+                "asset": {
+                  "id": "reference_fixture",
+                  "revision": 1
+                },
+                "project_id": "project_fixture",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "sample_rate": 24000,
+                "sample_count": 2400,
+                "channels": 1
+              },
+              "samples": {
+                "start": 0,
+                "end": 2400
+              },
+              "transcript": "Synthetic test reference; no human speech.",
+              "consent_reference": "non-private-fixture"
+            }
+          ],
+          "settings": {
+            "schema_id": "fixture.speech",
+            "schema_revision": 1,
+            "parameters": [
+              {
+                "name": "tone_hz",
+                "value": 200
+              }
+            ],
+            "seed": null
+          }
+        },
+        "expected_profile_revision": 0
+      }
+    }
+  },
+  {
+    "name": "voice.profile.inspect",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "voice.profile.inspect",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": null,
+      "idempotency_key": null,
+      "arguments": {
+        "profile": {
+          "id": "voice_fixture",
+          "revision": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "generation.submit",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "generation.submit",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": "intent_fixture",
+      "arguments": {
+        "segment": {
+          "id": "segment_fixture",
+          "revision": 1
+        },
+        "voice": {
+          "id": "voice_fixture",
+          "revision": 1
+        },
+        "origin_occurrence": null
+      }
+    }
+  },
+  {
+    "name": "candidate.list",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "candidate.list",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": null,
+      "idempotency_key": null,
+      "arguments": {
+        "segment_id": "segment_fixture",
+        "cursor": null,
+        "limit": 20
+      }
+    }
+  },
+  {
+    "name": "candidate.review",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "candidate.review",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": "intent_fixture",
+      "arguments": {
+        "candidate_id": "candidate_fixture",
+        "verdict": "issues",
+        "issues": [],
+        "expected_review_revision": 0
+      }
+    }
+  },
+  {
+    "name": "selection.set",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "selection.set",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": "intent_fixture",
+      "arguments": {
+        "segment": {
+          "id": "segment_fixture",
+          "revision": 1
+        },
+        "voice": {
+          "id": "voice_fixture",
+          "revision": 1
+        },
+        "candidate_id": "candidate_fixture",
+        "expected_selection_revision": 0,
+        "policy": "draft",
+        "review": null
+      }
+    }
+  },
+  {
+    "name": "narration.replace.preview",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "narration.replace.preview",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": null,
+      "arguments": {
+        "timeline": {
+          "id": "timeline_fixture",
+          "revision": 1
+        },
+        "occurrence": {
+          "id": "clip_fixture",
+          "revision": 1
+        },
+        "candidate_id": "candidate_fixture",
+        "segment": {
+          "id": "segment_fixture",
+          "revision": 1
+        },
+        "voice": {
+          "id": "voice_fixture",
+          "revision": 1
+        },
+        "previous_selection": {
+          "id": "selection_old",
+          "revision": 1
+        },
+        "timing_policy": "ripple",
+        "speech_overflow": "none",
+        "expected_selection": {
+          "id": "selection_old",
+          "revision": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "narration.replace",
+    "model": "NarrationCommand",
+    "valid": true,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "narration.replace",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": "intent_fixture",
+      "arguments": {
+        "plan_id": "plan_fixture"
+      }
+    }
+  },
+  {
+    "name": "wrong_reference_role",
+    "model": "VoiceProfileRevision",
+    "valid": false,
+    "value": {
+      "profile": {
+        "id": "voice_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "mode": "reference_conditioned",
+      "binding": {
+        "module_id": "fixture.pulse",
+        "module_version": "1.0.0",
+        "contract_major": 1,
+        "environment_id": "test-only-no-model"
+      },
+      "model_bundle": {
+        "id": "model_fixture",
+        "revision": 1
+      },
+      "references": [
+        {
+          "role": "training_sample",
+          "audio": {
+            "asset": {
+              "id": "reference_fixture",
+              "revision": 1
+            },
+            "project_id": "project_fixture",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sample_rate": 24000,
+            "sample_count": 2400,
+            "channels": 1
+          },
+          "samples": {
+            "start": 0,
+            "end": 2400
+          },
+          "transcript": "Synthetic test reference; no human speech.",
+          "consent_reference": "non-private-fixture"
+        }
+      ],
+      "settings": {
+        "schema_id": "fixture.speech",
+        "schema_revision": 1,
+        "parameters": [
+          {
+            "name": "tone_hz",
+            "value": 200
+          }
+        ],
+        "seed": null
+      }
+    }
+  },
+  {
+    "name": "missing_reference",
+    "model": "VoiceProfileRevision",
+    "valid": false,
+    "value": {
+      "profile": {
+        "id": "voice_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "mode": "reference_conditioned",
+      "binding": {
+        "module_id": "fixture.pulse",
+        "module_version": "1.0.0",
+        "contract_major": 1,
+        "environment_id": "test-only-no-model"
+      },
+      "model_bundle": {
+        "id": "model_fixture",
+        "revision": 1
+      },
+      "references": [],
+      "settings": {
+        "schema_id": "fixture.speech",
+        "schema_revision": 1,
+        "parameters": [
+          {
+            "name": "tone_hz",
+            "value": 200
+          }
+        ],
+        "seed": null
+      }
+    }
+  },
+  {
+    "name": "missing_reference_transcript",
+    "model": "VoiceProfileRevision",
+    "valid": false,
+    "value": {
+      "profile": {
+        "id": "voice_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "mode": "reference_conditioned",
+      "binding": {
+        "module_id": "fixture.pulse",
+        "module_version": "1.0.0",
+        "contract_major": 1,
+        "environment_id": "test-only-no-model"
+      },
+      "model_bundle": {
+        "id": "model_fixture",
+        "revision": 1
+      },
+      "references": [
+        {
+          "role": "reference_voice",
+          "audio": {
+            "asset": {
+              "id": "reference_fixture",
+              "revision": 1
+            },
+            "project_id": "project_fixture",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sample_rate": 24000,
+            "sample_count": 2400,
+            "channels": 1
+          },
+          "samples": {
+            "start": 0,
+            "end": 2400
+          },
+          "transcript": "",
+          "consent_reference": "non-private-fixture"
+        }
+      ],
+      "settings": {
+        "schema_id": "fixture.speech",
+        "schema_revision": 1,
+        "parameters": [
+          {
+            "name": "tone_hz",
+            "value": 200
+          }
+        ],
+        "seed": null
+      }
+    }
+  },
+  {
+    "name": "wrong_reference_project",
+    "model": "VoiceProfileRevision",
+    "valid": false,
+    "value": {
+      "profile": {
+        "id": "voice_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "mode": "reference_conditioned",
+      "binding": {
+        "module_id": "fixture.pulse",
+        "module_version": "1.0.0",
+        "contract_major": 1,
+        "environment_id": "test-only-no-model"
+      },
+      "model_bundle": {
+        "id": "model_fixture",
+        "revision": 1
+      },
+      "references": [
+        {
+          "role": "reference_voice",
+          "audio": {
+            "asset": {
+              "id": "reference_fixture",
+              "revision": 1
+            },
+            "project_id": "other_project",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sample_rate": 24000,
+            "sample_count": 2400,
+            "channels": 1
+          },
+          "samples": {
+            "start": 0,
+            "end": 2400
+          },
+          "transcript": "Synthetic test reference; no human speech.",
+          "consent_reference": "non-private-fixture"
+        }
+      ],
+      "settings": {
+        "schema_id": "fixture.speech",
+        "schema_revision": 1,
+        "parameters": [
+          {
+            "name": "tone_hz",
+            "value": 200
+          }
+        ],
+        "seed": null
+      }
+    }
+  },
+  {
+    "name": "source_range_conflict",
+    "model": "ScriptRevision",
+    "valid": false,
+    "value": {
+      "script": {
+        "id": "script_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "source_text": "2026 ocean.",
+      "segments": [
+        {
+          "segment": {
+            "segment": {
+              "id": "segment_fixture",
+              "revision": 1
+            },
+            "script": {
+              "id": "script_fixture",
+              "revision": 1
+            },
+            "source_start": 0,
+            "source_end": 11,
+            "source_text": "bad source",
+            "spoken_text": "Twenty twenty-six ocean.",
+            "display_text": "2026 ocean.",
+            "language": "en",
+            "direction": "",
+            "pronunciation_revision": null
+          },
+          "source_start": 0,
+          "source_end": 11
+        }
+      ]
+    }
+  },
+  {
+    "name": "wrong_speech_role",
+    "model": "SpeechArtifact",
+    "valid": false,
+    "value": {
+      "role": "model_weights",
+      "media_type": "audio/wav",
+      "path": "attempt/test-only.wav",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "bytes": 4844,
+      "sample_rate": 24000,
+      "sample_count": 2400,
+      "channels": 1,
+      "sample_width": 2
+    }
+  },
+  {
+    "name": "wrong_speech_type",
+    "model": "SpeechArtifact",
+    "valid": false,
+    "value": {
+      "role": "speech",
+      "media_type": "video/mp4",
+      "path": "attempt/test-only.wav",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "bytes": 4844,
+      "sample_rate": 24000,
+      "sample_count": 2400,
+      "channels": 1,
+      "sample_width": 2
+    }
+  },
+  {
+    "name": "source_fingerprint_conflict",
+    "model": "GenerationRequest",
+    "valid": false,
+    "value": {
+      "intent": {
+        "narration_contract_version": 1,
+        "workspace_id": "workspace_fixture",
+        "project_id": "project_fixture",
+        "project_revision": 2,
+        "intent_id": "intent_fixture",
+        "segment": {
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "script": {
+            "id": "script_fixture",
+            "revision": 1
+          },
+          "source_start": 0,
+          "source_end": 11,
+          "source_text": "2026 ocean.",
+          "spoken_text": "Different words",
+          "display_text": "2026 ocean.",
+          "language": "en",
+          "direction": "",
+          "pronunciation_revision": null
+        },
+        "voice": {
+          "profile": {
+            "id": "voice_fixture",
+            "revision": 1
+          },
+          "project_id": "project_fixture",
+          "mode": "reference_conditioned",
+          "binding": {
+            "module_id": "fixture.pulse",
+            "module_version": "1.0.0",
+            "contract_major": 1,
+            "environment_id": "test-only-no-model"
+          },
+          "model_bundle": {
+            "id": "model_fixture",
+            "revision": 1
+          },
+          "references": [
+            {
+              "role": "reference_voice",
+              "audio": {
+                "asset": {
+                  "id": "reference_fixture",
+                  "revision": 1
+                },
+                "project_id": "project_fixture",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "sample_rate": 24000,
+                "sample_count": 2400,
+                "channels": 1
+              },
+              "samples": {
+                "start": 0,
+                "end": 2400
+              },
+              "transcript": "Synthetic test reference; no human speech.",
+              "consent_reference": "non-private-fixture"
+            }
+          ],
+          "settings": {
+            "schema_id": "fixture.speech",
+            "schema_revision": 1,
+            "parameters": [
+              {
+                "name": "tone_hz",
+                "value": 200
+              }
+            ],
+            "seed": null
+          }
+        },
+        "origin_occurrence": null
+      },
+      "job_id": "job_fixture",
+      "attempt_id": "attempt_fixture",
+      "correlation_id": "request_fixture",
+      "input_sha256": "a54323c44d137af9c3af948175a193a299a34f9d161fb252ef96823b6a90fb75"
+    }
+  },
+  {
+    "name": "future_contract",
+    "model": "GenerationIntent",
+    "valid": false,
+    "value": {
+      "narration_contract_version": 2,
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "project_revision": 2,
+      "intent_id": "intent_fixture",
+      "segment": {
+        "segment": {
+          "id": "segment_fixture",
+          "revision": 1
+        },
+        "script": {
+          "id": "script_fixture",
+          "revision": 1
+        },
+        "source_start": 0,
+        "source_end": 11,
+        "source_text": "2026 ocean.",
+        "spoken_text": "Twenty twenty-six ocean.",
+        "display_text": "2026 ocean.",
+        "language": "en",
+        "direction": "",
+        "pronunciation_revision": null
+      },
+      "voice": {
+        "profile": {
+          "id": "voice_fixture",
+          "revision": 1
+        },
+        "project_id": "project_fixture",
+        "mode": "reference_conditioned",
+        "binding": {
+          "module_id": "fixture.pulse",
+          "module_version": "1.0.0",
+          "contract_major": 1,
+          "environment_id": "test-only-no-model"
+        },
+        "model_bundle": {
+          "id": "model_fixture",
+          "revision": 1
+        },
+        "references": [
+          {
+            "role": "reference_voice",
+            "audio": {
+              "asset": {
+                "id": "reference_fixture",
+                "revision": 1
+              },
+              "project_id": "project_fixture",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sample_rate": 24000,
+              "sample_count": 2400,
+              "channels": 1
+            },
+            "samples": {
+              "start": 0,
+              "end": 2400
+            },
+            "transcript": "Synthetic test reference; no human speech.",
+            "consent_reference": "non-private-fixture"
+          }
+        ],
+        "settings": {
+          "schema_id": "fixture.speech",
+          "schema_revision": 1,
+          "parameters": [
+            {
+              "name": "tone_hz",
+              "value": 200
+            }
+          ],
+          "seed": null
+        }
+      },
+      "origin_occurrence": null
+    }
+  },
+  {
+    "name": "automatic_quality_acceptance",
+    "model": "CandidateReview",
+    "valid": false,
+    "value": {
+      "review": {
+        "id": "review_fixture",
+        "revision": 1
+      },
+      "candidate_id": "candidate_fixture",
+      "verdict": "accepted",
+      "issues": [
+        "Synthetic fixture; not human speech."
+      ],
+      "quality_authority": "automated_check"
+    }
+  },
+  {
+    "name": "duplicate_occurrence_id",
+    "model": "NarrationTimeline",
+    "valid": false,
+    "value": {
+      "timeline": {
+        "id": "timeline_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "fps_num": 30,
+      "fps_den": 1,
+      "duration_frames": 60,
+      "occurrences": [
+        {
+          "occurrence": {
+            "id": "clip_fixture",
+            "revision": 1
+          },
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "selection": {
+            "id": "selection_old",
+            "revision": 1
+          },
+          "audio": {
+            "asset": {
+              "id": "speech_fixture",
+              "revision": 1
+            },
+            "project_id": "project_fixture",
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "sample_rate": 24000,
+            "sample_count": 2400,
+            "channels": 1
+          },
+          "samples": {
+            "start": 0,
+            "end": 2400
+          },
+          "start_frame": 0,
+          "duration_frames": 2,
+          "scene": null
+        },
+        {
+          "occurrence": {
+            "id": "clip_fixture",
+            "revision": 1
+          },
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "selection": {
+            "id": "selection_old",
+            "revision": 1
+          },
+          "audio": {
+            "asset": {
+              "id": "speech_fixture",
+              "revision": 1
+            },
+            "project_id": "project_fixture",
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "sample_rate": 24000,
+            "sample_count": 2400,
+            "channels": 1
+          },
+          "samples": {
+            "start": 0,
+            "end": 2400
+          },
+          "start_frame": 0,
+          "duration_frames": 2,
+          "scene": null
+        }
+      ],
+      "captions": [
+        {
+          "caption": {
+            "id": "caption_fixture",
+            "revision": 1
+          },
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "narration_occurrence": {
+            "id": "clip_fixture",
+            "revision": 1
+          },
+          "text": "2026 ocean.",
+          "start_frame": 0,
+          "duration_frames": 2,
+          "manual_override": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "missing_caption_origin",
+    "model": "NarrationTimeline",
+    "valid": false,
+    "value": {
+      "timeline": {
+        "id": "timeline_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "fps_num": 30,
+      "fps_den": 1,
+      "duration_frames": 60,
+      "occurrences": [
+        {
+          "occurrence": {
+            "id": "clip_fixture",
+            "revision": 1
+          },
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "selection": {
+            "id": "selection_old",
+            "revision": 1
+          },
+          "audio": {
+            "asset": {
+              "id": "speech_fixture",
+              "revision": 1
+            },
+            "project_id": "project_fixture",
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "sample_rate": 24000,
+            "sample_count": 2400,
+            "channels": 1
+          },
+          "samples": {
+            "start": 0,
+            "end": 2400
+          },
+          "start_frame": 0,
+          "duration_frames": 2,
+          "scene": null
+        }
+      ],
+      "captions": [
+        {
+          "caption": {
+            "id": "caption_fixture",
+            "revision": 1
+          },
+          "segment": {
+            "id": "segment_fixture",
+            "revision": 1
+          },
+          "narration_occurrence": {
+            "id": "missing",
+            "revision": 1
+          },
+          "text": "2026 ocean.",
+          "start_frame": 0,
+          "duration_frames": 2,
+          "manual_override": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "implicit_overflow_trim",
+    "model": "ReplacementImpact",
+    "valid": false,
+    "value": {
+      "plan_id": "plan_fixture",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "project_revision": 3,
+      "timeline": {
+        "id": "timeline_fixture",
+        "revision": 1
+      },
+      "occurrence": {
+        "id": "clip_fixture",
+        "revision": 1
+      },
+      "previous_selection": {
+        "id": "selection_old",
+        "revision": 1
+      },
+      "candidate_id": "candidate_fixture",
+      "segment": {
+        "id": "segment_fixture",
+        "revision": 1
+      },
+      "voice": {
+        "id": "voice_fixture",
+        "revision": 1
+      },
+      "candidate_audio": {
+        "asset": {
+          "id": "speech_fixture",
+          "revision": 1
+        },
+        "project_id": "project_fixture",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sample_rate": 24000,
+        "sample_count": 2400,
+        "channels": 1
+      },
+      "expires_at_unix_ms": 2000,
+      "timing_policy": "keep_slot",
+      "old_duration_frames": 2,
+      "new_duration_frames": 3,
+      "duration_delta_frames": 1,
+      "speech_overflow": "none",
+      "changes": [
+        {
+          "target": {
+            "id": "clip_fixture",
+            "revision": 1
+          },
+          "kind": "narration",
+          "action": "replace",
+          "delta_frames": 0,
+          "manual_override": false
+        },
+        {
+          "target": {
+            "id": "caption_fixture",
+            "revision": 1
+          },
+          "kind": "caption",
+          "action": "resize",
+          "delta_frames": 1,
+          "manual_override": false
+        },
+        {
+          "target": {
+            "id": "independent_visual",
+            "revision": 1
+          },
+          "kind": "visual_cue",
+          "action": "preserve",
+          "delta_frames": 0,
+          "manual_override": false
+        },
+        {
+          "target": {
+            "id": "lip_fixture",
+            "revision": 1
+          },
+          "kind": "lip_sync",
+          "action": "needs_update",
+          "delta_frames": 0,
+          "manual_override": false
+        }
+      ],
+      "expected_selection": {
+        "id": "selection_old",
+        "revision": 1
+      }
+    }
+  },
+  {
+    "name": "estimated_audio_duration",
+    "model": "ReplacementImpact",
+    "valid": false,
+    "value": {
+      "plan_id": "plan_fixture",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "project_revision": 3,
+      "timeline": {
+        "id": "timeline_fixture",
+        "revision": 1
+      },
+      "occurrence": {
+        "id": "clip_fixture",
+        "revision": 1
+      },
+      "previous_selection": {
+        "id": "selection_old",
+        "revision": 1
+      },
+      "candidate_id": "candidate_fixture",
+      "segment": {
+        "id": "segment_fixture",
+        "revision": 1
+      },
+      "voice": {
+        "id": "voice_fixture",
+        "revision": 1
+      },
+      "candidate_audio": {
+        "asset": {
+          "id": "speech_fixture",
+          "revision": 1
+        },
+        "project_id": "project_fixture",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sample_rate": 24000,
+        "sample_count": 2400,
+        "channels": 1
+      },
+      "expires_at_unix_ms": 2000,
+      "timing_policy": "ripple",
+      "old_duration_frames": 2,
+      "new_duration_frames": 5,
+      "duration_delta_frames": 3,
+      "speech_overflow": "none",
+      "changes": [
+        {
+          "target": {
+            "id": "clip_fixture",
+            "revision": 1
+          },
+          "kind": "narration",
+          "action": "replace",
+          "delta_frames": 0,
+          "manual_override": false
+        },
+        {
+          "target": {
+            "id": "caption_fixture",
+            "revision": 1
+          },
+          "kind": "caption",
+          "action": "resize",
+          "delta_frames": 1,
+          "manual_override": false
+        },
+        {
+          "target": {
+            "id": "independent_visual",
+            "revision": 1
+          },
+          "kind": "visual_cue",
+          "action": "preserve",
+          "delta_frames": 0,
+          "manual_override": false
+        },
+        {
+          "target": {
+            "id": "lip_fixture",
+            "revision": 1
+          },
+          "kind": "lip_sync",
+          "action": "needs_update",
+          "delta_frames": 0,
+          "manual_override": false
+        }
+      ],
+      "expected_selection": {
+        "id": "selection_old",
+        "revision": 1
+      }
+    }
+  },
+  {
+    "name": "partial_output_published",
+    "model": "GenerationCollection",
+    "valid": false,
+    "value": {
+      "submission": {
+        "attempt_id": "attempt_fixture",
+        "input_sha256": "a54323c44d137af9c3af948175a193a299a34f9d161fb252ef96823b6a90fb75",
+        "provider_submission_id": "provider_fixture"
+      },
+      "state": "partial",
+      "output": {
+        "role": "speech",
+        "media_type": "audio/wav",
+        "path": "attempt/test-only.wav",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 4844,
+        "sample_rate": 24000,
+        "sample_count": 2400,
+        "channels": 1,
+        "sample_width": 2
+      },
+      "reason": ""
+    }
+  },
+  {
+    "name": "wrong_operation_arguments",
+    "model": "NarrationCommand",
+    "valid": false,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "generation.submit",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": null,
+      "idempotency_key": null,
+      "arguments": {
+        "script_id": "script_fixture"
+      }
+    }
+  },
+  {
+    "name": "missing_idempotency",
+    "model": "NarrationCommand",
+    "valid": false,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "generation.submit",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": null,
+      "arguments": {
+        "segment": {
+          "id": "segment_fixture",
+          "revision": 1
+        },
+        "voice": {
+          "id": "voice_fixture",
+          "revision": 1
+        },
+        "origin_occurrence": null
+      }
+    }
+  },
+  {
+    "name": "missing_project_revision",
+    "model": "NarrationCommand",
+    "valid": false,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "generation.submit",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": null,
+      "idempotency_key": "intent_fixture",
+      "arguments": {
+        "segment": {
+          "id": "segment_fixture",
+          "revision": 1
+        },
+        "voice": {
+          "id": "voice_fixture",
+          "revision": 1
+        },
+        "origin_occurrence": null
+      }
+    }
+  },
+  {
+    "name": "unknown_command_field",
+    "model": "NarrationCommand",
+    "valid": false,
+    "value": {
+      "protocol_version": 1,
+      "narration_contract_version": 1,
+      "request_id": "request_fixture",
+      "operation": "generation.submit",
+      "workspace_id": "workspace_fixture",
+      "project_id": "project_fixture",
+      "expected_revision": 2,
+      "idempotency_key": "intent_fixture",
+      "arguments": {
+        "segment": {
+          "id": "segment_fixture",
+          "revision": 1
+        },
+        "voice": {
+          "id": "voice_fixture",
+          "revision": 1
+        },
+        "origin_occurrence": null
+      },
+      "engine_path": "not permitted"
+    }
+  },
+  {
+    "name": "scene_occurrence_requires_revision",
+    "model": "SceneRevision",
+    "valid": false,
+    "value": {
+      "scene": {
+        "id": "scene_fixture",
+        "revision": 1
+      },
+      "project_id": "project_fixture",
+      "segments": [
+        {
+          "id": "segment_fixture",
+          "revision": 1
+        }
+      ],
+      "occurrences": [
+        {
+          "id": "clip_fixture"
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption_fixture",
+          "revision": 1
+        }
+      ]
+    }
+  }
+]

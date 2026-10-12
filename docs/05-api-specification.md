@@ -1,6 +1,6 @@
 # 05 · Application Contracts, IPC & External Access
 
-Updated: 2026-10-07. Status: target contracts; added operation families are proposals until implemented and verified. Reference rationale: [NF-26](26-reference-guided-design-plan.md).
+Updated: 2026-10-12. Status: target contracts; added operation families are proposals until implemented and verified. Reference rationale: [NF-26](26-reference-guided-design-plan.md).
 
 ## Public contract
 
@@ -93,6 +93,28 @@ Atomic batches contain bounded metadata edits only. Recipe execution, font/model
 downloads, generation and package collection run as separate jobs; they cannot
 claim atomic rollback with a metadata batch. Batch failure reports whether any
 external side effect was already submitted; receipt recovery prevents resubmission.
+
+## Bounded narration v1 operations
+
+[NF-28 Session 1](28-ai-workspaces-execution-plan.md) now supplies executable
+[narration schemas and behavioral rules](../d1/contracts/narration-v1.md),
+including `script.inspect/put`, `scene.inspect/put`, `voice.profile.register/inspect`,
+`generation.submit`, `candidate.list/review`, `selection.set`,
+`narration.replace.preview` and `narration.replace`.
+The generated [operation catalogue](../d1/contracts/narration-operations.json)
+maps exact input/output models, effects, permissions and revision policies.
+These entries remain **not implemented** in the core/CLI/MCP until Session 2;
+schema availability is not runtime operation availability.
+
+Generation admission checks project/source revisions without advancing editable
+project revision; completion updates independent job/candidate history and cannot
+select material. Metadata edits advance project revision under durable receipts.
+Replacement preview is read-only and pins both occurrence and current logical
+selections; apply accepts its stored expiring plan ID and checks all inputs again.
+Quality authority comes from authenticated grants, never request-body identity.
+Caption-only edits preserve speech; retained candidates and earlier selections
+survive local replacement. Protocol 1 is retained; new persistence reserves
+workspace schema 3 without changing existing schema 2 review workspaces.
 
 ## Long work and media
 

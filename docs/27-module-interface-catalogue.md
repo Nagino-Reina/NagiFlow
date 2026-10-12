@@ -1,6 +1,6 @@
 # 27 · Module Interface Catalogue
 
-Updated: 2026-10-07. Status: adopted interface-first design direction and target
+Updated: 2026-10-12. Status: adopted interface-first design direction and target
 contracts. The [bounded D1-C media v1 contract](d1/2026-10-07-module-contracts.md)
 is executable; this catalogue is not a complete implemented SDK or a freeze of
 all target schemas. [NF-06](06-module-and-extension-system.md) owns installation/lifecycle;
@@ -111,6 +111,26 @@ Generation capabilities specialize into synthesis, ASR, alignment, voice
 conversion, separation and image generation/transformation interfaces. A module
 can implement several declared contracts, but their inputs, outputs and lifecycle
 rules remain distinct; consumers do not require one all-purpose AI engine.
+
+## Executable bounded narration contract
+
+[Narration v1](../d1/contracts/narration-v1.md) is the NF-28 Session 1 slice of
+NarrationModule and reference-conditioned speech GenerationEngine. It defines
+typed immutable inputs, candidate/review/selection and stable timeline occurrence
+records with expiring replacement impact. Its [speech ports](../d1/nagiflow_d1/contracts/narration_ports.py)
+separate finite generation from MediaBackend while reusing owned-process control
+and scoped read-only assets. Probe/submission/inspection/collection/reconciliation
+are explicit; cancellation is a separately declared optional scoped port.
+Versioned parameter schemas and exact environment/model/input references prevent
+provider-specific settings from becoming kernel authority.
+
+Two independent synthetic test implementations exercise one unchanged consumer;
+host checks reject wrong roles, incomplete/corrupt outputs, revision conflicts
+and stale selection. They are test-only, without a production adapter or new
+database writer. [The dated evidence](d1/2026-10-12-narration-contracts.md) records
+actual verification and engine prerequisites. Schema 3 persistence, handler and
+real CLI/MCP parity remain Session 2; real own-voice output remains Session 4.
+This does not certify the full SDK, P05/P14/E19 or delivered UI contributions.
 
 ## UI and automation interfaces
 

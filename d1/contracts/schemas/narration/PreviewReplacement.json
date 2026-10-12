@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "RevisionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "title": "RevisionRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "timeline": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "occurrence": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "candidate_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "segment": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "voice": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "previous_selection": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "expected_selection": {
+      "$ref": "#/$defs/RevisionRef"
+    },
+    "timing_policy": {
+      "enum": [
+        "keep_slot",
+        "resize",
+        "ripple"
+      ],
+      "title": "Timing Policy",
+      "type": "string"
+    },
+    "speech_overflow": {
+      "default": "none",
+      "enum": [
+        "none",
+        "trim"
+      ],
+      "title": "Speech Overflow",
+      "type": "string"
+    },
+    "selection_policy": {
+      "default": "draft",
+      "enum": [
+        "draft",
+        "approved"
+      ],
+      "title": "Selection Policy",
+      "type": "string"
+    },
+    "review": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RevisionRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "timeline",
+    "occurrence",
+    "candidate_id",
+    "segment",
+    "voice",
+    "previous_selection",
+    "expected_selection",
+    "timing_policy"
+  ],
+  "title": "PreviewReplacement",
+  "type": "object"
+}

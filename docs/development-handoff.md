@@ -5,6 +5,40 @@ it does not replace target specifications or authorize new scope.
 
 ## Current objective
 
+NF-28 **Session 1 is complete within its contract/preflight boundary** on
+2026-10-12. The user authorized only that session, preserving all existing
+uncommitted work and review workspaces. [The Session 1 record](d1/2026-10-12-narration-contracts.md)
+owns actual results and engine prerequisites;
+[narration v1](../d1/contracts/narration-v1.md) owns the executable data/operation/
+lifecycle/timing rules. No Session 2 persistence or runtime handler was started.
+
+Delivered: script/segment/source mappings, optional scene links, fixed voice/model/
+reference/settings revisions, intents/attempts, candidates, separate human review
+and logical selection, stable timeline occurrences/captions and expiring replacement
+impact. The catalogue's operations remain `implemented: false` pending Session 2.
+Schema generation preserves media v1; new persistence reserves schema 3 and
+required narration/occurrence features. Current core/schema-2 review data is unchanged.
+
+Observed verification: 31 narration tests and the full 67-test D1 suite passed;
+Ruff check and format (existing desktop exclusion) passed. Nine media schemas
+retain baseline bytes; 38 narration schemas regenerate consistently, and positive/
+negative fixtures plus two independent synthetic speech-port implementations pass.
+Evidence/snapshots/logs/scoped diff are in
+`.logs/ai-workspaces/2026-10-12-session-1-174902/`. Earlier sandbox/temp/schema-root
+failures are retained and the final suite uses a fresh local basetemp with approved
+OS access. No QML/native/package/real-generation proof was rerun or claimed.
+
+Read-only preflight found a VoxCPM2 cache and existing GPT-SoVITS/RVC installations,
+but no qualified callable own-voice path. Known loopback ports timed out; this
+does not establish service absence. D1 has no speech/tensor runtime installed;
+VoxCPM requires an isolated qualified environment/API and verified model bundle.
+Creator voice sample/transcript has not been explicitly selected. No model was
+loaded/downloaded, no private recording opened and no generation/training started.
+Test cores belong only to fresh fixture workspaces; review/engine instances were
+not started or changed. No commit, push or publication occurred.
+
+### Previous planning objective (2026-10-12)
+
 The user asked whether the three-workspace/own-voice round trip can be completed
 within one session, authorizing implementation if suitable or a saved handoff plan
 otherwise. Inspection of the current media-only contracts, core schemas and studio
@@ -219,6 +253,18 @@ extracted behavior and rollback provenance. No commit or data migration occurred
 ## Next handoff
 
 Latest contributor: Codex. No Claude Code task has been dispatched or claimed.
+
+The next bounded AI-workspace task is **NF-28 Session 2**, starting from the
+[completed Session 1 record](d1/2026-10-12-narration-contracts.md) and typed catalogue.
+Implement only new schema-3 workspace persistence, single-writer handlers, pinned
+jobs/candidates/selection history, failure/restart/idempotency validation and real
+CLI/MCP transport parity. Preserve all schema-2 review packages/workspaces and
+matching binaries. The engine preflight gap does not block provider-independent
+core work; real own-voice acceptance remains Session 4 with its explicit inputs.
+Do not jump to UI/model installation/training or treat doubles as production.
+
+### Earlier D1 and studio follow-up
+
 The user-facing studio demonstration is the immediate review surface. Inspect
 the actual desktop and collect feedback on hierarchy, editing flow and controls
 before broadening UI scope. Do not equate its working timeline selection and
