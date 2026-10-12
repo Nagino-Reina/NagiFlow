@@ -1,0 +1,178 @@
+[
+  {
+    "name": "manifest",
+    "model": "ModuleManifest",
+    "valid": true,
+    "value": {
+      "binding": {
+        "module_id": "fixture.solid",
+        "module_version": "1.0.0",
+        "contract_major": 1,
+        "environment_id": "fixture-only"
+      },
+      "operations": [
+        "preview.render_range",
+        "preview.open"
+      ],
+      "execution_mode": "test_only"
+    }
+  },
+  {
+    "name": "frame_request",
+    "model": "RenderRequest",
+    "valid": true,
+    "value": {
+      "workspace_id": "ws_fixture",
+      "project_id": "project_fixture",
+      "revision": 1,
+      "correlation_id": "job_fixture",
+      "binding": {
+        "module_id": "fixture.solid",
+        "module_version": "1.0.0",
+        "contract_major": 1,
+        "environment_id": "fixture-only"
+      },
+      "operation": "preview.render_range",
+      "composition": {
+        "width": 16,
+        "height": 16,
+        "duration": 2,
+        "layers": [
+          {
+            "asset_id": "asset_fixture",
+            "kind": "image",
+            "duration": 2
+          }
+        ]
+      },
+      "frame": 1
+    }
+  },
+  {
+    "name": "frame_output",
+    "model": "ArtifactResult",
+    "valid": true,
+    "value": {
+      "role": "preview_frame",
+      "type": "rgba",
+      "path": "frame.rgba",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 1024,
+      "width": 16,
+      "height": 16,
+      "frame": 1
+    }
+  },
+  {
+    "name": "unknown_request_field",
+    "model": "RenderRequest",
+    "valid": false,
+    "value": {
+      "workspace_id": "ws_fixture",
+      "project_id": "project_fixture",
+      "revision": 1,
+      "correlation_id": "job_fixture",
+      "binding": {
+        "module_id": "fixture.solid",
+        "module_version": "1.0.0",
+        "contract_major": 1,
+        "environment_id": "fixture-only"
+      },
+      "operation": "preview.render_range",
+      "composition": {
+        "width": 16,
+        "height": 16,
+        "duration": 2,
+        "layers": [
+          {
+            "asset_id": "asset_fixture",
+            "kind": "image",
+            "duration": 2
+          }
+        ]
+      },
+      "frame": 1,
+      "provider_path": "/caller/engine.xml"
+    }
+  },
+  {
+    "name": "half_open_end",
+    "model": "RenderRequest",
+    "valid": false,
+    "value": {
+      "workspace_id": "ws_fixture",
+      "project_id": "project_fixture",
+      "revision": 1,
+      "correlation_id": "job_fixture",
+      "binding": {
+        "module_id": "fixture.solid",
+        "module_version": "1.0.0",
+        "contract_major": 1,
+        "environment_id": "fixture-only"
+      },
+      "operation": "preview.render_range",
+      "composition": {
+        "width": 16,
+        "height": 16,
+        "duration": 2,
+        "layers": [
+          {
+            "asset_id": "asset_fixture",
+            "kind": "image",
+            "duration": 2
+          }
+        ]
+      },
+      "frame": 2
+    }
+  },
+  {
+    "name": "wrong_output_role",
+    "model": "ArtifactResult",
+    "valid": false,
+    "value": {
+      "role": "model_weights",
+      "type": "rgba",
+      "path": "frame.rgba",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 1024,
+      "width": 16,
+      "height": 16,
+      "frame": 1
+    }
+  },
+  {
+    "name": "wrong_size",
+    "model": "ArtifactResult",
+    "valid": false,
+    "value": {
+      "role": "preview_frame",
+      "type": "rgba",
+      "path": "frame.rgba",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 1023,
+      "width": 16,
+      "height": 16,
+      "frame": 1
+    }
+  },
+  {
+    "name": "future_manifest",
+    "model": "ModuleManifest",
+    "valid": true,
+    "registry_compatible": false,
+    "value": {
+      "binding": {
+        "module_id": "fixture.solid",
+        "module_version": "1.0.0",
+        "contract_major": 2,
+        "environment_id": "fixture-only"
+      },
+      "operations": [
+        "preview.render_range",
+        "preview.open"
+      ],
+      "execution_mode": "test_only"
+    }
+  }
+]

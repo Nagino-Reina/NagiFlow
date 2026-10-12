@@ -1,0 +1,293 @@
+{
+  "$defs": {
+    "Caption": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "duration": {
+          "minimum": 1,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "family": {
+          "const": "Microsoft JhengHei",
+          "default": "Microsoft JhengHei",
+          "title": "Family",
+          "type": "string"
+        },
+        "size": {
+          "default": 22,
+          "maximum": 128,
+          "minimum": 8,
+          "title": "Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "start",
+        "duration"
+      ],
+      "title": "Caption",
+      "type": "object"
+    },
+    "Composition": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "width": {
+          "default": 320,
+          "maximum": 1920,
+          "minimum": 16,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 180,
+          "maximum": 1080,
+          "minimum": 16,
+          "title": "Height",
+          "type": "integer"
+        },
+        "fps_num": {
+          "const": 30,
+          "default": 30,
+          "title": "Fps Num",
+          "type": "integer"
+        },
+        "fps_den": {
+          "const": 1,
+          "default": 1,
+          "title": "Fps Den",
+          "type": "integer"
+        },
+        "duration": {
+          "maximum": 18000,
+          "minimum": 1,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "layers": {
+          "items": {
+            "$ref": "#/$defs/Layer"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Layers",
+          "type": "array"
+        },
+        "captions": {
+          "items": {
+            "$ref": "#/$defs/Caption"
+          },
+          "maxItems": 1000,
+          "title": "Captions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "duration",
+        "layers"
+      ],
+      "title": "Composition",
+      "type": "object"
+    },
+    "Layer": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "video",
+            "image",
+            "audio"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "source_in": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Source In",
+          "type": "integer"
+        },
+        "duration": {
+          "maximum": 18000,
+          "minimum": 1,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "gain_db": {
+          "default": 0.0,
+          "maximum": 12,
+          "minimum": -60,
+          "title": "Gain Db",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "fade_in": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Fade In",
+          "type": "integer"
+        },
+        "fade_out": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Fade Out",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "asset_id",
+        "kind",
+        "duration"
+      ],
+      "title": "Layer",
+      "type": "object"
+    },
+    "ModuleBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "module_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_.-]+$",
+          "title": "Module Id",
+          "type": "string"
+        },
+        "module_version": {
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Module Version",
+          "type": "string"
+        },
+        "contract_major": {
+          "minimum": 1,
+          "title": "Contract Major",
+          "type": "integer"
+        },
+        "environment_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Environment Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "module_id",
+        "module_version",
+        "contract_major",
+        "environment_id"
+      ],
+      "title": "ModuleBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "media_contract_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Media Contract Version",
+      "type": "integer"
+    },
+    "workspace_id": {
+      "minLength": 1,
+      "title": "Workspace Id",
+      "type": "string"
+    },
+    "project_id": {
+      "minLength": 1,
+      "title": "Project Id",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "correlation_id": {
+      "minLength": 1,
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "binding": {
+      "$ref": "#/$defs/ModuleBinding"
+    },
+    "operation": {
+      "enum": [
+        "export.submit",
+        "preview.render_range",
+        "preview.open"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "composition": {
+      "$ref": "#/$defs/Composition"
+    },
+    "frame": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frame"
+    },
+    "quality": {
+      "default": "full",
+      "enum": [
+        "full",
+        "proxy"
+      ],
+      "title": "Quality",
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "project_id",
+    "revision",
+    "correlation_id",
+    "binding",
+    "operation",
+    "composition"
+  ],
+  "title": "RenderRequest",
+  "type": "object"
+}

@@ -14,3 +14,7 @@ workspace/
 *.db-wal
 *.db-shm
 .logs
+# Development proof caches (generated media belongs under .logs/).
+tools/**/__pycache__/
+d1/**/__pycache__/
+d1/.pytest_cache/

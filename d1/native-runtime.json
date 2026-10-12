@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "source": "https://github.com/mltframework/shotcut/releases/tag/v26.8.1",
+  "url": "https://github.com/mltframework/shotcut/releases/download/v26.8.1/shotcut-win64-26.8.1.zip",
+  "sha256": "b0148856de01b39add4bf4d6a813bfbc554b4663b65e3ca25cb2589f47555a6a",
+  "bytes": 225002077,
+  "purpose": "Pinned native MLT worker build for local D1 proof; retain upstream licenses.",
+  "release_distribution_approved": false
+}

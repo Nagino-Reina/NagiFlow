@@ -1,0 +1,307 @@
+# Development handoff
+
+Updated: 2026-10-12. This records implementation evidence and the next task;
+it does not replace target specifications or authorize new scope.
+
+## Current objective
+
+The user asked whether the three-workspace/own-voice round trip can be completed
+within one session, authorizing implementation if suitable or a saved handoff plan
+otherwise. Inspection of the current media-only contracts, core schemas and studio
+confirmed that generation contracts, durable script/candidate data, provider
+integration and synchronization still need separate bounded work. The chosen
+outcome is the saved [NF-28 execution plan](28-ai-workspaces-execution-plan.md),
+with sequential contract, core, UI, real-generation and synchronization/package
+stages. The plan uses Traditional Chinese for the user's saved-plan preference;
+implementation docs/code retain English. No implementation stage was started.
+The next session starts with NF-28 Session 1 and rechecks the actual tree/evidence.
+
+Plan-document verification: 65 local links across the plan, index and handoff
+resolved; the five sequential stage sections, code fences and whitespace checks
+passed. The scoped diff/snapshot is retained under
+`.logs/docs/2026-10-12-ai-plan-diff.txt` and
+`.logs/docs/2026-10-12-ai-plan-before/`. No application tests or model runs were
+performed for this documentation-only task.
+
+### Workspace conclusions recorded (2026-10-12)
+
+On 2026-10-12 the user requested recording the discussion's conclusions in the
+existing project documents. This is documentation work only. NF-13 now defines
+Edit, Models and Assets as the three primary media-production workspaces and
+records the own-voice teaching-video workflow. NF-18 owns optional scene links;
+NF-07 separates text, synthesis/review units and caption timing; NF-19 records
+trial-first optional customization and model/engine/tool distinctions; NF-20
+records local replacement impact. NF-02 and the documentation index point to
+these requirements; NF-22 extends E02/E04/E09 acceptance expectations without
+claiming execution. Existing studio/code/runtime evidence remains unchanged.
+
+The recommended next design slice is one passage of own-voice narration:
+generate, compare/select, insert into the timeline, regenerate one sentence and
+review synchronization impact. Models should show data preparation, training and
+evaluation as the related reusable capability lifecycle. This recommendation
+does not authorize implementation or replace existing D1/release proof gates.
+
+Documentation verification on 2026-10-12: local links in the changed documents
+resolved, requirement IDs were unique, whitespace checks passed and the scoped
+before/after diff was inspected. The retained snapshot/diff is under
+`.logs/docs/2026-10-12-workspaces-before/` and
+`.logs/docs/2026-10-12-workspaces-diff.txt`. No application tests, generation or
+training were run; no code, runtime, commit or publication changed.
+
+### Previous studio implementation objective (2026-10-07)
+
+The user rejected the earlier preview presentation and explicitly authorized a
+professional interface/style redesign plus an operable demonstration. The bounded
+Qt studio replaces the frame-only QML, passes explicit view models to components,
+and retains the public core/module seams established in D1-C. The
+[studio record](d1/2026-10-07-studio-design.md) owns tokens, original lesson art,
+professional references, implementation scope and observed evidence. Full D1/D2,
+P14 and a general UI contribution SDK remain incomplete. The earlier
+[D1-C record](d1/2026-10-07-module-contracts.md) retains its dated evidence.
+
+The user subsequently accepted the layout and requested a Nagino Reina-derived
+theme. Coat charcoal, cream-gold actions, soft-white text and eye-blue/lilac
+tracks now replace the navy/cyan theme. Presentation tokens remain centralized;
+core/module/data contracts are unchanged. The studio record owns the palette
+interpretation and its dated evidence.
+
+### Previous implementation objective (2026-09-23)
+
+The user authorized retiring the unused Vue/FastAPI source after extracting its
+useful information. [NF-25](25-legacy-prototype-extraction.md) records the
+legacy behavior, data meaning, source revision and baseline checks. D1 remains
+an architecture proof, not a complete editor.
+
+## Repository state
+
+- Current host repository: `D:/PycharmProjects/NagiFlow`.
+- Starting HEAD: `c5f413a`; pre-existing modifications to NF-01 through NF-17 and
+  `docs/README.md`, with untracked NF-18 through NF-23 and `.claude/`.
+  Preserve those changes. No commit was requested.
+- The legacy prototype source has been retired from the current tree. Its
+  ignored workspace data and local settings remain untouched under the old
+  directories. The source remains recoverable from Git `c5f413a`.
+- Root guidance now distinguishes existing behavior from the target.
+  `AGENT.md` owns shared rules; `AGENTS.md` and `CLAUDE.md` are entry points.
+- OneDrive holds historical research; formal target design lives in `docs/`.
+
+## D1 status
+
+In progress; **D1-01 preparation is complete**. D1-02 through D1-05 now have a
+working local proof in [d1/](../d1/README.md), but P01-P04 and full AU01/AU02 have
+not passed. See [NF-24](24-d1-execution-plan.md),
+[fixture evidence](d1/2026-09-20-preparation.md) and
+[current runtime evidence](d1/2026-09-23-core-native-proof.md).
+
+Implemented: one SQLite workspace writer, durable idempotency receipts, explicit
+scope/revision contracts, authenticated JSON pipe, managed asset copies, pinned
+composition jobs, native MLT preview/export, output reconciliation, CLI/MCP and
+a Qt frame inspection window. A newer local proof also has bounded persistent
+preview and a short audio-clock playback path; see the caveat below.
+
+October 7 adds provider-independent media schemas/ports, host-owned input/output
+validation, explicit module discovery/probe/enable/disable, pinned module/version/
+environment snapshots, disable/drain and blocked unavailable bindings. Only
+curated bootstrap selects MLT. Test-only alternatives exercise unchanged public
+consumers and are never production fallbacks. New proof workspaces use marker
+schema 2; schema 1 requires its matching earlier binary and is rejected without
+modifying its files. There is no automatic migration. Command protocol remains 1.
+
+Installed only in the isolated proof environment: Python 3.12.13, PySide6 6.11.2,
+MCP 2.2.0, PyInstaller 6.22.3 and pinned test tools. The SHA-verified Shotcut 26.8.1
+runtime provides MLT 7.41.0. Setup/build scripts and reproduction commands are in
+`d1/`; generated environments and bundles remain under ignored `.logs/`.
+
+September 23 checks: 15 D1 tests and Ruff check pass. Format check for changed
+`composition.py`, `mlt_worker.py`, `sessions.py`, `media_proof.py` and
+`test_composition.py` passes; whole-D1 format still flags `desktop.py` and
+`jobs.py`. Actual source and packaged CLI/MCP return the same summary and
+create receipt; the final package proof is
+`.logs/d1-proof/2026-09-23-package-core-final-01/evidence.json`. Its Qt window
+is offscreen, on the same host with developer PATH removed, not clean-machine.
+
+October 7 final checks: 34 D1 tests passed; Ruff check passed and scoped format
+check passed for 38 files with the untouched `desktop.py` excluded. Nine generated
+schemas match their models; positive/negative fixtures and dependency boundaries
+passed. Final source and package CLI/MCP verify module list/inspect parity,
+disable/probe/enable, rejected new admissions and matching durable receipts.
+Both native proofs match 120 persistent video/PCM segments with export. The final
+package mixed proof matches sequential output and eleven random seeks with CJK
+captions/layers/audio; four-second playback has zero drops/underrun ticks. The
+frame-50 capture visibly includes the caption. All final proof cores exited 0.
+Compiler ASTs match the pre-edit implementation; locked versions/hashes and
+untouched desktop bytes match the snapshot; 159 local links resolve. Details and
+reproduction are in [D1-C evidence](d1/2026-10-07-module-contracts.md).
+
+D1-C package tested before the studio redesign:
+`.logs/d1-c/2026-10-07/package-03/NagiFlowD1/`; evidence is under
+`source-proof-final/`, `package-proof-final/` and `package-mixed-final/` in that
+dated run directory. Intermediate packages 01/02 remain for provenance. This is
+same-host/offscreen proof, not clean-machine or sustained-performance acceptance;
+the September 23 ten-minute workload was not rerun. New schema 2 workspaces must
+not be opened by the older schema 1 package. No commit, publication, installation
+or live-data migration occurred. Existing uncommitted changes were preserved.
+
+October 7 studio delivery: the professional pane/timeline redesign and original
+twelve-second ocean lesson are operable. 36 D1 tests, Ruff check/format for 43
+files and warning-free QML lint passed. Source and package offscreen checks passed
+twelve interaction groups, including caption/opacity/gain edits, undo/redo,
+managed import/insertion, module controls, actual export and idle heartbeat.
+Final package 03 repeated all groups in an actual Windows desktop window with
+explicit Microsoft JhengHei UI control typography. The mixed source regression
+and packaged CLI/MCP/native parity proof passed; all test cores stopped.
+MLT images now use qimage after a real cross-still seek failure, and the adapter
+version is 0.1.1. This does not pass full D1/D2 or clean-machine acceptance.
+
+Previous user-review package: `.logs/studio/2026-10-07/package-03/NagiFlowD1/`.
+The one-action launcher owns its separate `Workspace`; proof workspaces are not
+the review project. A fresh review instance was opened through the shipped launcher
+after verification; preserve its workspace and do not use it for further tests.
+The reviewer closes its GUI to stop its owned core. Captures/results are in `desktop-font-final/check/` and
+other dated run directories. [The studio record](d1/2026-10-07-studio-design.md)
+contains design sources, exact commands, limitations and retained failures.
+Module controls remain process-local; general trimming/dragging and AI/training/
+streaming remain pending. No commit, publication or live-data migration occurred.
+
+Current Reina-themed review package:
+`.logs/reina-theme/2026-10-07/package-03/NagiFlowD1/`. Its new review workspace
+is distinct from the preserved previous review workspace and all test projects.
+The OneDrive shortcut targets the themed package. 23 token contrast pairs and
+warning-free QML lint passed; the changed Qt harness passes Ruff check/format.
+Source diagnostic and final actual Windows package each passed twelve interaction
+groups, including native export. Captures/results are in that run's
+`desktop-final/check/`; palette/hash/scoped-diff evidence is alongside it.
+The harness now uses visible scene controls after layout rendering instead of
+clicking transient coordinates following timeline model resets. Intermediate
+failures remain retained. Core tests and sustained workload were not rerun for
+this theme revision; full D1/D2, clean-machine and accessibility qualification
+remain pending. No commit, dependency installation or publication occurred.
+
+The initial 10-minute reference failed near frame 5,006 from sustained
+rendering underruns. Grouping consecutive clips into playlists and using an
+explicit 640x360 proxy for the 1920x1080 composition let the source and first
+isolated-worker package complete all 18,000 frames, with zero drops and
+underrun ticks and 300 resize/panel changes. The package also needed a
+separate native worker because PySide6's Qt DLLs shadowed MLT's `qtext`
+plugin, removing Chinese captions. The short packaged mixed proof then
+matched preview/export video and audio.
+
+A direct UI seek revealed a second issue: a fresh or backward MLT seek could
+show a stale video frame although sequential preview/export matched. The
+worker now reopens the tractor for discontinuous seeks and decodes from a
+lead-in or active visual fade start. The final source and packaged mixed
+proofs compare all 120 sequential frames/audio segments and eleven out-of-order
+video/PCM samples with export; all matched. A packaged Qt window captured
+frame 50 with its Chinese caption at
+`.logs/d1-proof/2026-09-23-package-mixed-11seek-01/ui-frame-50/window.png`.
+The matching source evidence is
+`.logs/d1-proof/2026-09-23-source-mixed-11seek-01/evidence.json`.
+The final 4-second MP4 demo is in the same proof directory. Details and
+retained failures are in [the measured evidence](d1/2026-09-23-reference-playback.md).
+
+The correctness fix makes reference proxy random seeks slower: final source
+seek-only p95 is 609 ms across 60 positions, above NF-22's proposed 300 ms;
+cold seek is 1,000 ms and command acknowledgement p95 16 ms. The final
+package measured warm p95 625 ms. Its 10-minute reference playback passed:
+18,000 frames, no drops or underrun ticks, 300 resize/panel changes and a
+600-second processed audio clock; see
+`.logs/d1-proof/2026-09-23-package-reference-final-01/evidence.json`.
+Full P01-P04 remain unpassed.
+
+Legacy retirement checks: 52 old backend tests and the old Vue type-check/build
+passed before removal. The 169 tracked prototype files and generated environments
+were removed; eight ignored data/settings files stayed byte-identical. After
+removal, 13 D1 tests, Ruff check and the D1 source end-to-end proof passed at
+`.logs/d1-proof/2026-09-23-after-retirement-01/evidence.json`. Documentation
+verification resolved 130 local links across 35 Markdown files. NF-25 holds the
+extracted behavior and rollback provenance. No commit or data migration occurred.
+
+## Next handoff
+
+Latest contributor: Codex. No Claude Code task has been dispatched or claimed.
+The user-facing studio demonstration is the immediate review surface. Inspect
+the actual desktop and collect feedback on hierarchy, editing flow and controls
+before broadening UI scope. Do not equate its working timeline selection and
+property edits with full dragging/trimming, AI, training or streaming acceptance.
+The bounded **D1-C media contract/registry/fixture foundation** is implemented;
+full NF-27 families, UI contributions, installer/persistent profiles and P14/E19
+qualification are future work. Continue **D1-04 proxy seek performance and broader
+random-seek conformance** through these ports. The ten-minute proxy playback failure was addressed locally,
+but warm seek p95 is still over NF-22's proposed target and only the mixed
+short composition has byte-for-byte random-seek comparison. Then complete
+D1-05 real worker/core/UI failure injection and P01 clean-machine/lifecycle/DPI.
+Keep preserved legacy data untouched. Do not start a broad D2 UI
+rewrite or claim D1 acceptance from the current partial evidence.
+
+Known limits: hash-only import validation, no public cancel/retry or Attempt/lease
+model, explicit core start/stop,
+owner-only grants, and no native-child containment after abrupt core death.
+Valid manifests reconcile; incomplete work remains unknown without automatic retry.
+
+Previous September 23 tested package: `.logs/d1-package/2026-09-23-random-seek-01/NagiFlowD1/`.
+Its short core and mixed-media evidence are
+`.logs/d1-proof/2026-09-23-package-core-final-01/evidence.json` and
+`.logs/d1-proof/2026-09-23-package-mixed-11seek-01/evidence.json`.
+Its sustained reference evidence is
+`.logs/d1-proof/2026-09-23-package-reference-final-01/evidence.json`.
+An actual copy to `.logs/d1-relocated/搬移驗證-01/NagiFlowD1/` also passed;
+see `.logs/d1-proof/2026-09-23-relocated-03/evidence.json`. All proof cores stopped.
+The relocation result predates the final package; repeat it before any P01
+claim. Documentation links added this turn target existing local files.
+Build PATH is sanitized because the first package accidentally included an
+incompatible developer-tool ICU DLL. Keep the failing evidence when comparing.
+Do not use the earlier `中文封裝-01` package as the working baseline.
+
+## Reference and modularity planning handoff (2026-10-07)
+
+NF-26 records fixed-revision source findings and MIT-preserving reference roles;
+NF-27 defines platform ports, feature/execution/UI families, capability/version
+rules, lifecycle/drain and incremental contract-first delivery. NF-01/02/03/06
+and shared guidance make modularity the first principle. Owning specs add
+transcript-linked edits, raster canvas/recipes, proxies, portable packages,
+teaching cues, qualified OTIO, provider recovery and compatibility floors.
+NF-15/24 order contracts before module development; NF-22 adds P13/P14 and
+E11-E19 without removing or passing prior gates. FilmCraft is a primary reference
+and bounded comparison candidate, not an adopted replacement.
+
+Evidence is pinned in `docs/reference-sources/2026-10-07.json`. Research inputs,
+pre-edit documentation snapshots, this slice's own diff and verification report
+remain under ignored `.logs/reference-study/2026-10-07/`. Retrieved source files
+are a targeted sample, not a full audit. Documentation verification checks local
+links, unique requirements/gate references, cited paths and retrieved hashes.
+No application code, user media, runtime environment or previous proof result was
+changed; application tests/performance/quality were not rerun. No commit,
+installation, migration or publication occurred. Existing uncommitted work was
+preserved. Detailed machine-check results are recorded in `verification.json`.
+
+## Previous preparation handoff (2026-09-20)
+
+- Rewrote root README; added shared AGENT plus Codex/Claude entry files.
+- Added NF-24 and this handoff; linked them from the docs index.
+- Added `tools/d1_probe.py` using only the standard library and existing FFmpeg.
+  It does not import application code, use user media or change dependencies.
+- Generated a 4-second 320x180 fixture in a CJK path. Actual decoded checks:
+  120 video frames; audio/video markers at 0/30/60/90; maximum video timestamp
+  quantization error 0.334 ms; 108 VFR frames; PNG alpha 128.
+- Missing executable and existing-output tests returned structured failures
+  (exit 2); no existing file changed and missing-tool output was not created.
+- Ruff check and format check passed for the new tool. Application code was not
+  changed; the full backend/frontend suites, agent startup, native UI, packaging,
+  model integration and P01-P04 were not tested in this slice.
+- Final documentation check resolved 114 local file links across 31 Markdown
+  files; the Claude shared-guide import and all final fixture/source hashes matched.
+- Added only a tool bytecode-cache ignore rule; generated media stays under the
+  already ignored `.logs/` directory. No commit, installation or migration occurred.
+
+Reproduction commands live in NF-24. The final local fixture manifest is
+`.logs/d1/2026-09-20-02-同步素材/manifest.json`; it is intentionally not committed.
+The earlier `2026-09-20-01-同步素材` pack retains the negative-test evidence context.
+Matroska container hashes can differ between runs; compare decoded properties
+and pin the chosen manifest instead of expecting universal byte identity.
+
+## Previous document assessment
+
+24 formal Markdown files read; 87 local file links resolved; all 119 historical
+requirement IDs have dispositions; all 18 archived hashes matched. These are
+documentation checks, not runtime acceptance. Lesson/style/voice selection and
+final stable-release breadth do not block technical fixtures or core work.

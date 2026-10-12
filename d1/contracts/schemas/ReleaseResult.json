@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "released": {
+      "const": true,
+      "default": true,
+      "title": "Released",
+      "type": "boolean"
+    },
+    "slots_in_use": {
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Slots In Use",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "slots_in_use"
+  ],
+  "title": "ReleaseResult",
+  "type": "object"
+}
