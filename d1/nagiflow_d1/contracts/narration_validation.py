@@ -39,7 +39,8 @@ def validate_probe(manifest: GenerationManifest, probe: GenerationProbe):
         raise CommandError("capability_unavailable", probe.reason)
 
 
-def _audio_metadata(path: Path, expected: AudioVersion | SpeechArtifact):
+def validate_audio_version(path: Path, expected: AudioVersion | SpeechArtifact):
+    """Verify a retained PCM16 audio version against actual complete bytes."""
     if not path.is_file() or path.stat().st_size > 67108864:
         raise CommandError("invalid_output", "Missing or oversized WAV")
     with path.open("rb") as stream:
@@ -99,7 +100,7 @@ def validate_generation_input(
     for reference in intent.voice.references:
         try:
             path = assets.resolve(reference.audio.asset)
-            _audio_metadata(path, reference.audio)
+            validate_audio_version(path, reference.audio)
         except (CommandError, OSError, KeyError) as exc:
             raise CommandError(
                 "missing_input", "Reference audio is missing or invalid"
@@ -141,7 +142,7 @@ def validate_collection(
         raise CommandError("invalid_output", "Output escapes attempt directory")
     if not path.is_file() or path.stat().st_size != artifact.bytes:
         raise CommandError("invalid_output", "Output size mismatch")
-    _audio_metadata(path, artifact)
+    validate_audio_version(path, artifact)
     return artifact
 
 

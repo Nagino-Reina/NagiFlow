@@ -24,8 +24,11 @@ installed by production bootstrap or eligible for media-quality acceptance.
 [Narration v1](narration-v1.md) defines authored segments, fixed voice inputs,
 generation/candidate/review/selection, stable timeline occurrences and replacement
 impact. Its separate speech ports, generated schemas, operation catalogue and
-positive/negative fixtures support NF-28 Session 1. Catalogue entries remain
-`implemented: false`; production handlers and transport parity belong to Session 2.
+positive/negative fixtures establish NF-28 Session 1. The catalogue marks the
+[Session 2 writer handlers](../../docs/d1/2026-10-12-narration-persistence.md)
+implemented for explicit schema-3 workspaces. Timeline replacement entries remain
+false; runtime discovery/MCP expose only installed handlers. Production bootstrap
+has no qualified speech installation and never installs the synthetic doubles.
 The same generator preserves media v1 schemas and regenerates narration schemas.
 Tests use independent immediate/deferred synthetic WAV implementations, never
 real own-voice generation. [Session 1 evidence](../../docs/d1/2026-10-12-narration-contracts.md)

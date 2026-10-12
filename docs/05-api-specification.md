@@ -103,8 +103,13 @@ including `script.inspect/put`, `scene.inspect/put`, `voice.profile.register/ins
 `narration.replace.preview` and `narration.replace`.
 The generated [operation catalogue](../d1/contracts/narration-operations.json)
 maps exact input/output models, effects, permissions and revision policies.
-These entries remain **not implemented** in the core/CLI/MCP until Session 2;
-schema availability is not runtime operation availability.
+[Session 2](d1/2026-10-12-narration-persistence.md) implements the script, scene,
+voice, generation, candidate, review and selection operations in the explicit
+schema-3 core/CLI/MCP. Runtime discovery reports its installed handlers and schemas;
+schema-2 cores retain their earlier surface. `narration.replace.preview` and
+`narration.replace` remain unimplemented until timeline insertion/replacement in
+Session 5; they are absent from runtime discovery and MCP. Generation reports
+unavailable when no exact qualified speech installation is installed.
 
 Generation admission checks project/source revisions without advancing editable
 project revision; completion updates independent job/candidate history and cannot

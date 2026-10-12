@@ -6,7 +6,7 @@
     "effect": "query",
     "permission": "project.read",
     "project_revision": "read",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "script.put",
@@ -15,7 +15,7 @@
     "effect": "metadata",
     "permission": "project.edit",
     "project_revision": "advance",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "scene.inspect",
@@ -24,7 +24,7 @@
     "effect": "query",
     "permission": "project.read",
     "project_revision": "read",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "scene.put",
@@ -33,7 +33,7 @@
     "effect": "metadata",
     "permission": "project.edit",
     "project_revision": "advance",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "voice.profile.register",
@@ -42,7 +42,7 @@
     "effect": "metadata",
     "permission": "project.edit",
     "project_revision": "advance",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "voice.profile.inspect",
@@ -51,7 +51,7 @@
     "effect": "query",
     "permission": "project.read",
     "project_revision": "read",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "generation.submit",
@@ -60,7 +60,7 @@
     "effect": "job",
     "permission": "generation.submit",
     "project_revision": "check",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "candidate.list",
@@ -69,7 +69,7 @@
     "effect": "query",
     "permission": "project.read",
     "project_revision": "read",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "candidate.review",
@@ -78,7 +78,7 @@
     "effect": "metadata",
     "permission": "quality.review",
     "project_revision": "advance",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "selection.set",
@@ -87,7 +87,7 @@
     "effect": "metadata",
     "permission": "project.edit",
     "project_revision": "advance",
-    "implemented": false
+    "implemented": true
   },
   {
     "operation": "narration.replace.preview",

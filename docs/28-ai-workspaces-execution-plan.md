@@ -2,7 +2,7 @@
 
 建立日期：2026-10-12。用途：讓後續 session 按可驗收的階段，實作編輯、模型、素材三個工作區，以及自身聲音旁白的製作往返流程。
 
-本檔是執行計劃，依使用者的計劃檔偏好使用繁體中文。產品規格、程式、註解與實作證據文件沿用專案英文慣例。2026-10-12 已完成 Session 1 的有界驗收，見[實作紀錄](d1/2026-10-12-narration-contracts.md)；其餘階段尚未執行，不代表 AI 生成、模型訓練或完整 D1 已完成。
+本檔是執行計劃，依使用者的計劃檔偏好使用繁體中文。產品規格、程式、註解與實作證據文件沿用專案英文慣例。2026-10-12 已完成 Session 1 的有界驗收，見[實作紀錄](d1/2026-10-12-narration-contracts.md)；Session 2 也已完成持久化／命令邊界的驗收，見[實作紀錄](d1/2026-10-12-narration-persistence.md)。Session 3–5 尚未執行，不代表 AI 生成、模型訓練或完整 D1 已完成。
 
 ## 1. 目標與本輪範圍
 
@@ -86,6 +86,8 @@
 主要檔案範圍：`core.py`、`assets.py`、`storage.py`、`jobs.py`、`modules.py`、`bootstrap.py`、`mcp_adapter.py`，及新領域模組／tests。拆出領域模組以避免所有功能堆入 `core.py`。
 
 完成條件：新 workspace 可保存／重開資料；來源修訂變更、重複請求、重複產物通知、lost response 與重啟不會多建候選或覆蓋選用；舊 workspace 不受修改且 matching binary 仍可讀；CLI/MCP 用真實 transport 證明操作一致。測試產物保留測試身份，不列為自身聲音實證。
+
+2026-10-12 驗收紀錄：新的 schema 3 workspace、單一 writer 的講稿／場景／聲音／生成／候選／審核／選用操作、固定輸入與唯讀 staged reference、持久化收據、派發／驗證／發布與重啟 reconciliation 已實作。實際 CLI／MCP stdio 驗證相同命令與收據；來源／聲音改版、重複通知、lost response、發布中斷、晚到結果與重開均有證據。保留的 schema 2 執行檔只在新 fixture 上建立／重開及拒絕 schema 3，沒有觸及原審閱 workspace。詳見[當次紀錄](d1/2026-10-12-narration-persistence.md)。測試替身維持測試身份；時間軸插入／替換、介面與真實自身聲音未實作，未進入 Session 3。
 
 ## 6. Session 3：三個工作區互動原型
 

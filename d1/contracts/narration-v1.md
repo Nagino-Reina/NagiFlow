@@ -3,7 +3,9 @@
 Preserve authored text, voice inputs, candidates and timeline decisions across
 replaceable speech engines. This is the bounded NF-28 Session 1 contract;
 it supplies schemas, pure conformance checks and test-only implementations.
-It does not register production handlers or implement a writer, UI or real TTS.
+[Session 2](../../docs/d1/2026-10-12-narration-persistence.md) adds the schema-3
+single writer and actual CLI/MCP transport. UI, timeline insertion/replacement and
+real TTS remain later stages.
 [NF-05](../../docs/05-api-specification.md) owns command authority;
 [NF-27](../../docs/27-module-interface-catalogue.md) owns module boundaries.
 
@@ -42,9 +44,10 @@ Unknown seed remains null. Provider graph/configuration is not kernel authority.
 
 [narration-operations.json](narration-operations.json) is generated from the same
 typed catalogue as the schemas. Each descriptor supplies input/output model,
-effect, permission and project revision policy. Every entry has
-`implemented: false` until Session 2 installs its tested handler. Current
-`operations.describe` and MCP must not advertise these as callable yet.
+effect, permission and project revision policy. The implemented flag identifies Session 2's schema-3 writer handlers. Timeline
+replacement entries remain false. Runtime `operations.describe` and MCP expose
+only the actual core's handlers; schema-2 cores retain their earlier operations.
+A registered handler does not establish an available speech installation.
 
 | Operation | Behavior |
 |---|---|
@@ -67,8 +70,8 @@ returns the shared receipt/base/result revision/error envelope from NF-05.
 Generation completion advances job/candidate event history independently.
 No request-body actor or quality-authority claim establishes a grant.
 
-Session 2 must expose named CLI/MCP tools from this catalogue, using the same
-writer handlers and typed results. MCP names replace dots with underscores;
+Session 2 exposes named CLI/MCP tools for its implemented catalogue entries,
+using the same writer handlers and typed results. MCP names replace dots with underscores;
 the catalogue has no collisions. Production `job.inspect`/`job.wait` use the
 same durable IDs. `job.cancel` is available only for the accepted binding's
 verified scoped capability. No pause/resume/training/retry success is implied.
@@ -137,7 +140,7 @@ unsupported in v1. Apply checks expiry, project/timeline/source/selection and
 candidate audio identity again; current review is rechecked for approved use.
 Undo is a revision-checked restoration of retained selection/timeline records,
 not deletion of candidates or completed runs. Impact calculation and atomic
-application remain Session 2/5 implementation work, not completed behavior here.
+application remain Session 5 work, not completed writer behavior.
 
 Explicit keep-slot trim retains the complete candidate and creates a non-destructive
 occurrence sample range, capped with `floor(slot_frames * sample_rate / 30)`.
@@ -146,14 +149,18 @@ Frame rounding never substitutes for actual sample metadata or speech stretching
 ## Workspace and lifecycle boundary
 
 Reserve workspace marker **schema 3**, with required features `narration.v1` and
-`timeline.occurrences.v1`, for Session 2's new writer/data. Keep wire protocol 1,
-media contract/composition 1 and narration contract 1 independent. The current
-schema 2 writer is unchanged and rejects marker 3 before touching the DB/lock.
-The future writer only writes schema 3; schema 2 review projects retain their
-matching binary. No automatic migration or two-writer access is permitted.
+`timeline.occurrences.v1`, for the schema-3 writer/data. Keep wire protocol 1,
+media contract/composition 1 and narration contract 1 independent. The schema-2
+default writer preserves its existing behavior and rejects marker 3 before touching
+the DB/lock. The explicit narration writer only writes schema 3; schema 2 review
+projects retain their matching binary. No automatic migration or two-writer access
+is permitted.
 Feature loss blocks destructive save; unsupported data and original copies stay
-preserved. Actual schema 3 persistence/reopen and matching-package proof are
-Session 2 gates, not certified by the marker rejection test.
+preserved. Session 2 records actual schema-3 persistence/reopen and matching-package
+proof on new fixtures. Plain
+composition save is blocked when unsupported narration sidecars are retained.
+Occurrence/caption and pronunciation references require their owning artifact
+handler; missing retained artifacts cannot be fabricated in narration commands.
 
 `SpeechGenerationEngine` has probe, submit, inspect, collect and reconcile ports.
 It is separate from `MediaBackend`; the shared `ExecutionControl` may track owned
@@ -184,5 +191,7 @@ deferred ramp-wave engines. One consumer exercises their public ports, lookup
 after lost responses and repeated collection without provider branches. These
 are explicit non-private synthetic fixtures, excluded from production bootstrap
 and human/real-generation acceptance. The contract tests use new temporary
-directories only. They do not prove real-service crash recovery, writer receipts,
-CLI/MCP transport parity, own-voice likeness or P05/P14/E19 completion.
+directories only. The Session 2 writer/transport tests additionally prove durable receipts,
+publication deduplication and restart lookup on new synthetic workspaces. They
+do not prove real-service crash recovery, own-voice likeness or full P05/P14/E19
+completion.

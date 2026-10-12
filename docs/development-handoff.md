@@ -5,6 +5,60 @@ it does not replace target specifications or authorize new scope.
 
 ## Current objective
 
+NF-28 **Session 2 is complete within its persistence/command boundary** on
+2026-10-12. [The Session 2 record](d1/2026-10-12-narration-persistence.md)
+owns actual commands, evidence, failure injections and limits. New schema-3
+workspaces expose narration v1 script/scene/profile/generation/candidate/review/
+selection handlers through the single writer, CLI and typed MCP stdio tools.
+The explicit `core --workspace-schema 3` entry keeps the schema-2 default and
+matching review binary usable; no existing review workspace or live data changed.
+
+Immutable source/profile history, verified fixed model/reference/settings inputs,
+read-only staged references, durable receipts and pre-dispatch intent/attempts are
+implemented. Unknown work reconciles the same attempt without submission; output
+validation and publication deduplicate candidates and preserve explicit selection.
+Public project summaries retain bounded revision/selection/review history. Missing
+speech installations report unavailable while stored scripts/profiles/candidates
+remain readable. Production bootstrap installs no synthetic speech engine.
+
+Observed verification: the complete D1 suite passed, including real CLI/pipe/MCP
+parity and schema-3 reopen without a speech installation. The retained schema-2
+Reina package created/reopened a new fixture and refused schema 3 without changing
+its files. Exact final counts/checks are in the Session 2 record and
+`.logs/ai-workspaces/2026-10-12-session-2-183920/`; modified-file snapshots, scoped
+diffs and preservation hashes are retained there. No commit, push or publication
+occurred during that implementation session.
+
+Work stops at Session 2. Session 3 (workspace UI) is the next bounded stage when
+requested. Timeline insertion/compiler/replacement remains Session 5;
+`narration.replace.preview` / `narration.replace` are unimplemented and absent from
+runtime discovery/MCP. Unsupported sidecar saves are blocked. Non-null
+pronunciation-artifact/origin links need their retained artifact handler before
+admission. Real own-voice generation still needs the Session 1 qualified engine,
+verified model/runtime and explicitly selected creator reference/transcript; no
+human voice-quality acceptance or full D1/package qualification is claimed.
+All test cores, MCP adapters and matching-package fixture processes were stopped;
+new synthetic workspaces/evidence are retained. Existing review instances retain
+their original lifecycle. No model download, training, UI or service changes.
+
+### Local commit organization (2026-10-12)
+
+After Session 2, the user authorized the [three-stage commit plan](d1/2026-10-12-commit-plan.md).
+The desktop foundation is `69dba37`; the narration v1 contract is `73038ba`.
+The following persistence/transport commit groups the schema-3 implementation,
+generated availability metadata, tests and this updated handoff. Git history
+provides its identity without requiring a self-referential commit hash here.
+Execution evidence is retained under `.logs/commit-execution/2026-10-12-01/`.
+
+The reconstructed first two versions passed 36 and 67 tests, respectively, plus
+lint, format and schema reproduction checks. Persistence source matches the
+Session 2 version with 94 passing tests; only this handoff received an additional
+documentation update. Snapshot versions were staged without restoring the current
+working files. Existing workspaces and ignored data remain outside these commits.
+No push, tag, publication or migration is part of this local commit operation.
+
+### Previous narration contract objective (2026-10-12)
+
 NF-28 **Session 1 is complete within its contract/preflight boundary** on
 2026-10-12. The user authorized only that session, preserving all existing
 uncommitted work and review workspaces. [The Session 1 record](d1/2026-10-12-narration-contracts.md)

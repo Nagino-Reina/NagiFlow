@@ -115,6 +115,9 @@ WORKSPACE_SCHEMA_VERSION = 2
 
 
 class Store:
+    schema_version = WORKSPACE_SCHEMA_VERSION
+    required_features: tuple[str, ...] = ()
+
     def __init__(
         self,
         workspace: Path,
@@ -156,7 +159,12 @@ class Store:
                 marker.write_text(
                     canonical(
                         {
-                            "schema_version": WORKSPACE_SCHEMA_VERSION,
+                            "schema_version": self.schema_version,
+                            **(
+                                {"required_features": list(self.required_features)}
+                                if self.required_features
+                                else {}
+                            ),
                             "workspace_id": self.workspace_id,
                         }
                     ),

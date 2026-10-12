@@ -212,3 +212,19 @@ D0/D1 establish shared seams first. D2 onward define each new family before its
 module implementation. This is incremental contract-first development, not a
 requirement to design every future SDK or implement every candidate backend before
 shipping the first usable editing slice.
+
+## Bounded narration persistence
+
+[NF-28 Session 2 evidence](d1/2026-10-12-narration-persistence.md) records the
+schema-3 single-writer implementation and actual CLI/MCP parity. The narration
+feature owns immutable authored/profile/review/selection records; the speech
+registry owns curated exact installations, setting validators and verified bundle
+components. Workers receive scoped read-only staged references and execution
+control, never SQLite. Host-owned intent/attempt publication precedes dispatch;
+unknown work invokes lookup and cannot submit again. Valid completion publishes a
+candidate independently of editable project revision and never selects it.
+
+Production bootstrap leaves speech unavailable until a qualified adapter is
+installed explicitly. Synthetic adapters require a test registry and retain
+`test_only` evidence. No general installation API, real inference, training,
+scoped cancellation or timeline replacement is established by this writer proof.

@@ -155,3 +155,35 @@ remain D1 work.
 See [the handoff](../docs/development-handoff.md) and
 [NF-22 acceptance](../docs/22-validation-and-migration.md). Passing this proof
 harness does not pass P01-P04 or finish D1.
+
+## Narration persistence proof (schema 3)
+
+Preserve scripts, optional scenes, fixed voice inputs, generated candidates,
+reviews and explicit selection history across restart using the schema-3 writer.
+Start it only with a new empty fixture workspace:
+
+```powershell
+$env:PYTHONPATH = Join-Path (Get-Location) 'd1'
+.\.logs\d1-env\Scripts\python.exe -m nagiflow_d1 core --workspace .logs/ai-workspaces/new-narration/Workspace --workspace-schema 3
+```
+
+The default remains schema 2. Neither writer migrates or writes the other's
+workspace; use each preserved workspace's matching binary. Do not point this
+command at existing review or legacy data. `command` and `mcp` attach to that
+same writer. `operations.describe` exposes exact narration argument/result
+schemas and permissions; named MCP tools use those argument models under an
+`arguments` object. `job.inspect` / `job.wait` share speech IDs; `job.wait` returns
+a bounded immediate event snapshot after `after_sequence` (up to 100 events),
+without long polling. Project summaries expose the most recent 200 narration
+revision references, selection history and review decisions, with truncation
+explicitly indicated; all earlier versions remain retained in SQLite.
+
+Speech installation is an explicit curated bootstrap dependency. Profiles require
+managed PCM16 reference versions and verified ModelBundle components/settings;
+without a qualified installation registration/submission reports unavailable.
+Existing records remain readable and authored scripts remain editable. The test
+harness installs two independent synthetic engines only in a test registry;
+production contains no Echo/Silent substitute. No real voice generation or quality
+approval is established. Timeline insertion/replacement and UI are later stages;
+unsupported sidecars block plain composition save instead of losing their identity.
+See [Session 2 evidence](../docs/d1/2026-10-12-narration-persistence.md).

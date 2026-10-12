@@ -20,6 +20,7 @@ def main() -> int:
     core.add_argument("--import-root", type=Path, action="append", default=[])
     core.add_argument("--ready", type=Path)
     core.add_argument("--native", type=Path)
+    core.add_argument("--workspace-schema", type=int, choices=(2, 3), default=2)
     command = sub.add_parser("command")
     command.add_argument("--workspace", type=Path, required=True)
     command.add_argument("--input", type=Path)
@@ -66,7 +67,13 @@ def main() -> int:
         if args.role == "core":
             from .transport import serve
 
-            serve(args.workspace, args.import_root, args.ready, args.native)
+            serve(
+                args.workspace,
+                args.import_root,
+                args.ready,
+                args.native,
+                args.workspace_schema,
+            )
             return 0
         from .transport import call
 

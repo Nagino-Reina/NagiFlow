@@ -51,7 +51,6 @@
           "type": "string"
         },
         "implemented": {
-          "const": false,
           "default": false,
           "title": "Implemented",
           "type": "boolean"

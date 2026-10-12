@@ -49,15 +49,25 @@ def serve(
     import_roots: list[Path],
     ready: Path | None = None,
     native: Path | None = None,
+    workspace_schema: int = 2,
+    speech=None,
 ) -> None:
     """Explicitly started proof core; caller owns its process lifecycle.
 
     Automatic background startup/idle exit is intentionally not advertised yet.
     D1's entire workspace is granted to this OS owner; no remote/project subgrants.
     """
-    store = Store(workspace, import_roots)
+    if workspace_schema == 3:
+        from .narration_store import NarrationStore
+
+        store = NarrationStore(workspace, import_roots, speech=speech)
+    elif workspace_schema == 2:
+        store = Store(workspace, import_roots)
+    else:
+        raise ValueError("Unsupported workspace schema")
     connection_file = store.workspace / "connection.json"
     runner = None
+    speech_runner = None
     try:
         if native:
             from .bootstrap import configure_media
@@ -67,6 +77,11 @@ def serve(
 
         runner = JobLoop(store)
         runner.start()
+        if workspace_schema == 3:
+            from .speech_jobs import SpeechJobs
+
+            speech_runner = SpeechJobs(store)
+            speech_runner.start()
         protect_workspace(store.workspace)
         identity = hashlib.sha256(
             str(store.workspace).casefold().encode("utf-8")
@@ -113,6 +128,8 @@ def serve(
                     except (ValueError, OSError, EOFError):
                         continue
     finally:
+        if speech_runner:
+            speech_runner.stop()
         if runner:
             runner.stop()
         connection_file.unlink(missing_ok=True)

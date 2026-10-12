@@ -1,13 +1,19 @@
 """Named, typed MCP tools forwarding to the same local core as the CLI and UI."""
 
 from pathlib import Path
+import inspect
+from typing import Annotated
 from uuid import uuid4
+
+from pydantic import BeforeValidator
 
 from mcp.server.mcpserver import MCPServer
 
 from .composition import Composition
 from .contracts.media import ModuleBinding
+from .contracts import narration as narration_contracts
 from .transport import call
+from .storage import canonical
 
 
 def make_server(workspace: Path) -> MCPServer:
@@ -244,5 +250,61 @@ def make_server(workspace: Path) -> MCPServer:
             project_id=project_id,
             arguments={"job_id": job_id},
         )
+
+    descriptions = command("operations.describe")["result"]["operations"]
+    for operation, inputs, _, effect, _, _ in narration_contracts.OPERATIONS:
+        if operation not in descriptions:
+            continue
+
+        def install_tool(operation, inputs, effect):
+            wire_inputs = Annotated[
+                inputs,
+                BeforeValidator(
+                    lambda value: inputs.model_validate_json(canonical(value))
+                ),
+            ]
+
+            def handler(**kwargs):
+                arguments = kwargs.pop("arguments").model_dump(mode="json")
+                return command(operation, arguments=arguments, **kwargs)
+
+            annotations = {
+                "workspace_id": str,
+                "project_id": str,
+                "arguments": wire_inputs,
+                "return": dict,
+            }
+            if effect != "query":
+                annotations.update(expected_revision=int, idempotency_key=str)
+            handler.__name__ = operation.replace(".", "_")
+            handler.__doc__ = f"Execute {operation} through the scoped single writer; preserve contract v1."
+            handler.__annotations__ = annotations
+            handler.__signature__ = inspect.Signature(
+                [
+                    inspect.Parameter(
+                        name, inspect.Parameter.KEYWORD_ONLY, annotation=model
+                    )
+                    for name, model in annotations.items()
+                    if name != "return"
+                ],
+                return_annotation=dict,
+            )
+            server.tool()(handler)
+
+        install_tool(operation, inputs, effect)
+
+    if "job.wait" in descriptions:
+
+        @server.tool()
+        def job_wait(
+            workspace_id: str, project_id: str, job_id: str, after_sequence: int = 0
+        ) -> dict:
+            """Read a bounded immediate job/event snapshot after a durable sequence cursor."""
+            return command(
+                "job.wait",
+                workspace_id=workspace_id,
+                project_id=project_id,
+                arguments={"job_id": job_id, "after_sequence": after_sequence},
+            )
 
     return server

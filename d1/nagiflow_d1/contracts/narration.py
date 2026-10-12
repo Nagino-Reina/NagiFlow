@@ -628,7 +628,7 @@ class OperationDescriptor(FrozenModel):
         "project.read", "project.edit", "generation.submit", "quality.review"
     ]
     project_revision: Literal["read", "check", "advance"]
-    implemented: Literal[False] = False
+    implemented: bool = False
 
 
 # Session 2 registers these schemas with the single writer, CLI and named MCP tools.
@@ -759,6 +759,11 @@ class NarrationOperationCatalogue(RootModel[tuple[OperationDescriptor, ...]]):
     pass
 
 
+PERSISTED_OPERATIONS = frozenset(
+    row[0] for row in OPERATIONS if not row[0].startswith("narration.replace")
+)
+
+
 def operation_catalogue() -> NarrationOperationCatalogue:
     return NarrationOperationCatalogue(
         tuple(
@@ -769,6 +774,7 @@ def operation_catalogue() -> NarrationOperationCatalogue:
                 effect=effect,
                 permission=permission,
                 project_revision=revision,
+                implemented=name in PERSISTED_OPERATIONS,
             )
             for name, inputs, outputs, effect, permission, revision in OPERATIONS
         )

@@ -124,7 +124,14 @@ def test_generated_schemas_and_operation_descriptors_match():
         (ROOT / "contracts/narration-operations.json").read_text(encoding="utf-8")
     )
     assert catalogue == n.operation_catalogue().model_dump(mode="json")
-    assert all(not entry["implemented"] for entry in catalogue)
+    assert {
+        entry["operation"] for entry in catalogue if entry["implemented"]
+    } == n.PERSISTED_OPERATIONS
+    assert all(
+        not entry["implemented"]
+        for entry in catalogue
+        if entry["operation"].startswith("narration.replace")
+    )
     assert len({entry["operation"].replace(".", "_") for entry in catalogue}) == len(
         catalogue
     )
