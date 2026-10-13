@@ -1,9 +1,83 @@
 # Development handoff
 
-Updated: 2026-10-12. This records implementation evidence and the next task;
+Updated: 2026-10-13. This records implementation evidence and the next task;
 it does not replace target specifications or authorize new scope.
 
 ## Current objective
+
+NF-28 **Session 3 is complete within its bounded workspace UI acceptance** on
+2026-10-12. [The Session 3 record](d1/2026-10-12-ai-workspaces-ui.md) owns exact
+commands, visible Windows evidence, retained failures and limits. Edit, Models
+and Assets share the existing Qt/MLT studio and Reina Theme. Narration controls
+invoke Session 2 public handlers; project/clip origin, selections, scroll and
+pending text survive page changes and writer/GUI restart. External revisions
+preserve drafts and require explicit resolution. Stale/test-only candidates
+retain their identity and cannot become approved replacements.
+
+Models separates pinned model references, fixed voice inputs and execution
+modules; unavailable dataset preparation, training, evaluation and publication
+entries explain their missing implementation. Shared tasks show actual jobs,
+states/errors/artifacts and labeled test evidence; unknown resource/progress/ETA
+and total elapsed time stay unknown. Schema 3 has only small additive read-only
+job summary/inspection fields. There is no new writer, provider or second frontend.
+
+Actual starting Git state was clean at `49fccad`, with `73038ba` / `69dba37`
+preceding it. The snapshot/plan/logs/diff live under
+`.logs/ai-workspaces/2026-10-12-session-3-01/`. Final D1 regression: 103 passed;
+Ruff check/format (existing desktop exclusion) and affected QML lint passed.
+`visible-06/check/result.json` records 16 interaction groups on the visible
+Windows platform, including real MLT preview/export and compact controls.
+`visible-06/reopen-result.json` verifies restarted writer/GUI data, both drafts,
+origin/page and actual QML text/scroll restoration. Normal/compact screenshots for
+all three pages are linked in the record. The synthetic fixture is explicitly
+`test_only`; production contains no synthetic speech installation.
+
+Work stops at Session 3. Real own-voice generation still requires the qualified
+engine/API/model environment and explicitly selected creator reference/transcript
+for Session 4. Voice registration is an advanced contract JSON entry; guided
+input setup, real training, narration insertion/replacement, full D1 and a new
+package are not delivered. Existing review workspaces/packages/shortcuts remain
+preserved. No migration, download, training, commit, push or publication occurred.
+All proof-owned processes have stopped; fresh synthetic workspaces/evidence remain.
+
+### Session 3 commit planning (2026-10-13)
+
+The user requested grouping the remaining work into commits. The
+[Session 3 commit plan](d1/2026-10-13-commit-plan.md) defines two sequential
+groups: job/context queries, workspace and inspector drafts plus consumer tests;
+then complete QML/desktop integration, visible proof tools and documentation.
+Existing history stayed intact. At planning time HEAD was `49fccad` and the
+index was empty.
+
+All pre-planning source/document hashes match the Session 3 accepted version.
+The isolated first tree passed 102 tests with one optional matching-binary case
+skipped because its package was not copied; the final source passed all 103,
+including that binary case. Both trees passed Ruff checks/format (the first keeps
+the untouched desktop exclusion); affected final QML lint passed. Initial sandbox
+path/pipe failures and successful OS-access retries are retained under
+`.logs/commit-planning/2026-10-13-session3-plan/`. No visible GUI/native proof was
+rerun, and no stage, commit, push, packaging or Session 4 implementation occurred.
+
+### Session 3 local commits (2026-10-13)
+
+The user subsequently authorized executing both planned commits. The workspace
+data/draft foundation is `e3ff9f4`; the following desktop integration commit
+contains QML, desktop wiring, proof tools, Session 3 evidence and this handoff.
+Git history provides the second identity without a self-referential hash here.
+The two groups retain the plan's complete-file boundaries.
+
+Pre-stage checks matched every planned file to the tested hashes. Staged and
+committed Git blobs were checked against the working files, with normal Git
+line-ending conversion. Source stayed unchanged; only the plan and this handoff
+received execution records, whose local links and whitespace were checked.
+The already verified first-tree 102-pass/one-skip and final 103-pass results,
+Ruff and QML checks remain applicable; no identical suite or visible/native proof
+was rerun for this commit-only task. Execution snapshots, diffs and commit
+verification records are under `.logs/commit-execution/2026-10-13-session3-01/`.
+No push, tag, publication, packaging, model run or workspace migration occurred.
+The next implementation slice remains NF-28 Session 4.
+
+### Previous narration persistence objective (2026-10-12)
 
 NF-28 **Session 2 is complete within its persistence/command boundary** on
 2026-10-12. [The Session 2 record](d1/2026-10-12-narration-persistence.md)

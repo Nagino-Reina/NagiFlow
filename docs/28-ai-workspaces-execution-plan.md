@@ -2,7 +2,7 @@
 
 建立日期：2026-10-12。用途：讓後續 session 按可驗收的階段，實作編輯、模型、素材三個工作區，以及自身聲音旁白的製作往返流程。
 
-本檔是執行計劃，依使用者的計劃檔偏好使用繁體中文。產品規格、程式、註解與實作證據文件沿用專案英文慣例。2026-10-12 已完成 Session 1 的有界驗收，見[實作紀錄](d1/2026-10-12-narration-contracts.md)；Session 2 也已完成持久化／命令邊界的驗收，見[實作紀錄](d1/2026-10-12-narration-persistence.md)。Session 3–5 尚未執行，不代表 AI 生成、模型訓練或完整 D1 已完成。
+本檔是執行計劃，依使用者的計劃檔偏好使用繁體中文。產品規格、程式、註解與實作證據文件沿用專案英文慣例。2026-10-12 已完成 Session 1 的有界驗收，見[實作紀錄](d1/2026-10-12-narration-contracts.md)；Session 2 也已完成持久化／命令邊界的驗收，見[實作紀錄](d1/2026-10-12-narration-persistence.md)。Session 3 已完成有界工作區介面驗收，見[實作紀錄](d1/2026-10-12-ai-workspaces-ui.md)。Session 4–5 尚未執行，不代表真實 AI 生成、模型訓練或完整 D1 已完成。
 
 ## 1. 目標與本輪範圍
 
@@ -106,6 +106,8 @@
 
 完成條件：實際 Windows 視窗可操作三頁、保存與恢復內容；從編輯片段進入素材頁保留 origin；模型／訓練未接入的狀態如實呈現；缺引擎時仍能使用已有編輯與匯出。提供正常與緊湊布局截圖，不以 offscreen 檢查取代可見視窗的必要驗證。
 
+2026-10-12 驗收紀錄：三頁已沿用既有 Qt／MLT studio 與 Reina Theme；素材操作呼叫 Session 2 公開 handlers，模型／資料集的未接入操作清楚顯示原因。共用任務列呈現實際狀態與測試身份，未知進度／ETA／資源保持未知。已在可見 Windows 視窗驗證三頁、緊湊操作、外部草稿衝突、實際 MLT 預覽／匯出，以及 writer／GUI 重開後的資料、未提交文字、origin、選取與實際捲動恢復。完整 D1 回歸 103 項通過，Ruff 與受影響 QML 檢查通過。正常／緊湊截圖、限制與失敗紀錄見[實作紀錄](d1/2026-10-12-ai-workspaces-ui.md)。聲音登錄目前為進階契約 JSON 入口，沒有真實語音引擎、資料準備或訓練；停在 Session 3，未開始 Session 4／5。
+
 ## 7. Session 4：真實自身聲音生成與候選比較
 
 **目的：** 驗證選定本機引擎的真實輸入／輸出與候選生命週期。
@@ -178,4 +180,4 @@ QML、source/package 及 native proof 沿用 [studio 紀錄](d1/2026-10-07-studi
 
 下一個 session 可以直接使用以下任務描述：
 
-> 請依 `docs/28-ai-workspaces-execution-plan.md` 從 Session 2 開始執行。先確認 `AGENT.md`、交接文件、Session 1 實作紀錄與現有差異，依 narration v1 契約建立新的 schema 3 測試 workspace、單一 writer 持久化／命令、候選工作生命週期與 CLI/MCP 實際 transport 驗證。保留既有 schema 2 審閱 workspace；不要直接跳到介面、模型下載或訓練。未完成 Session 2 驗收時留在該階段，並記錄剩餘工作。
+> Session 3 已完成有界驗收。後續若另行授權，從 Session 4 的引擎／API／模型環境資格檢查開始，先確認最新交接、實際 Git 差異與本人樣本／逐字稿的明確選取。沒有必要前置條件時保留缺口，不能用 synthetic fixture 宣稱自身聲音完成；不要直接跳到 Session 5。

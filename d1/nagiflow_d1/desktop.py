@@ -17,6 +17,7 @@ from .transport import call
 from .preview_client import PreviewClient
 from .playback import Playback
 from .editor import Editor
+from .workspaces import Workspaces
 
 
 class Frames(QQuickImageProvider):
@@ -224,6 +225,7 @@ def run(
     self_test: Path | None = None,
     playback_test: Path | None = None,
     studio_test: Path | None = None,
+    workspace_test: Path | None = None,
 ) -> int:
     os.environ["QT_QUICK_CONTROLS_STYLE"] = "Basic"
     app = QGuiApplication.instance() or QGuiApplication([])
@@ -242,13 +244,24 @@ def run(
         workspace, controller.command, controller.refresh_composition, controller
     )
     controller.errorRaised.connect(lambda message: editor.notice(message, True))
+    workspaces = Workspaces(editor, controller)
+    app.aboutToQuit.connect(workspaces.persist)
     app.aboutToQuit.connect(controller.close)
     engine.addImageProvider("frames", frames)
-    engine.setInitialProperties({"controller": controller, "editor": editor})
+    engine.setInitialProperties(
+        {"controller": controller, "editor": editor, "workspaces": workspaces}
+    )
     engine.load(QUrl.fromLocalFile(str(Path(__file__).with_name("Main.qml"))))
     if not engine.rootObjects():
         raise RuntimeError("Qt Quick proof window failed to load")
     window = engine.rootObjects()[0]
+    if workspace_test:
+        from .workspaces_check import WorkspacesCheck
+
+        checker = WorkspacesCheck(
+            app, window, controller, editor, workspaces, workspace_test
+        )
+        checker.start()
     if studio_test:
         from .studio_check import StudioCheck
 

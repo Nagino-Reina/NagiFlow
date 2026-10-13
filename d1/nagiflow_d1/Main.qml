@@ -8,8 +8,9 @@ ApplicationWindow {
     id: window
     required property var editor
     required property var controller
+    required property var workspaces
     property bool detailsVisible: true
-    property int workspacePage: 0
+    property int workspacePage: window.workspaces.page
     visible: true
     width: Math.min(1500, Math.max(1080, Screen.desktopAvailableWidth-60)); height: Math.min(920, Math.max(740, Screen.desktopAvailableHeight-70))
     minimumWidth: 1080; minimumHeight: 740
@@ -86,8 +87,9 @@ ApplicationWindow {
                     Text { text: "本機專案  /  版本 " + window.editor.revision; color: Studio.Theme.muted; font.pixelSize: 10 }
                 }
                 Item { Layout.fillWidth: true }
-                Studio.ActionButton { objectName: "editTab"; text: "剪輯"; quiet: true; checked: window.workspacePage === 0; onClicked: window.workspacePage=0 }
-                Studio.ActionButton { objectName: "moduleTab"; text: "模組"; glyph: "module"; quiet: true; checked: window.workspacePage === 1; onClicked: window.workspacePage=1 }
+                Studio.ActionButton { objectName: "editTab"; text: "編輯"; quiet: true; checked: window.workspacePage === 0; onClicked: window.workspaces.switchPage(0) }
+                Studio.ActionButton { objectName: "moduleTab"; text: "模型"; glyph: "module"; quiet: true; checked: window.workspacePage === 1; onClicked: window.workspaces.switchPage(1) }
+                Studio.ActionButton { objectName: "assetsTab"; text: "素材"; quiet: true; checked: window.workspacePage === 2; onClicked: window.workspaces.switchPage(2) }
                 Rectangle { implicitWidth: 1; implicitHeight: 20; color: Studio.Theme.line; Layout.leftMargin: 8; Layout.rightMargin: 8 }
                 Studio.ActionButton { text: "匯入"; glyph: "plus"; hint: "匯入素材"; onClicked: importDialog.open() }
                 Studio.ActionButton { objectName: "exportButton"; text: "匯出影片"; glyph: "export"; primary: true; onClicked: exportPopup.open() }
@@ -113,6 +115,7 @@ ApplicationWindow {
                             RowLayout {
                                 Text { text: "專案預覽"; color: Studio.Theme.ink; font.pixelSize: 14; font.weight: Font.DemiBold }
                                 Item { Layout.fillWidth: true }
+                                Studio.ActionButton { objectName: "fromClip"; text: "前往素材"; quiet: true; enabled: !!window.editor.selection.key; onClicked: window.workspaces.fromClip() }
                                 Text { text: "代理預覽  /  " + window.editor.composition.width + " × " + window.editor.composition.height; color: Studio.Theme.muted; font.pixelSize: 11 }
                             }
                             Item {
@@ -141,8 +144,10 @@ ApplicationWindow {
                 }
                 Studio.Timeline { id: timelinePane; model: window.editor; playback: window.controller; SplitView.preferredHeight: 292; SplitView.minimumHeight: 278; SplitView.maximumHeight: 430 }
             }
-            Studio.ModulePanel { model: window.editor }
+            Studio.ModelsPanel { model: window.workspaces; editor: window.editor }
+            Studio.AssetsPanel { model: window.workspaces }
         }
+        Studio.TaskStrip { model: window.workspaces; Layout.fillWidth: true }
         Rectangle {
             Layout.fillWidth: true; Layout.preferredHeight: 34; color: Studio.Theme.surface
             RowLayout {

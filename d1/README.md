@@ -184,6 +184,33 @@ without a qualified installation registration/submission reports unavailable.
 Existing records remain readable and authored scripts remain editable. The test
 harness installs two independent synthetic engines only in a test registry;
 production contains no Echo/Silent substitute. No real voice generation or quality
-approval is established. Timeline insertion/replacement and UI are later stages;
+approval is established. The source Qt studio now exposes the bounded three-workspace UI; timeline
+insertion/replacement remains a later stage;
 unsupported sidecars block plain composition save instead of losing their identity.
 See [Session 2 evidence](../docs/d1/2026-10-12-narration-persistence.md).
+
+## Three-workspace source proof (NF-28 Session 3)
+
+Author scripts and optional scenes, inspect fixed voice/model/reference settings,
+and review/select labeled candidates within the existing Reina Qt/MLT studio.
+Models displays unavailable preparation/training/evaluation entries honestly; the
+shared task strip preserves project ownership and unknown measurements. Local
+text/profile/review drafts and origin/selection/scroll survive page changes and
+restart; external edits require explicit revision resolution.
+
+Use only a new output directory. This visible Windows proof seeds non-private,
+explicitly test-only reference/candidate records offline, then reopens them using
+the production core without a speech engine. It creates schema 3, never migrates
+an existing workspace, and does not rebuild the existing review package.
+
+```powershell
+.\.logs\d1-env\Scripts\python.exe d1/workspaces_proof.py --output .logs/ai-workspaces/new-session3 --native .logs/d1-native/verified/Shotcut
+.\.logs\d1-env\Scripts\python.exe d1/workspaces_proof.py --output .logs/ai-workspaces/new-session3 --native .logs/d1-native/verified/Shotcut --reopen
+```
+
+For manual inspection of that proof-created fixture, append `--reopen --manual`;
+closing its GUI stops its owned core. All actual commands/results, screenshots
+and limitations are in [the Session 3 record](../docs/d1/2026-10-12-ai-workspaces-ui.md).
+Voice registration currently accepts advanced public-contract JSON. Real
+own-voice generation, training, narration timeline insertion/replacement and new
+package qualification remain outside this slice.

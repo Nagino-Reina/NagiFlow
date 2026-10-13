@@ -27,6 +27,7 @@ Rectangle {
                 id: captionText
                 objectName: "captionText"
                 text: panel.model.draftText
+                onTextChanged: { if (text !== panel.model.draftText) panel.model.editDraft(text, propertySlider.value); }
                 wrapMode: TextEdit.Wrap; color: Theme.ink; font.pixelSize: 14; padding: 12
                 selectByMouse: true; selectionColor: Theme.focus; selectedTextColor: Theme.studio
                 Accessible.name: "字幕內容"
@@ -45,11 +46,13 @@ Rectangle {
             from: panel.model.selection.kind === "caption" ? 8 : panel.model.selection.kind === "audio" ? -60 : 0
             to: panel.model.selection.kind === "caption" ? 64 : panel.model.selection.kind === "audio" ? 12 : 100
             value: panel.model.draftValue; stepSize: 1
+            onMoved: panel.model.editDraft(captionText.text, value)
             Accessible.name: panel.model.selection.kind === "caption" ? "文字大小" : panel.model.selection.kind === "audio" ? "音量" : "不透明度"
             background: Rectangle { x: propertySlider.leftPadding; y: propertySlider.topPadding + propertySlider.availableHeight/2-height/2; width: propertySlider.availableWidth; height: 3; radius: 2; color: Theme.line; Rectangle { width: propertySlider.visualPosition*parent.width; height: parent.height; color: Theme.focus; radius: 2 } }
             handle: Rectangle { x: propertySlider.leftPadding + propertySlider.visualPosition*(propertySlider.availableWidth-width); y: propertySlider.topPadding + propertySlider.availableHeight/2-height/2; width: 14; height: 14; radius: 7; color: Theme.ink; border.width: propertySlider.activeFocus ? 3 : 0; border.color: Theme.focus }
         }
         ActionButton { objectName: "applyButton"; text: "套用變更"; glyph: "check"; primary: true; Layout.fillWidth: true; enabled: !panel.playback.busy; onClicked: panel.model.apply(captionText.text, propertySlider.value) }
+        ActionButton { objectName: "discardEditorDraft"; text: "放棄草稿並載入最新"; Layout.fillWidth: true; enabled: !panel.playback.busy; onClicked: panel.model.discardDraft() }
         Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Theme.line }
         GridLayout {
             columns: 2; columnSpacing: 20; rowSpacing: 12; Layout.fillWidth: true

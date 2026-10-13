@@ -22,6 +22,7 @@ class StudioCheck(QObject):
         self.stage = 0
         self.started = time.monotonic()
         self.results = []
+        self.initial_assets = len(editor.assets)
         self.timer = QTimer(self)
         self.timer.setInterval(180)
         self.timer.timeout.connect(self.tick)
@@ -161,6 +162,11 @@ class StudioCheck(QObject):
                 self.click("moduleTab")
                 self.record("caption_edit_and_typing_shortcut_isolation")
             elif self.stage == 11:
+                scroll = self.item("modelsScroll")
+                flick = scroll.property("contentItem")
+                flick.setProperty(
+                    "contentY", max(0, flick.property("contentHeight") - flick.height())
+                )
                 self.capture("modules")
                 self.click("toggleModule")
                 assert not self.editor.modules[0]["enabled"]
@@ -198,7 +204,7 @@ class StudioCheck(QObject):
                         str(self.editor.workspace / "Import" / "ocean-1.png")
                     )
                 )
-                assert len(self.editor.assets) == 5
+                assert len(self.editor.assets) == self.initial_assets + 1
                 self.click("insertAsset")
             elif self.stage == 17:
                 assert len(self.editor.composition["layers"]) == 5
