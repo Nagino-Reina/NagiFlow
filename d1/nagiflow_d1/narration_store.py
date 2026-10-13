@@ -352,6 +352,14 @@ class NarrationStore(Store):
                 "history_truncated": len(records) > 200,
                 "history_policy": "immutable_revisions",
             }
+            result["jobs"] = [
+                {"id": row["id"], "kind": row["kind"]}
+                for row in self.db.execute(
+                    "SELECT id,'media' AS kind FROM job WHERE project_id=? "
+                    "UNION ALL SELECT id,'speech' AS kind FROM speech_job WHERE project_id=?",
+                    (req.project_id, req.project_id),
+                )
+            ]
 
         return result
 
@@ -656,6 +664,14 @@ class NarrationStore(Store):
                         "state": row["state"],
                         "attempt_id": request.attempt_id,
                         "input_sha256": request.input_sha256,
+                        "segment": request.intent.segment.segment.model_dump(
+                            mode="json"
+                        ),
+                        "voice": request.intent.voice.profile.model_dump(mode="json"),
+                        "evidence_kind": "test_only"
+                        if json.loads(row["installation"])["manifest"]["execution_mode"]
+                        == "test_only"
+                        else "engine_output",
                         "candidate_id": row["candidate_id"],
                         "error": row["error"],
                         "events": events,

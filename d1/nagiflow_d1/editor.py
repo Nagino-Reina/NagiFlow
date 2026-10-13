@@ -35,6 +35,8 @@ class Editor(QObject):
         self.history = []
         self.future = []
         self._waveforms = {}
+        self._drafts = {}
+        self._context_path = workspace / "studio-editor-context.json"
         try:
             self._layout = json.loads(
                 (workspace / "studio-layout.json").read_text(encoding="utf-8")
@@ -48,6 +50,14 @@ class Editor(QObject):
             else {}
         )
         self.reload()
+        try:
+            context = json.loads(self._context_path.read_text(encoding="utf-8"))
+            if context.get("project_id") == self.summary["id"]:
+                self._drafts = context.get("drafts", {})
+                self._selected = context.get("selected", self._selected)
+                self._asset = context.get("asset", "")
+        except (OSError, ValueError):
+            pass
         self.select(self._selected)
         self.timer = QTimer(self)
         self.timer.setInterval(700)
@@ -57,7 +67,9 @@ class Editor(QObject):
         response = self.invoke(operation, arguments, **context)
         if response["status"] != "ok":
             error = response["error"]
-            raise RuntimeError(f"{error['code']}: {error['message']}")
+            raise RuntimeError(
+                f"{error['code']}: {error.get('message', 'Invalid command input')}"
+            )
         return response["result"]
 
     def notice(self, message, error=False):
@@ -90,7 +102,7 @@ class Editor(QObject):
 
     @Property("QVariantMap", notify=changed)
     def composition(self):
-        return self.summary.get("composition", {})
+        return self.summary.get("composition") or {}
 
     @Property("QVariantList", notify=changed)
     def assets(self):
@@ -248,21 +260,74 @@ class Editor(QObject):
             if selected.get("kind") == "audio"
             else selected.get("opacity", 1) * 100
         )
+        draft = self._drafts.get(self._selected)
+        if draft:
+            self._draft_text, self._draft_value = draft["text"], draft["value"]
+            if draft["composition"] != self.composition:
+                self.notice("媒體已改版；本機屬性草稿仍保留。請對照後再套用。", True)
+        self.saveContext()
         self.selectionChanged.emit()
         self.changed.emit()
 
     @Slot(str)
     def selectAsset(self, identity):
         self._asset = identity
+        self.saveContext()
         self.changed.emit()
 
-    def commit(self, composition):
+    @Property(bool, notify=changed)
+    def hasDraft(self):
+        return bool(self._drafts)
+
+    @Slot(str, float)
+    def editDraft(self, text, value):
+        if text == self._draft_text and value == self._draft_value:
+            return
+        previous = self._drafts.get(self._selected, {})
+        self._drafts[self._selected] = {
+            "text": text,
+            "value": value,
+            "revision": previous.get("revision", self.revision),
+            "composition": previous.get("composition", deepcopy(self.composition)),
+        }
+        self._draft_text, self._draft_value = text, value
+        self.saveContext()
+        self.changed.emit()
+
+    @Slot()
+    def saveContext(self):
+        try:
+            self._context_path.write_text(
+                json.dumps(
+                    {
+                        "project_id": self.summary["id"],
+                        "selected": self._selected,
+                        "asset": self._asset,
+                        "drafts": self._drafts,
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+        except OSError as exc:
+            self.notice("屬性草稿無法保存。" + str(exc), True)
+
+    @Slot()
+    def discardDraft(self):
+        self._drafts.pop(self._selected, None)
+        self.reload()
+        self.select(self._selected)
+        self.refresh_preview(self.summary)
+        self.notice("已明確放棄本機屬性草稿，重新載入最新組裝。")
+
+    def commit(self, composition, expected=None):
         self.result(
             "composition.set",
             {"composition": composition},
-            expected_revision=self.revision,
+            expected_revision=self.revision if expected is None else expected,
             idempotency_key=uuid4().hex,
         )
+        self._drafts.pop(self._selected, None)
         self.reload()
         self.select(self._selected)
         try:
@@ -284,7 +349,10 @@ class Editor(QObject):
                 item["gain_db"] = float(value)
             else:
                 item["opacity"] = float(value) / 100
-            self.commit(updated)
+            self.commit(
+                updated,
+                self._drafts.get(self._selected, {}).get("revision", self.revision),
+            )
             self.history.append(before)
             self.history = self.history[-30:]
             self.future.clear()
