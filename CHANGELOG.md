@@ -1,8 +1,9 @@
 # Changelog
 
 All notable changes to NagiFlow are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/); versions track the
-[roadmap milestones](docs/15-roadmap-and-milestones.md).
+[Keep a Changelog](https://keepachangelog.com/). Versions 0.1.0 and 0.2.0 describe
+the retired Vue/FastAPI prototype and tracked the roadmap milestones of the
+earlier design, which is in Git history.
 
 ## [0.2.0] — P1 · MVP
 

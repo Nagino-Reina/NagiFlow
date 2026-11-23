@@ -1,7 +1,67 @@
 # Development handoff
 
-Updated: 2026-10-13. This records implementation evidence and the next task;
+Updated: 2026-11-23. This records implementation evidence and the next task;
 it does not replace target specifications or authorize new scope.
+
+## Restart from requirements (2026-11-23)
+
+On 2026-11-23 the user decided to rebuild NagiFlow from requirements as a browser
+interface with a backend server, treating it as a new project. The work order is
+requirements, evaluation of existing solutions (ADRs), architecture, then
+implementation; a stage starts after the documents of the stage before it are
+approved.
+
+- The product requirements document PRD-NF v1.0 was approved by the user on
+  2026-11-23 and revised the same day up to v1.9 with additions the user ruled
+  on one group at a time. It is written in Traditional Chinese and kept outside
+  the repository.
+- The user approved `docs/01-vision.md`, `docs/02-user-flows.md`,
+  `docs/03-requirements.md` and `docs/14-glossary.md` on 2026-11-23. This closes
+  the requirements stage.
+- On branch `feature/docs-restart` the earlier design documents (`docs/01-…` to
+  `docs/28-…`) were removed from the working tree; they remain at `0934ce5`.
+  `docs/` holds the new documentation skeleton: the index, 01 to 04, 14,
+  `adr/` with ADR-0001, and `features/`. `docs/01-vision.md`,
+  `docs/02-user-flows.md`, `docs/03-requirements.md` and `docs/14-glossary.md`
+  were written from PRD-NF on 2026-11-23. `docs/04-architecture.md` holds
+  skeleton placeholders as of 2026-11-23; it is written in the architecture
+  stage. `README.md`, `AGENT.md`,
+  `CLAUDE.md` and `CHANGELOG.md` were updated to the new direction. No code
+  changed and no tests were run, because only documents changed.
+- Limitation: `d1/`, `docs/d1/` and the sections below cite the withdrawn
+  documents by path and by the IDs NF-01 to NF-28. Those links do not resolve in
+  the working tree, and those IDs do not refer to the new `docs/` files.
+- The skeleton provides root files for a public repository that this repository
+  lacks: `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` and `.github/`
+  (pull request template, issue templates, CODEOWNERS). They are to be added after
+  the requirements documents are complete.
+- Open points in `docs/03-requirements.md`: the acceptance conditions of FR-6.2
+  and FR-6.3 and of the 3D animation stage are set later, as those rows state; the
+  32 GB memory figure in NFR-2 is an estimate to be measured.
+- On 2026-11-23 the requirements were compared with the files of earlier audiobook,
+  image and video work and with earlier planning documents, and the gaps the user
+  accepted were added to 02 and 03. Topics from that comparison left for later:
+  - Feature specs to write in the design stage, at the user's request: asset
+    management (the global, project and character scopes of FR-1.5, tags, status,
+    usage), tasks and system resources (FR-7.2, FR-7.6, FR-7.7), and comparing
+    and selecting candidates (FR-1.6).
+  - Details to settle in those and other feature specs: entering readings by
+    phonetic notation, filtering by review state, mapping feedback on a delivery
+    to sentences, export formats for scripts, relinking moved asset files,
+    retention and clean-up of candidates, how data sets are built.
+  - For the revision of Flow 5 after a first 3D piece: asset status and
+    compatibility checks before use, settings decided once per character or
+    stage, a library of reference works, automatic measurements, the offset
+    between music and motion.
+  - For the character flow before stage 4 and for FR-8.3 and FR-8.4: persona,
+    memory and emotion of a character, driving a character from a camera or a
+    video, comparing two versions of a character model.
+- Next bounded task: plan the evaluation of existing solutions, recorded as ADRs
+  under `docs/adr/`. The plan needs the user's approval before the evaluation
+  starts.
+
+The sections below predate the restart. The audiobook production request under
+"Current objective" continues with the utilities in `tools/`.
 
 ## Current objective
 

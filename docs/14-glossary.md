@@ -1,0 +1,25 @@
+# 14 Glossary
+
+> Doc ID: NF-14
+
+This is the source of truth for project terminology. A proper term is defined once here when it appears in other documents. Terms the project itself defines are listed first; terms that come from outside the project follow.
+
+## Project terms
+
+| Term | Definition |
+|------|------------|
+| Character | A figure that appears in works, with assets of its own such as a voice model, images and a rig. A character is independent of projects and can be used in several. See FR-1.5 in [03 Requirements](03-requirements.md). |
+| Engine | External software that performs AI generation or training, for example a speech synthesis or image generation program. The project uses an engine's computation as it is and does not reuse the engine's own interface or usage flow. |
+| Module | The form in which an engine joins the tool. A module provides one thing: given input and parameters, run once and return the output. See design principle 3 in [01 Vision & Scope](01-vision.md) and FR-7.1 in [03 Requirements](03-requirements.md). |
+| Project | The container for one piece of work, holding its working state and the assets that belong only to it. See FR-1.1 and FR-1.5 in [03 Requirements](03-requirements.md). |
+| Prompt management | Saving each element of an image prompt (main character, scene, action, extra theme) on its own so that it can be reused in later prompts. See FR-4.3 in [03 Requirements](03-requirements.md). |
+
+## External terms
+
+| Term | Definition |
+|------|------------|
+| ControlNet | A technique that conditions image generation on a reference image, used to fix composition or pose. |
+| Fine-tuning | Further training of an existing model on a small data set, for example a speech model on one person's recordings. |
+| LoRA | Low-Rank Adaptation: a small fine-tuned add-on to an image model, trained for a character or a theme and selected at generation time. |
+| MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
+| Skeletal animation | Animating a character by moving a hierarchy of bones to which its artwork or mesh is attached. |

@@ -1,0 +1,42 @@
+# Architecture Decision Records (ADR)
+
+One file per significant technical decision (database, framework, architectural pattern, etc.), with its own four-digit numbering: `0001-title.md`, incrementing, never reused.
+
+## Status Flow
+
+`Proposed → Accepted → (Superseded →ADR-XXXX / Deprecated)`.
+
+**Supersede, don't rewrite**: when a decision changes, open a new ADR and mark the old one "Superseded (→ADR-XXXX)", keeping the old file so the reasoning behind the earlier decision stays readable.
+
+## Format
+
+```markdown
+# ADR-0001: [Decision Title]
+
+- Status: Proposed / Accepted / Deprecated / Superseded (→ADR-XXXX)
+- Date: YYYY-MM-DD
+- Deciders:
+
+## Context
+What problem are we solving? What constraints apply?
+
+## Options Considered
+1. Option A — pros / cons
+2. Option B — pros / cons
+
+## Decision
+We chose ___, because ___.
+
+## Consequences
+- Positive:
+- Negative / costs:
+- Follow-ups:
+```
+
+## Project ADRs
+
+The status of a record is stated in the record itself.
+
+| # | Title |
+|---|-------|
+| 0001 | [Record Architecture Decisions](0001-record-architecture-decisions.md) |

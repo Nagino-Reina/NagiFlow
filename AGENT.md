@@ -9,9 +9,10 @@ The user's current instructions take precedence.
 1. Read `README.md` and `docs/development-handoff.md`.
 2. Inspect `git status --short` and the diff of files you will touch. Existing
    uncommitted work may belong to the user or other agent; preserve it.
-3. Read the owning spec and applicable directory rules. For D1 start with
-   `docs/24-d1-execution-plan.md`; follow relevant links instead of loading every
-   historical document.
+3. Read the [documentation index](docs/README.md), the owning document and
+   applicable directory rules. Work follows a fixed order: requirements, evaluation
+   of existing solutions (ADRs), architecture, implementation. Do not start a stage
+   before the documents of the stage before it are approved.
 4. Identify the authorized outcome and required evidence. Continue routine work
    within scope without repeated confirmation. Resolve material product ambiguity
    before implementing dependent behavior.
@@ -21,34 +22,35 @@ and commit messages in English; retain the language of existing non-English file
 
 ## Source of truth
 
-- NF-01 through NF-23 define target design and historical dispositions. NF-26
-  records reference evidence; NF-27 owns the module interface catalogue. NF-24
-  defines the current D1 slice and cannot silently weaken NF-22 acceptance.
-- Source/tests show implementation; the handoff records observed evidence.
-- OneDrive planning/reviews and old P0/P1/P2 labels are historical. They do not
-  certify desktop editing.
+- `docs/01-vision.md` to `docs/03-requirements.md` define what to build. They are
+  the engineering form of the approved product requirements document (PRD-NF,
+  kept outside the repository). `docs/adr/` records technical decisions;
+  `docs/04-architecture.md` and later documents define the design.
+- The repository is public. Its documents state the purpose of the project and
+  leave out the personal circumstances of the user, clients and specific jobs.
+- The design documents of the earlier series (NF-01 to NF-28) were withdrawn on
+  2026-11-23 and are in Git history at `0934ce5`. They, the OneDrive planning and
+  reviews, and old P0/P1/P2 labels are historical: consult them when the user
+  refers to them, not as a premise for new design.
+- `d1/`, `tools/`, `docs/d1/` and handoff entries dated before 2026-11-23 belong
+  to the earlier desktop proof and the audiobook utilities. Source/tests show that
+  implementation; the handoff records observed evidence.
 - Distinguish required behavior, candidate implementation and verified results.
   Never turn missing engines into successful Echo/Silent production acceptance.
 
-## Architecture invariants
+## Design principles and architecture
 
-- Interface-first modularity is the first principle. Define per-slice contracts,
-  schemas and behavioral fixtures before module implementation. Domain features,
-  providers, UI and transports depend on public ports, not private implementations;
-  no candidate technology or model family defines the platform kernel.
-- Desktop multimedia editing is primary. Qt/PySide6 and MLT are first candidates,
-  subject to P01-P03. Windows first; do not build two complete alternative UIs.
-- Python core imports neither Qt nor FastAPI. UI/CLI/MCP share handlers,
-  validation, authorization, revision rules and results.
-- One writer owns a workspace; workers never mutate its database directly.
-- Pin AssetVersions and run inputs. Preserve candidates, approvals and exports;
-  new results never silently replace selected content.
-- Durable jobs, preview and live sessions have distinct lifecycles. Reconcile
-  unknown work before retrying; lease expiry does not prove execution stopped.
-- Raw frames/audio bypass JSON control traffic. Rational time and a shared
-  composition compiler govern preview/export; never silently stretch speech.
-- Preserve existing data and behavior tests. Migrate copies with matching-binary
-  rollback evidence; never run old/new writers against the same live data.
+- The product is a multimedia editor extended with AI generation, used through a
+  browser interface with a backend server on the user's own computer. Its design
+  principles are in `docs/01-vision.md`.
+- The architecture is undecided until its ADRs are accepted. No candidate
+  technology or model family is a premise; the Qt/PySide6 and MLT direction of the
+  earlier design applies only to the `d1/` code.
+- Do not write new product code before the architecture stage is approved.
+  Maintaining the audiobook utilities in `tools/` for production work in progress
+  continues when the user asks for it.
+- Preserve existing data and behavior tests. Work on copies; never run old and new
+  writers against the same live data.
 
 ## Codex / Claude Code cooperation
 
@@ -70,13 +72,13 @@ launch another paid agent/session just because it is installed.
 
 ## Implementation and verification
 
-Build the smallest coherent end-to-end slice. Use the extracted legacy behavior
-record and Git history when adapting domain/provider behavior;
-avoid directory-wide rewrites, speculative frameworks and unrelated cleanup.
-Maintain schemas and behavior examples alongside their owning implementation.
+Build the smallest coherent end-to-end slice. Avoid directory-wide rewrites,
+speculative frameworks and unrelated cleanup. Maintain schemas and behavior
+examples alongside their owning implementation.
 
-D1 requires Python 3.12. Use its isolated `.logs/d1-env` environment; system
-Python may differ. The retired Vue/FastAPI app is not a development entry point.
+The `d1/` code requires Python 3.12 and its isolated `.logs/d1-env` environment;
+system Python may differ. This applies only to work on `d1/` and `tools/`. The
+retired Vue/FastAPI app is not a development entry point.
 
 Run focused tests/lint for the changed behavior. Persistence, idempotency, timing
 and recovery need failure-path evidence. Use isolated temporary workspaces and
