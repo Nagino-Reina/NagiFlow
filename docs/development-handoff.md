@@ -5,6 +5,632 @@ it does not replace target specifications or authorize new scope.
 
 ## Current objective
 
+### First production request: "我媽" audiobook (started 2026-11-10)
+
+The user asked for an audiobook of `目標文稿/我媽/我媽_錄音版.pdf` in the yao
+voice, due Friday 2026-11-13, in three steps: sentence sheet, per-sentence
+audition with regeneration, then one merged file per chapter.
+
+- The sentence sheet is `目標文稿/我媽/目標文稿分句.xlsx` in the user's OneDrive
+  voice folder. It keeps the column layout of the earlier projects there and adds
+  chapter, section, length, note and paragraph columns. Its text matches the PDF
+  character for character, except that the bopomofo "ㄧ" used as the character
+  "一" was replaced. Source typos are flagged in the note column.
+- Work files are under `.logs/ai-workspaces/2026-11-10-wo-ma-audiobook/`:
+  `export.py` (sheet to `segments.json`), `gpt/generate.py` (one WAV per unit,
+  resumable, run from the GPT-SoVITS folder with its bundled Python),
+  `assemble.py` (per-section bundle for the audition utility under `review/NN/`).
+  Generation reuses the 2026-10-13 GPT-SoVITS setup: yaoV2 weights, the same
+  reference clip, seed 43.
+- The 2026-11-10 session generated the first section only and opened it in the
+  audition utility; `gpt/progress.json`, `gpt/units.jsonl` and `review/` show how
+  far generation and assembly have gone. Generating the remaining sections needs
+  the user's go-ahead.
+- Decisions made by the user on 2026-11-10: the reference clip is the
+  "推開雅致的深色木門" slice of the yao training material; titles are read at
+  0.8 speed and body text at 0.9; Taiwan readings replace mainland ones
+  (`gpt/taiwan_readings.py`); pauses are evened at assembly (`pauses.py`); the
+  merged output is one file per numbered section, not per chapter. Merging waits
+  for the user's audition of each section. Keep a single audition window open.
+- State when the 2026-11-10 session ended: every unit of all sections had been
+  generated without failures (`gpt/units.jsonl`) and every section had a bundle
+  under `review/NN/`. The user had auditioned sections 1 and 2 only. Section 1
+  was corrected from the first round of markers (`review/01/notes-round1.json`);
+  the corrected take had no new markers. Section 2 markers are in
+  `review/02/audition-notes.json` and were not acted on; all four are readings:
+  "姊妹" as jiě mèi, "奇葩" as qí pá, "只好藝術" with 好 as hào, and "衣服" with
+  a full second tone on 服. Each is a word-level entry for
+  `gpt/taiwan_readings.py`; check the other sections for the same words, then
+  regenerate the affected units, reassemble, and move the old notes aside first
+  because notes are pinned to the audio hash.
+- 2026-11-11: the user auditioned section 3 (markers: 石頭 with an inaudible
+  頭, 盡可能 read jǐn instead of jìn, 熟睡著 read zháo instead of zhe). The
+  section 2 and 3 markers were fixed in `gpt/taiwan_readings.py` for the whole
+  book: 姊 as jiě, 盡 as jìn except 儘管, 奇葩 as qí pá, 石頭 as shí tóu, 衣服
+  with full-tone 服, 熟睡著 with neutral 著, and 只好藝術 sent to the engine
+  as the homophone 止號藝術. The engine simplifies 盡 and 儘 to one character
+  but leaves 著 unchanged. 74 units were regenerated; the takes from before the
+  reading changes are in `units-before-readings-2/` and
+  `units-before-readings-3/`. Sections 2–48 were reassembled, and the old
+  markers were kept as `review/02/` and `review/03/notes-round1.json`. To find
+  which units a reading change affects, compare the engine's phones for every
+  unit before and after the change, and regenerate only the units whose phones
+  differ. Next: the user re-auditions sections 2 and 3, then continues from
+  section 4.
+- 2026-11-11 correction: the first regeneration used the old 2026-10-13
+  reference clip, because the user's chosen clip had been passed as an argument
+  and `gpt/generate.py` still defaulted to the old one. Those takes had low,
+  raspy phrase endings and are kept in `units-wrong-reference/`. The default
+  now is the chosen clip, so regenerate with
+  `runtime/python.exe -I <workspace>/gpt/generate.py FIRST LAST --only ID ...`
+  from the GPT-SoVITS folder and no reference arguments. Before a bulk
+  regeneration, regenerate one unchanged unit and confirm its hash matches the
+  existing file. `gpt/generate.py --respell PHRASE=SPOKEN` tries a homophone
+  for one run; `review/02-retake*/` hold the seed and homophone trials made
+  with the wrong reference and can be deleted.
+- After regenerating the 74 units with the chosen reference, their phrase
+  endings measured like the earlier takes (share of loud frames without
+  detectable pitch in the last 0.3 s of each phrase: 25% against 26%). Three
+  units stayed well above their earlier takes, so they use another seed:
+  `01…042` and `01…069` seed 47, `04母親的偏心044` seed 46 (candidates in
+  `units-seedNN/`, the seed 43 takes in `units-seed43/`). `01…042` still
+  measures 20% against 6% for its earlier take. Sections 2–48 were reassembled
+  again. The user approved sections 2 and 3 after re-auditioning them on
+  2026-11-11.
+- Audition utility feedback from the user on 2026-11-11, while auditioning the
+  "我媽" sections: the palette looks worse than a plain gray or black
+  background such as Discord's; waveform labels show each unit ID and overlap
+  until unreadable; each script row starts with a long unit ID of little use;
+  the marker categories are too many and seem to overlap, and only a few are
+  used. The user also has not yet heard VoxCPM2 with a LoRA. The user chose to
+  fix the two label items before continuing; the palette, the categories and
+  VoxCPM2 with a LoRA are deferred. Also deferred: the user finds it poor that
+  the agent must close and reopen the window for every new bundle, and wants
+  the utility to expose an API or MCP server so the agent can load bundles
+  and read markers while one window stays open; launching it from the agent
+  also opens an extra console window. Units are now labeled by their position
+  in the script (see `tools/voice-audition.md`).
+- Section 4 markers (2026-11-11) added Taiwan readings for 么 (sent to the
+  engine as 幺), 屘, and 照顧 with full-tone 顧. In `01…087` the engine is
+  sent 吼 for 齁 (hǒu), and its ending 嘴啦！ as 嘴，喇。 because the user wants
+  two third tones: with 喇 directly after 嘴 the model reads 嘴 as a second
+  tone even when the phones are both third tones. In `01…096` the quote's
+  exclamation marks are sent as a full stop and a comma because they made it
+  sound overexcited. Other 齁 and ～ in the book were not changed. 43 units changed phones and were
+  regenerated (previous takes in `units-before-readings-4/`). Units whose
+  phrase endings measured much rasper than before took the seed with the
+  lowest share: `01…080` seed 47, `04…507` seed 46, `06…170` seed 45. From
+  candidates the user picked `01…090` seed 46 and `01…087` seed 45; the other
+  marked section 4 units keep seed 43. Seeds other than 43 are not recorded in
+  `gpt/units.jsonl`, so regenerating these units needs `--seed`. Section 4 was
+  reassembled with its first-round markers kept as
+  `review/04/notes-round1.json`; `review/04-retake*/` were trial bundles. The
+  second round (`review/04/notes-round2.json`) found quiet phrase endings; by
+  the end level relative to the unit's median level the user picked
+  `01…074` seed 49, `01…075` seed 47 and `01…080` seed 51, and section 4 was
+  reassembled again.
+- On 2026-11-11 the user approved section 4 and then stopped auditioning,
+  because closing and reopening the window for every bundle was too slow. The
+  user will rework the audition utility in a following session (API or MCP
+  access, palette, marker categories) and then resume with section 5.
+- A section 3 marker from 2026-11-11 found the 台 of 睡平台 in `01…067`
+  (sentence 22) dropped. From candidates with seeds 44–48 the user picked
+  seed 44; its seed 43 take is in `units-seed43/` and section 3 was
+  reassembled.
+- 2026-11-11, audition rework: the user found the mark-then-agent-fixes loop
+  too slow and asked for fixes during audition, batch handling of repeated
+  problems, and agent help only for tedious cases. A first draft of the
+  [voice audition web tool](../tools/voice-audition-web.md) exists under
+  `tools/voice_audition_web/`: a server in the GPT-SoVITS runtime keeps the
+  model loaded and serves a page and an HTTP API; the page plays a section,
+  edits single-character readings, the text sent to the engine and the pace,
+  draws takes with other seeds, and selects takes. The user chose a browser
+  page for this week only because it was quickest to build; a Qt window can
+  do the same, and the product should get a Qt panel on the same commands.
+  The user approved the direction, not the panel design: the panel is to be
+  adjusted with the user on the real interface before the batch functions
+  (book-wide reading rules, multi-selection, hints for suspicious units) are
+  built. Checked on a scratch copy of sections 5 and 6 with the real model:
+  `test_store.py` passed, an unadjusted assembly of section 5 equalled the
+  `assemble.py` bundle byte for byte, requests without the token returned
+  401 and with a foreign origin 403, and tone change, homophone lookup,
+  generation, take selection, shortcuts, marking and pause adjustment worked
+  in a muted Edge. Ruff check passed; Ruff format has not been applied. The
+  first generation after loading the model differs in bytes from later ones,
+  so the server discards one before its reproduction check. Workspace files
+  added: `audition-web.json`, and once used `audition-state.json`, `takes/`,
+  `audition-web.token`, `audition-web-url.txt`, `audition-web.log`.
+- 2026-11-11, design correction from the user on that draft: the tool must
+  not be bound to one engine, one assistant or this book's structure. It now
+  has engine adapters under `tools/voice_audition_web/engines/` that declare
+  their parameters and reading support (GPT-SoVITS is one module); a project
+  file `audition-project.json` with an outline of any depth, pause names and
+  roles, written for this book by the workspace's
+  `build_audition_project.py`; and marks the user names, in place of fixed
+  "problem" and "hand to the agent" states. Which mark asks the agent to act
+  is agreed with the user in the session, not coded. After this change
+  `test_store.py` passed again, the assembly of part 05 still equalled the
+  `assemble.py` bundle, and readings, generation, rerolling with a changed
+  speed, marks by button and key, `GET /api/marked`, pause adjustment and
+  approval worked on a scratch copy in a muted Edge. The user reviews the
+  interface in an Edge window with a scratch profile that the agent opened
+  and left open at the user's request.
+- 2026-11-11, first interface feedback from the user on that page: marks were
+  edited through a prompt with comma-separated names, the generate buttons
+  sat in the middle of the panel, and the waveform of the earlier Qt utility
+  was gone although it is useful for a first look; the user also pointed out
+  that the components had not been evaluated against the task before being
+  built. The page was rebuilt from such an evaluation (what the user does
+  while listening, how often, and where the control therefore belongs): a
+  waveform under every sentence on one time scale per part with the playing
+  position; a panel whose lower part stays in view with the takes (each with
+  its waveform) directly above the generate row, which states the pending
+  edits; marks added, renamed and removed in the panel, a rename keeping the
+  mark on its sentences (`POST /api/marks` now takes `{marks: [{id, name}]}`);
+  the note next to the marks; rarely used adjustments folded away; key G to
+  generate. On further feedback the same day the play button of a take became
+  a play/pause switch, and the two generate buttons became one button named
+  "生成" with a count that defaults to one. The user then found that a
+  reading set on 角 of 角色 in part 05 sentence 13 was still spoken as jue2
+  in four takes although the take records show jiao3 was sent (sentence 12
+  followed it); the agent's unverified explanation is that the engine also
+  reads the characters. In response the homophone entry now replaces the
+  character in the text sent instead of only setting the reading, a
+  character's settings close on a second click, and the pace is shown and set
+  in characters a minute through an adapter control marked `scales: "pace"`
+  instead of the engine's factor. The user then pointed out that the reading
+  display and the text box were still two places for one sentence and that
+  the agent had again laid the panel out by the code's data instead of the
+  user's task, after being told at the start not to. The two became one box:
+  a text field with each reading drawn above its character; typing changes
+  characters and punctuation, the label above a character sets its reading,
+  and a set reading stays on its character through edits. A sweep of the page
+  for the same kind of fault also made a click on a sentence waveform play
+  (as on a take), removed the second approve button and the seed note beside
+  the pace. The box was checked in the review Edge window on the real
+  workspace without generating or saving: both text layers coincide over
+  seven wrapped lines, and a set reading followed its character through three
+  quick edits. Latin words carry no reading label; a reading over
+  a whole word is not built, and Latin words are drawn with the wide letter
+  spacing the labels over Chinese characters need. The GPT-SoVITS adapter
+  finds each character in the typed text by aligning it with the engine's
+  normalized text (longest common subsequence), because the engine adds
+  numerals for digits, leaves out Latin words and swaps two characters before
+  it looks up readings. Run of 2026-11-11 against every sentence of the book
+  (1341 sentences, 63 with letters or digits): each of the 53359 Chinese
+  characters got a label and none sat on a different character. The rule the
+  agent now follows is in its project memory (`design-from-user-task`).
+  Checked in the same window, muted and without generating or saving: a draft
+  sentence with digits and English words labelled all 19 Chinese characters;
+  slower by one step showed 244 to about 234 characters a minute and kept the
+  reroll value; the generate row has one button with a count of 1; the play
+  button of the take in use paused and resumed from the same place; a click on
+  a sentence waveform selected the sentence and played; one approve button;
+  no console errors. `test_store.py` was not rerun after the adapter changes
+  (the store is unchanged). Decided by the user on 2026-11-11: reading
+  labels over English words, with word spacing for Latin text, wait until
+  after the audiobook delivery; until then an English word is changed by
+  retyping it in the box. Later the same day the user reported that the year
+  in "1959那年" was read with yao1 for the 1 and that a digit offered no
+  reading to change. Digits now show the engine's readings above them, each
+  changed like the reading of a character. Checked on 2026-11-11 against
+  every sentence of the book: the 47 stretches of digits all carry their
+  readings, no reading is left unplaced, and every Chinese character keeps
+  its own label; in the review window, muted and as a draft only, the first
+  reading of 1959 was set to yi1, stayed through an edit elsewhere, and
+  rewriting the year in characters gave yi1 jiu3 wu3 jiu3 from the engine
+  itself. Not checked: whether the model follows a reading set on a digit.
+  Readings the engine sends for other numbers that may be worth the user's
+  ear, none verified by sound: "11" as shi2 yi4 or shi2 yi2 (three
+  sentences), "15年" as yi4 wu3, and the last digit of "0.01" as yi4.
+  The user then reported text leaving the sentence box. Cause, reproduced on
+  2026-11-11: opening the settings of a reading or the other adjustments made
+  the panel's scrollbar appear, the box became 15 px narrower, the text
+  wrapped onto one more line and the box kept its old height. The panel now
+  keeps the scrollbar's place, and the box is fitted again whenever its width
+  changes. Checked in a background tab of the review window on eight
+  sentences of part 06, through opening and closing both, narrowing the
+  panel, and lengthening and restoring the text: no text or label outside
+  the box, no console errors.
+  Checked on the scratch copy with the real
+  model in the review window with page audio muted: `test_store.py` passed
+  with the new rename and waveform checks, every sentence and take drew a
+  waveform, generating by key, rerolling, playing a take from the middle of
+  its waveform, selecting it, seeking by a click on a sentence waveform, and
+  renaming, adding, refusing a duplicate and removing a mark all worked, with
+  no console errors. Not checked by the agent: sound, and whether the user
+  finds the new layout right; further feedback is expected.
+- Helper scripts for this workflow are in the workspace's `review-tools/`;
+  each states its usage at the top. `launch_audition.py` opens the utility
+  without a console window when run with the base `pythonw.exe` named by
+  `home` in `.logs/d1-env/pyvenv.cfg` (the environment's own `pythonw.exe`
+  starts the console `python.exe`). `build_retake.py` builds a bundle that
+  compares candidate takes; `dump_phones.py` lists the engine's phones per
+  unit to find units a reading change affects; `creak_pairs.py`,
+  `phrase_pitch.py`, `final_pitch.py` and `phrase_end_level.py` measure
+  raspy, rising or quiet phrase endings; `shot_audition.py` screenshots the
+  window offscreen. Trial folders that can be deleted once the user agrees:
+  `review/02-retake*`, `review/03-retake`, `review/04-retake*`, and the
+  workspace's `units-t5*` to `units-t9*`, `units-s4-seed*`, `units-x-seed*`
+  and `units-seedNN` folders other than `units-seed43`.
+- 2026-11-12: the user decided that 嫉 is read ji4 throughout the book (as in
+  嫉妒), so `gpt/taiwan_readings.py` maps 嫉 to ji4 and the audition server
+  was restarted to load it; `POST /api/readings` then gave ji4 for 嫉 in
+  `02母親的廚藝013` and `04母親的偏心232`. A plain regeneration of those two
+  units returned the old take 000 without generating, because the server
+  reuses a take whose text, parameters and overrides match the request and
+  the reading table is not part of that comparison. Requested again with an
+  explicit 嫉 ji4 override, both got take 001 (seed 43, other parameters as
+  take 000), now in use and shown as changed and not heard. Not checked by
+  ear. On the user's request the server was then fixed: with an adapter
+  that reports readings, an equal request reuses a take only when the
+  readings the adapter would use now (`recorded_readings`) equal those
+  recorded with the take, so a reading table change, or a take registered
+  without recorded readings, leads to generation. Checks: the dry readings
+  equalled the recorded readings of all 56 takes that record them; a script
+  with a stand-in engine and workspace passed reuse, no reuse without
+  recorded readings, generation after a table change, and reuse without
+  reading support; after a restart, a request equal to take 001 of
+  `02母親的廚藝013` returned 001 without adding a take. Ruff check passed.
+  Not run on the real model: the generating branch after a table change.
+- 2026-11-12: the user could not enter the reading ㄅㄧㄚˋ. The reading box
+  accepted only pinyin, and bia is missing from the engine's syllable table,
+  so both `bia4` and `ㄅㄧㄚˋ` were refused with `Unknown reading`. The
+  GPT-SoVITS adapter now also accepts bopomofo and builds a syllable missing
+  from the table from an initial and a final the table uses (bia from b and
+  ia); see the adapter section of the tool document. Checked without the
+  model: eleven pinyin and bopomofo inputs gave the expected symbols, and
+  ㄅㄧㄛˋ was refused with a message that the engine cannot spell it.
+- 2026-11-12: the user decided that 高麗菜 is read gao1 li4 cai4 throughout
+  the book, so `gpt/taiwan_readings.py` lists it as a word reading; 高麗
+  alone keeps li2. After a server restart `POST /api/readings` gave li4 in
+  `02母親的廚藝056`, the only unit with the word. A plain request with the
+  parameters of its original take (seed 43, no overrides) then generated
+  take 001 with gao1 li4 cai4 instead of reusing take 000, which confirms
+  on the real model that the reuse fix above generates after a table
+  change; take 001 is in use, shown as changed and not heard, not checked
+  by ear.
+- 2026-11-12: the user decided that 阿公 is read a2 gong1 and 阿嬤 a2 ma4
+  throughout the book, as the user had already set by hand on three units
+  (`02母親的廚藝013`, `047`, `051`); both are word readings in
+  `gpt/taiwan_readings.py`. After a restart `POST /api/readings` gave these
+  readings for all 30 occurrences in the 20 units that contain the words.
+  The takes in use of those three units already have them; the other 17
+  units predate the change, two of them (`02母親的廚藝048`, `049`) in the
+  approved part 08. At the user's request all 17 were regenerated.
+- 2026-11-12, first delivery: the user had checked chapters 1 and 2
+  (parts 01 to 11) and, short of time, asked to deliver the whole book now
+  with a note that only those two chapters were checked; the rest will be
+  checked later. All 48 parts were assembled through `GET /api/part/audio`
+  (takes in use, gain and pauses) and encoded to
+  `生成結果/我媽/NN我媽（…）.m4a` (AAC 192 kbit/s, 48 kHz stereo, as the
+  earlier projects there; title, album and track tags), about 219 minutes
+  in all. Checks: every file decodes, each m4a has the length of its
+  assembled WAV, and the unit files of all 73 units with a chosen take
+  equal that take. Six sentences of chapter 2 were regenerated for reading
+  changes after the user's check and are not yet heard (parts 07, 08 and
+  10 for 嫉妒 and 阿公/阿嬤, part 09 for 高麗菜). A later re-delivery
+  overwrites these files only after the user agrees.
+- 2026-11-12: the user could not set 熟 to shou2 in `03母親的理財041`. The
+  server accepted the reading, but the page offered only the tones of the
+  current syllable. The reading settings now also list the readings
+  `GET /api/character` returns for the character. Checked in Edge on that
+  unit: the settings showed ㄕㄨˊ and ㄕㄡˊ, and choosing ㄕㄡˊ set the
+  override shou2. The user then decided that 熟 is read shou2 throughout the
+  book, since Taiwan speech almost never reads it shu2; it is a character
+  reading in `gpt/taiwan_readings.py`. After a restart `POST /api/readings`
+  gave shou2 in all 11 units with 熟, and all 11 were regenerated with the
+  parameters of their take in use: take 001 of each is in use, records
+  shou2, and is shown as changed and not heard. Three of them are in the
+  delivered and checked parts 03, 08 and 11, so the first delivery still
+  has shu2 there.
+- 2026-11-12: in `03母親的理財047` (part 13) the model never speaks the
+  opening clause 我的實驗結果出爐. Transcribed with the paraformer model
+  shipped with GPT-SoVITS, takes 000 to 003 and test takes 006 to 018 start
+  at 果然 (other seeds, temperature 0.7, top_k 5, speed 0.9, other commas);
+  the readings of the clause are correct, and the clause alone (015) is
+  spoken. Takes that contain it: 005 (full stop after the clause, seed
+  44), 019 (於是 added in front), 020 (。 in front) and 022 (…… in front);
+  the recogniser heard 出爐 as 出，如 in 005, 020 and 022, which needs the
+  user's ear. Test takes 004 to 027 are not in use. Whether other units
+  drop an opening clause is unknown. Cause tests, seed 43 unless noted:
+  with 當然 for 果然 the clause is spoken (024; seed 45: 025); with 成績
+  for 結果 it is still dropped (026); the first two clauses alone are
+  spoken (027). The trigger is therefore not identified; a repeated
+  syllable is consistent with 024 to 026 but not with 027.
+- 2026-11-12: the user decided that 差 is mostly read cha1 in Taiwan, not
+  cha4. `gpt/taiwan_readings.py` gained `READING_SWAPS`, which replaces a
+  reading only when the engine chose the listed one, so 差 cha4 becomes
+  cha1 while chai1 (出差, 兼差) stays. After a restart the 13 units read
+  cha4 before now read cha1, and the four units with cha1 or chai1 kept
+  them. The 13 were regenerated with the parameters of their take in use
+  and the new takes put in use, shown as changed and not heard, except
+  `03母親的理財047`: the user had put take 020 (。 in front) in use, which
+  still has cha4, so take 028 repeats it with cha1 and is not in use; the
+  recogniser hears its opening clause.
+- Open items: auditioning resumes at section 5; the note label for
+  sentences cut at a comma in the sheet is to be reworded once the user closes
+  the file in Excel (rewrite only that column if the user has edited the sheet);
+  the merged files go to `生成結果/我媽/` as one m4a per section, named like
+  the earlier projects there. The sentence-splitting scripts and the extracted
+  PDF text are in `segmentation-scripts.tgz` in the workspace. Deferred by the
+  user on 2026-11-11: whether the other 齁 in the book should also be sent as
+  吼 (hǒu), as in `01…087`; decide when it comes up in the audition or before
+  the final merge. Also deferred on 2026-11-11, to be raised only after the
+  audition utility rework: whether ～ in the book should be sent as a comma
+  so the pause is audible (as in `01…087`); whether to move the console-free
+  launch into the repository; whether to delete the trial folders listed
+  above; and committing the audition utility files under `tools/` and this
+  handoff.
+
+The latest bounded audition-tool update adds **draggable point markers and icon
+actions**. Waveform-bottom diamond handles can be selected or dragged. Dragging
+pauses playback and previews the new time; release atomically saves the time and
+matching review unit while preserving marker ID, audio identity, category and
+note. Escape cancels; failed saves restore the original marker and seek target.
+The gesture clamps to the native audio duration. Playback/pause, backward/forward,
+mark and delete buttons now have icons, tooltips and accessible names.
+
+The user found accidental category changes caused by the mouse wheel. Collapsed
+take/category dropdowns now ignore wheel input even when focused; explicit popup
+selection remains available. The user corrected the first GPT-SoVITS marker at
+25.724 seconds to pronunciation rather than delivery. After normally closing the
+old window to flush edits and acquiring the note lock, that one category was
+corrected. Verification confirms every other field and the second marker at
+42.551 seconds remained unchanged; both notes have no explanatory text yet.
+
+Eight focused tests and Ruff check/format passed. Independent Windows UI checks
+verified handle selection, preview without writes, cross-unit drop, identity/note
+preservation, audio endpoints, Escape, failed-save restoration, reopen, wheel
+guards, intentional dropdown selection and icon transport behavior. Screenshots
+were inspected and audio hashes preserved. Evidence, earlier failing test cases
+and user-note backups are under
+`.logs/ai-workspaces/2026-10-13-audition-ui-02/`. Two initial GUI-check assertions
+were corrected (a target in a between-unit gap and popup test input), before the
+successful result. These were not passing checks.
+
+The visible test windows interrupted the user's input. Subsequent UI verification
+must use an offscreen Qt platform and separate notes while the user is working.
+The actual utility was restarted with `--minimized`, without foreground
+activation. `user-window-minimized.json` confirms its note-lock owner's window is
+minimized and the verification did not change foreground focus. The user can
+restore it from the taskbar. No force-kill, new voice generation, engine change,
+commit or push occurred. The utility remains a preliminary experiment aid.
+
+### Initial audition utility (2026-10-13)
+
+The immediate need is **timestamped audition of the existing voice experiment**.
+On 2026-10-13 the user found the passage's GPT-SoVITS seed 43 take best and stable,
+with small areas still needing polish. VoxCPM2 seed 43 was poor, including
+mispronunciation of "飯糰" and "雨勢"; seed 44 improved but still mispronounced
+some words. Both had audible delivery changes that the user did not regard as
+a quality benefit. `review.json` records this bounded feedback without invented
+timestamps or a quantified reroll rate. The prior unequal-training and small
+sample limits still apply; these judgments do not settle engine-wide ability.
+
+The new [Qt audition utility](../tools/voice-audition.md) reads this experiment's
+pinned WAVs and provides click-to-seek waveforms, six script units, native
+millisecond position capture, take switching within the same unit, problem
+categories and editable notes. Marking pauses playback; point markers and notes
+save to a separate `audition-notes.json`, with audio/script identity checks,
+atomic writes, external-change protection and a Qt lifetime single-writer lock.
+Reopening restores annotations; source audio and production approvals are not
+mutated. It uses the existing D1 PySide6 runtime and Reina palette as a local
+experiment utility, not an additional product frontend or production provider.
+
+Six focused storage/mapping tests and Ruff check/format passed. Visible Windows
+Qt checks loaded all three actual WAVs, advanced the playback clock, sought via
+waveform/script/markers, captured an M shortcut marker at 3456 ms, verified
+auto-save and text-entry shortcut isolation, switched unit-relative positions,
+reopened notes, deleted a test marker and blocked a duplicate writer. Normal and
+920×740 logical-pixel screenshots were inspected; compact controls do not overlap.
+Test playback was muted, so clock/decode evidence is not an acoustic audition.
+All three complete audio hashes remained unchanged. Test notes are separate
+from user notes. The first UI-check failure was a test-cursor placement mistake,
+corrected before successful runs; initial sandbox temporary-file errors and
+evidence are not passing checks.
+
+The saved Traditional Chinese plan, test notes, logs, visible checks and images
+are under `.logs/ai-workspaces/2026-10-13-audition-ui-01/`. Only the new utility,
+its store/tests/usage guide and the existing handoff are tracked changes. No
+engine adjustment, new generation, training, install, migration, commit or push
+occurred in this tool slice. Full D1/product integration and Session 4 acceptance
+are not claimed. Next: collect localized human observations with this tool before
+choosing another engine experiment.
+
+The user-facing utility window was launched with GPT-SoVITS seed 43 selected and
+left open intentionally for audition. `user-window-visible.json` verifies the
+visible NagiFlow window belongs to the note-lock owner. This retained window is
+user-controlled; proof windows have closed. No synthetic test annotations were
+inserted into the user sidecar.
+
+### Passage comparison preparation (2026-10-13)
+
+This voice study is a **preliminary assessment**, as explicitly clarified by
+the user on 2026-10-13. The preceding short-sentence trials use one reference
+and two authored texts. Preserve per-take listening observations without
+treating them as engine-wide conclusions or ruling out other references,
+settings or LoRA.
+
+The user approved a newly authored audiobook passage on 2026-10-13 for the next
+bounded comparison. The exact text and six fixed review units are saved under
+`.logs/ai-workspaces/2026-10-13-audiobook-passage-01/`. GPT-SoVITS uses trained
+yaoV2 weights and seed 43; VoxCPM2 uses the same reference without LoRA, the exact
+preferred calm narration instruction and seeds 43/44. Each unit is generated
+independently using one voice for both narration and dialogue. Complete takes
+preserve native samples/rates and add only 250 ms between units, with
+individual candidates retained. This tests an assembled audiobook workflow;
+it does not qualify single-request long-form coherence or character casting.
+
+All eighteen generated units passed finite/non-silent decode checks, and the
+three assembled PCM16 mono WAVs preserve their unit samples byte-for-byte with
+fixed gaps. VoxCPM2 seed 43 lasts 62.21 seconds (48 kHz), seed 44 lasts 53.73
+seconds (48 kHz), and GPT-SoVITS seed 43 lasts 57.47 seconds (32 kHz). Their total
+unit generation times were 75.34, 84.63 and 24.47 seconds, excluding respective
+runtime initialization of 39.47 seconds for VoxCPM2 and 26.79 for GPT-SoVITS.
+Peak Torch allocation was 5895.6 MiB for VoxCPM2 and 1295.3 MiB for GPT-SoVITS;
+these figures exclude other GPU allocations. Both owned processes exited 0.
+No retry, denoise, gain adjustment, crossfade, time stretch or resampling was
+applied. Different native rates/loudness and unequal training remain comparison
+limits; seeds are not equivalent across engines.
+
+`script.txt`, shared `manifest.json`, engine inputs/results/logs, all units,
+complete takes, assembly/verification scripts and `checks.json` retain the
+experiment evidence. `review-guide.md` maps six units to each take's time ranges;
+`review.json` initially left human quality/reroll judgments unset. Verification confirms
+all eighteen unit hashes, the three assembly hashes/bytes, the ten earlier audio
+hashes, original reference/yaoV2 weights and the original GPT engine config.
+The subsequent user audition is recorded above; no quantified reroll rate,
+automated ASR/text-fidelity validation, production provider integration or full
+Session 4 acceptance is claimed. No
+additional installation, model download, training, cloud upload, commit or push
+occurred. Only the handoff is a tracked change; experiment artifacts remain
+under ignored `.logs/`.
+
+### Previous short-sentence VoxCPM2 trials (2026-10-13)
+
+An authorized **VoxCPM2 comparison smoke test** passed its local generation and
+signal/decode checks on 2026-10-13. Four short samples reuse the preceding
+GPT-SoVITS reference/transcript and authored texts: hi-fi narration, instructed
+calm narration, uninstructed dialogue and instructed restrained-angry dialogue.
+On 2026-10-13 the user auditioned these samples and preferred
+`narration-controlled43`, finding it comparable to GPT-SoVITS despite no LoRA.
+`narration-hifi43` sounded slightly worse, and `dialogue-restrained42` had poor
+quality. `dialogue-neutral42` was good overall with a slight mainland Mandarin
+accent toward the end. These judgments identify a preferred comparison sample;
+they do not qualify general quality, emotion reliability or audiobook reroll cost.
+
+The isolated `.logs/voxcpm2-env/` uses Python 3.13.13, VoxCPM 2.0.3, Torch /
+torchaudio 2.11.0+cu130, Transformers 5.19.0 and SoundFile 0.14.0. The installer
+reused cached Torch and installed dependencies without changing D1, GPT-SoVITS or
+Forge. Inference uses the existing VoxCPM2 snapshot
+`bffb3df5a29440629464e5e839f4d214c8714c3d` offline on RTX 3070 in bfloat16.
+This exact runtime is empirically tested; it does not qualify other combinations
+or override the older README's Python recommendations.
+
+All four outputs are finite, non-silent PCM16 48 kHz WAVs, lasting 8.00, 6.40,
+7.04 and 5.92 seconds. Generation took 30.36, 16.47, 18.58 and 16.06 seconds;
+runtime/import/model initialization took 82.76 seconds. Peak Torch allocation
+was approximately 5.59 GiB; observed total GPU usage during generation was
+7876 MiB, including other activity. Compile acceleration, denoising, normalization
+and automatic retries were disabled. Seeds use explicit Python/NumPy/Torch RNG
+initialization because the released 2.0.3 API lacks a seed argument.
+
+The experiment is under `.logs/ai-workspaces/2026-10-13-voxcpm2-basic-01/`, with
+inputs/results, four WAVs, runner, engine log and dependency freeze/install log.
+The hi-fi mode uses reference plus transcript; style instructions use reference
+only, following the documented mode distinction. GPT-SoVITS's baseline uses
+trained yaoV2 weights while VoxCPM2 uses reference conditioning without LoRA, so
+this is a practical workflow comparison rather than equal-training model ranking.
+Original reference and GPT output hashes are preserved, and the owned process
+exited 0. No speech model download, training, cloud upload, upstream WebUI/server,
+application provider implementation, workspace migration, commit or push occurred.
+The bounded follow-up under
+`.logs/ai-workspaces/2026-10-13-voxcpm2-basic-02/` probes two short instructions:
+Taiwan Mandarin with a plain delivery, and Taiwan Mandarin with mild displeasure.
+Both reuse the neutral dialogue's text, reference, seed 42 and inference settings;
+only the instruction prefix changes. Both outputs passed finite/non-silent decode,
+PCM16 mono 48 kHz and SHA-256 checks; they last 7.20 and 6.40 seconds and took
+10.95 and 7.66 seconds to generate. Initialization took 17.57 seconds, with peak
+Torch allocation about 5.59 GiB. The owned process exited 0, and all preceding
+GPT-SoVITS/VoxCPM2 output hashes and the reference remain unchanged. Regional
+accent control and the reason for the earlier restrained-dialogue failure remain
+empirical questions. On 2026-10-13 the user found both follow-up outputs
+unsatisfactory, describing some vocal fry or breathy delivery. Preserve these
+reviewed candidates; neither is a preferred replacement in this small trial.
+The instructions share the Taiwan Mandarin phrase but also change other delivery
+terms, so the cause is not isolated. No additional runtime/model installation, LoRA training or
+production integration occurred.
+
+The latest bounded instruction-transfer probe is under
+`.logs/ai-workspaces/2026-10-13-voxcpm2-basic-03/`: one dialogue sample reuses the
+exact instruction from preferred `narration-controlled43`, with the original
+dialogue/reference/seed 42/settings unchanged. This checks whether the preferred
+narration direction transfers to dialogue; it does not assert an accent fix or
+broader emotion reliability. The 6.08-second PCM16 mono 48 kHz output passed
+finite/non-silent decode and hash checks; generation took 14.90 seconds after
+38.82 seconds of initialization, with 5611.1 MiB peak Torch allocation. The owned
+process exited 0. All retained output hashes and the reference remain unchanged.
+On 2026-10-13 the user described this take as average and slightly odd. Retain
+controlled narration and uninstructed dialogue as the current preferred
+comparison inputs, without generalizing their settings to other passages.
+Accent/emotion control, unwanted vocal events and long-form consistency remain
+open assessment areas. These takes neither establish nor disprove broader
+prompt reliability or the benefit of LoRA. No further generation was performed
+when recording this feedback.
+
+### Previous GPT-SoVITS smoke test (2026-10-13)
+
+An authorized **basic legacy audiobook smoke test** passed on 2026-10-13 using
+one approximately six-second audio/transcript pair and the supplied yaoV2 GPT /
+SoVITS weights. The existing GPT-SoVITS runtime generated two takes of an authored
+Chinese narration sentence (seeds 42/43) and one authored dialogue sentence.
+No new speech runtime, model download, training or cloud call was needed.
+
+The three PCM16 32 kHz WAVs decode as finite, non-silent signals and last 6.94,
+7.06 and 5.70 seconds. Observed generation times were 11.97 seconds for the first
+take and 4.14/3.00 seconds afterward; model initialization took 25.33 seconds.
+Torch's peak allocated device memory was approximately 1.26 GiB, not total GPU
+usage. Different seeds yielded different files; this is not a reroll-rate or
+determinism qualification. On 2026-10-13 the user auditioned all three outputs
+and found the basic results broadly acceptable: narration-seed43 was slightly
+better than narration-seed42, and dialogue-seed42 was slightly odd but acceptable.
+Retain narration-seed43 as the preferred comparison sample, without treating
+seed 43 as generally superior. The dialogue issue has no diagnosed cause.
+This is bounded human smoke-test acceptance; no ASR/text-fidelity, systematic
+emotion, unwanted-vocal-event or long-form quality qualification was performed.
+
+Inputs and scripts, separate experiment config, engine log, outputs and
+`result.json` live under `.logs/ai-workspaces/2026-10-13-basic-voice-01/`.
+Hashes confirm the selected original audio, both weights and original engine
+config stayed unchanged. Source/transcript are from the user-authorized old
+materials; the reference speaker is not asserted to be the user's own voice.
+The test ran the underlying TTS class directly, without the upstream WebUI or
+server, and its process exited 0. The initial sandbox strict-path failure was
+followed by an approved OS-access run. NagiFlow's production speech port/provider,
+own-voice acceptance, VoxCPM2/LoRA and cross-engine quality comparison are still
+unqualified. No application code, existing workspaces, commit or push changed.
+
+### Previous environment evaluation objective (2026-10-13)
+
+NF-28 Session 4 has begun with **environment evaluation and market research only**
+on 2026-10-13. No production speech provider or real-generation acceptance is
+delivered. The dated inventory, primary-source URLs, findings, limits and next
+comparison are retained in
+`.logs/ai-workspaces/2026-10-13-session4-preflight-01/research.json`.
+
+The user's audiobook baseline is GPT-SoVITS. Evaluation must measure emotional
+direction, voice consistency, unexpected laughter/breathy output, rerolls and
+human review/edit time. Engine/model technology belongs behind NagiFlow's own
+contracts and production workflow; upstream project structure/UI is reference
+only. Singing is an advanced extension: existing-performance voice conversion
+and lyrics/score-conditioned singing generation remain distinct capabilities.
+
+Observed hardware: RTX 3070 with 8 GiB VRAM and about 47.7 GiB physical RAM.
+GPT-SoVITS's Python 3.9.13 / Torch 2.0.0+cu118 recognizes the GPU; model inference
+is untested. VoxCPM2 cache files are present but no qualified runtime is installed.
+RVC's retained venv cannot launch because its configured Python 3.10 executable
+is missing. No listeners were observed on the eight known speech ports; this is
+not a claim about every possible service. D1 remains free of tensor/TTS packages.
+
+The research shortlist retains exact GPT-SoVITS inputs as a baseline and evaluates
+VoxCPM2 cloning/LoRA and IndexTTS-2.5 emotion/phonetic controls as challengers.
+Qwen3-TTS 0.6B Base and Fun-CosyVoice3 0.5B are memory-oriented alternatives;
+Base cloning and instruction-driven stock voices must not be conflated.
+Official VoxCPM2 estimates put inference near 8 GB and LoRA near 20 GB under its
+documented training settings; reduced-batch 8 GB training is not qualified.
+Current cloud candidates include Eleven V4, Sonic 3.6, Gemini 3.8 Flash TTS,
+Inworld TTS-2 and Fish S2.1 Pro. English controlled-voice arena rankings are not
+evidence of Taiwan Mandarin quality or lower audiobook reroll cost.
+
+Next: explicitly select creator reference/transcript and the baseline profile,
+qualify isolated runtimes, then compare fixed passages with retained failed takes
+before deciding adoption or LoRA training. No engine install/update/start, model
+load/download, private recording access, inference, training, cloud submission,
+commit, push or user-workspace change occurred in this evaluation.
+
+### Previous workspace UI objective (2026-10-12)
+
 NF-28 **Session 3 is complete within its bounded workspace UI acceptance** on
 2026-10-12. [The Session 3 record](d1/2026-10-12-ai-workspaces-ui.md) owns exact
 commands, visible Windows evidence, retained failures and limits. Edit, Models
