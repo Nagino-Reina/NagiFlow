@@ -86,10 +86,23 @@ approved.
   assets from the interface (Should, stage 1); NFR-4 and design principle 11 now
   name assets among the downloads, and PRD-NF is at v1.11. Only documents
   changed, so no tests were run.
-- Next bounded task: the second decision of the evaluation, how engine modules
-  run: isolating each engine's environment, how a module declares what it needs,
-  how work is handed to another host (FR-7.1, FR-7.5, NFR-2), and whether module
-  code is kept in the main repository or in repositories of its own.
+- 2026-11-24, second decision: the user accepted
+  [ADR-0003](adr/0003-engine-module-execution.md) on how engine modules run: one
+  environment per module built by uv by default; the backend server keeps each
+  module running as a child process and exchanges JSON-RPC 2.0 messages with it,
+  with inputs and parameters declared in JSON Schema; another host runs the same
+  backend server; module code is one directory per module in the main
+  repository. The record cites only pages read directly that day. Three helpers
+  also reported on pixi, conda, the embeddable Python package, the Open Inference
+  Protocol, BentoML, Triton, MLflow, Gradio, gRPC, OpenAPI, SwarmUI, ComfyUI,
+  Ollama, Open WebUI, RunPod and Modal; those reports were leads and are not
+  cited. Nothing was run. Open: whether uv provides Python 3.9 for Windows, and
+  an experiment that installs one real engine into a uv-built environment and
+  drives it through the exchange, which needs the user's consent before it is
+  made. Only documents changed, so no tests were run.
+- Next bounded task: the third decision of the evaluation, the programming
+  language and server framework of the backend, with the way the tool is
+  installed (FR-7.4, NFR-1, NFR-4).
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
