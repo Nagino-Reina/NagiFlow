@@ -1,6 +1,6 @@
 # Documentation Index — NagiFlow
 
-NagiFlow is a multimedia editing tool for independent creators, extended with AI generation: one interface and one way of working for audiobooks, videos, images and character animation, operable by AI assistants through conversation. It runs as a browser interface with a backend server on the creator's own computer.
+NagiFlow is a production tool for independent creators, built around the workflows of AI multimedia generation: one interface and one way of working for audiobooks, videos, images and character animation, operable by AI assistants through conversation. It runs as a browser interface with a backend server on the creator's own computer.
 
 Documents are grouped below by **reading order**. Numbers are stable file IDs: a new document takes the highest number plus one, and nothing is renumbered. Doc ID format: `NF-NN`.
 

@@ -2,7 +2,7 @@
 
 > Doc ID: NF-01
 
-NagiFlow is a multimedia editing tool for independent creators, extended with AI generation. This document states the problem it solves, what it aims for, what it leaves out, and the principles that every later document has to respect.
+NagiFlow is a production tool for independent creators, built around the workflows of AI multimedia generation. This document states the problem it solves, what it aims for, what it leaves out, and the principles that every later document has to respect.
 
 The production flows are in [02 User Flows](02-user-flows.md); the numbered requirements, including the baseline computer the tool has to run on, are in [03 Requirements](03-requirements.md).
 
@@ -56,7 +56,7 @@ A goal is met for a kind of work when that work passes its acceptance conditions
 
 ## 5. Design Principles
 
-1. **A multimedia editor at its core; AI generation extends it.** The tool provides functions itself by default. Only a function that is hard to make compatible, or too large and complex, is done by connecting an existing external tool, for example Blender.
+1. **The tool is built around the workflows of AI multimedia generation.** It provides the functions of those workflows itself by default. Only a function that is hard to make compatible, or too large and complex, is done by connecting an existing external tool, for example Blender.
 2. **The project defines its own framework and flows.** It studies existing projects, takes the parts that have value, and defines suitable flows and interfaces: screens, data and functions.
 3. **An external engine becomes a module that fits this framework.** A module provides one thing: given input and parameters, run once and return the output. The engine's own interface and usage flow are not reused. Differences between engines then do not reach the production flows, and an engine update affects only its module.
 4. **Open standards and formats are preferred**, provided they meet the need without a serious built-in limitation.

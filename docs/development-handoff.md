@@ -1,6 +1,6 @@
 # Development handoff
 
-Updated: 2026-11-23. This records implementation evidence and the next task;
+Updated: 2026-11-24. This records implementation evidence and the next task;
 it does not replace target specifications or authorize new scope.
 
 ## Restart from requirements (2026-11-23)
@@ -56,6 +56,13 @@ approved.
   - For the character flow before stage 4 and for FR-8.3 and FR-8.4: persona,
     memory and emotion of a character, driving a character from a camera or a
     video, comparing two versions of a character model.
+- On 2026-11-24 the user corrected the statement of what the product is: the
+  tool is built around the workflows of AI multimedia generation, not a
+  multimedia editor that AI generation extends. `README.md`, `AGENT.md`,
+  `docs/README.md` and `docs/01-vision.md` (opening and design principle 1) were
+  reworded; the rule about connecting external tools in principle 1 is unchanged.
+  Whether PRD-NF carries the earlier wording was not checked. Only documents
+  changed, so no tests were run.
 - Next bounded task: plan the evaluation of existing solutions, recorded as ADRs
   under `docs/adr/`. The plan needs the user's approval before the evaluation
   starts.

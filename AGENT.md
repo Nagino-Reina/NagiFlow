@@ -40,9 +40,9 @@ and commit messages in English; retain the language of existing non-English file
 
 ## Design principles and architecture
 
-- The product is a multimedia editor extended with AI generation, used through a
-  browser interface with a backend server on the user's own computer. Its design
-  principles are in `docs/01-vision.md`.
+- The product is built around the workflows of AI multimedia generation and is
+  used through a browser interface with a backend server on the user's own
+  computer. Its design principles are in `docs/01-vision.md`.
 - The architecture is undecided until its ADRs are accepted. No candidate
   technology or model family is a premise; the Qt/PySide6 and MLT direction of the
   earlier design applies only to the `d1/` code.

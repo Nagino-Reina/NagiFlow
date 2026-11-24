@@ -1,6 +1,7 @@
 # NagiFlow
 
-A multimedia editing tool for independent creators, extended with AI generation.
+A production tool for independent creators, built around the workflows of AI
+multimedia generation.
 It gives audiobooks, videos, character videos, AI images and 3D animation
 one interface and one way of working, and offers a stable operation interface so
 that AI assistants can do the same work through conversation.
@@ -13,9 +14,10 @@ belongs to the earlier desktop proof and to audiobook production utilities; see
 
 ## Direction
 
-- A multimedia editor first; AI generation extends it. Only functions that are hard
-  to make compatible, or too large and complex, are done by connecting an existing
-  external tool such as Blender.
+- Built around the workflows of AI multimedia generation. The tool provides their
+  functions itself by default; only functions that are hard to make compatible, or
+  too large and complex, are done by connecting an existing external tool such as
+  Blender.
 - The project defines its own framework, flows and interfaces. An external engine
   becomes a module that does one thing: take input and parameters, run once, return
   the output.
