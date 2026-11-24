@@ -61,11 +61,35 @@ approved.
   multimedia editor that AI generation extends. `README.md`, `AGENT.md`,
   `docs/README.md` and `docs/01-vision.md` (opening and design principle 1) were
   reworded; the rule about connecting external tools in principle 1 is unchanged.
-  Whether PRD-NF carries the earlier wording was not checked. Only documents
+  PRD-NF carried the earlier wording in its opening and in principle 1 of its
+  section 2.3; both were reworded the same day as v1.10. Only documents
   changed, so no tests were run.
-- Next bounded task: plan the evaluation of existing solutions, recorded as ADRs
-  under `docs/adr/`. The plan needs the user's approval before the evaluation
-  starts.
+- The user approved the plan for the evaluation of existing solutions on
+  2026-11-24. It lists nineteen decisions in five groups (overall framework,
+  audiobooks, images, videos, character videos), taken one at a time: sources
+  are re-read, the options are put to the user, and the ruling is recorded as an
+  ADR. The engine choices for images, AI video generation and voice conversion
+  are only checked for feasibility in this stage and are decided before their
+  own stages start. Connecting Blender (FR-6.3), FR-5.5 and FR-8 are not
+  evaluated. Desk research is the default; an experiment needs the user's
+  consent each time. The plan is in Traditional Chinese and kept outside the
+  repository.
+- 2026-11-24, first decision of the evaluation: the user accepted
+  [ADR-0002](adr/0002-third-party-licensing.md) on the licensing of third-party
+  engines, components, models and assets. Sources read that day: the GNU
+  licences FAQ, the Apache Software Foundation's third-party licence policy, the
+  SwarmUI README and the Git submodule manual (each read directly), and Google's
+  third-party licence categories, the CC BY-NC 4.0 text, the Creative Commons FAQ
+  and the REUSE specification 3.3 (reported by a helper and not cited in the
+  record). Not read: Blender's licence page, which refused the request. With the
+  decision the user added FR-7.11, an optional download of engines, models and
+  assets from the interface (Should, stage 1); NFR-4 and design principle 11 now
+  name assets among the downloads, and PRD-NF is at v1.11. Only documents
+  changed, so no tests were run.
+- Next bounded task: the second decision of the evaluation, how engine modules
+  run: isolating each engine's environment, how a module declares what it needs,
+  how work is handed to another host (FR-7.1, FR-7.5, NFR-2), and whether module
+  code is kept in the main repository or in repositories of its own.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

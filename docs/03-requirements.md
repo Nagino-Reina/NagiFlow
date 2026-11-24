@@ -111,6 +111,7 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-7.8 | Editing operations can be undone and redone, for example changes to a manuscript, a prompt or the timeline. Generated results are not covered; their earlier versions are kept under FR-1.4. | Must | 1 | After an edit, undo restores the previous state and redo applies the edit again, for several steps in a row. |
 | FR-7.9 | Projects and the asset library can be backed up to another location and restored from the backup. | Should | 1 | A project restored from a backup shows the same takes, selections, markers and passed states as when the backup was made. |
 | FR-7.10 | A project is packaged together with the assets it uses, taken to another computer and imported there; models that are missing are listed. | Should | — | A package imported on another computer opens as the same project, and any model it needs that is absent is named. |
+| FR-7.11 | The interface offers, as an option, to download the engine of a module, a model or an asset from its original source. | Should | 1 | At the creator's request the tool downloads the item from its original source, shows its licence before the download starts, and records the source and licence with the result (FR-1.2). Nothing is downloaded without that request. Where the source requires accepting terms or signing in, the creator does that. Until this exists, items are obtained by following the installation instructions (FR-7.4). |
 
 ## FR-8 Functions to consider
 
@@ -130,10 +131,10 @@ These are evaluated after the five stages. Acceptance conditions are set if a fu
 | NFR-1 | Platform | The tool runs on Windows 11. For Linux, approaches that work only on Windows are avoided where that costs nothing extra; Linux is not tested and not promised. macOS is out of scope. |
 | NFR-2 | Hardware | The baseline for local AI generation is an NVIDIA graphics card with 8 GB of video memory (the class of an RTX 3070) and 32 GB of system memory. Every Must requirement runs on this baseline. A function that exceeds it is labelled in the interface and can be assigned to another host (FR-7.5). Editing and management need no graphics card. The 32 GB figure is an estimate as of 2026-11-23; the memory each function uses is measured and recorded, and the figure is revised from the measurements. |
 | NFR-3 | Browser | The interface runs in Edge and Chrome on a desktop or laptop computer. Other browsers are not tested and not promised. |
-| NFR-4 | Offline operation | Editing, management and local generation work without a network. A network is needed only to download engines or models and to assign work to a cloud host. The tool makes no outward connection on its own: it sends no usage data, and the scripts and fonts its screens use are installed with it. |
+| NFR-4 | Offline operation | Editing, management and local generation work without a network. A network is needed only to download engines, models or assets and to assign work to a cloud host. The tool makes no outward connection on its own: it sends no usage data, and the scripts and fonts its screens use are installed with it. |
 | NFR-5 | Privacy | The content of an asset marked as not to leave the machine is never sent outside the local computer, by any path (FR-1.3). |
 | NFR-6 | Persistence | After the tool is closed and opened again, every version, selection, marker and passed state is still there. |
-| NFR-7 | Licensing | The licence of every component and asset the project uses allows use in a public repository, and is recorded when the component or asset is adopted. |
+| NFR-7 | Licensing | The licence of every component and asset the project uses allows use in a public repository, and is recorded when the component or asset is adopted. The rules are in [ADR-0002](adr/0002-third-party-licensing.md). |
 | NFR-8 | Single user | The tool is used by one person on their own computer; it has no accounts or permissions. |
 | NFR-9 | Interface language | The interface is in Traditional Chinese and is built so that other languages can be added. An English interface has Should priority. |
 ## Acceptance by kind of work
@@ -162,6 +163,7 @@ Should, checked separately:
 - [ ] Projects and the asset library are backed up to another location and restored from it (FR-7.9).
 - [ ] Every long-running task appears in one place with its progress, and the order can be arranged (FR-7.6).
 - [ ] The interface shows the host's CPU, graphics card and memory usage and the remaining storage space (FR-7.7).
+- [ ] At the creator's request the tool downloads an engine, a model or an asset from its original source, showing the licence first and recording the source and licence (FR-7.11).
 
 ### AI images (stage 2)
 

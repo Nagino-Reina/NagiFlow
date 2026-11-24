@@ -22,4 +22,5 @@ This is the source of truth for project terminology. A proper term is defined on
 | Fine-tuning | Further training of an existing model on a small data set, for example a speech model on one person's recordings. |
 | LoRA | Low-Rank Adaptation: a small fine-tuned add-on to an image model, trained for a character or a theme and selected at generation time. |
 | MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
+| SPDX licence identifier | A short standard name for a licence, for example `MIT` or `GPL-3.0-or-later`, taken from the licence list of the SPDX project. Used when the licence of a component is recorded; see [ADR-0002](adr/0002-third-party-licensing.md). |
 | Skeletal animation | Animating a character by moving a hierarchy of bones to which its artwork or mesh is attached. |

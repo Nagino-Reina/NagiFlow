@@ -40,3 +40,4 @@ The status of a record is stated in the record itself.
 | # | Title |
 |---|-------|
 | 0001 | [Record Architecture Decisions](0001-record-architecture-decisions.md) |
+| 0002 | [Licensing of Third-Party Engines, Components, Models and Assets](0002-third-party-licensing.md) |

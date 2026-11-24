@@ -66,7 +66,7 @@ A goal is met for a kind of work when that work passes its acceptance conditions
 8. **Computation runs on the creator's computer by default; another host or a cloud host is optional.** Work the computer cannot run can be assigned to another host or a cloud host without changing the flow or the interface.
 9. **An asset can be marked as not to leave the machine.** The tool then sends it nowhere outside the local computer, including cloud hosts and AI assistants; an AI assistant receives only an identifier and the description it needs. When work that contains such an asset is assigned outside the local computer, the tool blocks it and says why.
 10. **AI assistants get a stable interface for operating the tool.** The interface states the nature of each operation: read only, makes a change, cannot be undone, or sends something off the machine. The external AI system sets its own consent rules from that. Every action records whether it came from the screen or from this interface.
-11. **Editing, management and local generation work without a network.** A network is needed only to download engines or models and to assign work to a cloud host. The tool does not connect outward on its own: it sends no usage data, and the scripts and fonts its screens use are installed with it.
+11. **Editing, management and local generation work without a network.** A network is needed only to download engines, models or assets and to assign work to a cloud host. The tool does not connect outward on its own: it sends no usage data, and the scripts and fonts its screens use are installed with it.
 ## 6. Stakeholders
 
 | Role | Concern |
