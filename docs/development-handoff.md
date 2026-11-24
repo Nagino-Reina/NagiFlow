@@ -100,9 +100,24 @@ approved.
   an experiment that installs one real engine into a uv-built environment and
   drives it through the exchange, which needs the user's consent before it is
   made. Only documents changed, so no tests were run.
-- Next bounded task: the third decision of the evaluation, the programming
-  language and server framework of the backend, with the way the tool is
-  installed (FR-7.4, NFR-1, NFR-4).
+- 2026-11-24, third decision: the user accepted
+  [ADR-0004](adr/0004-backend-language-and-server.md): the backend is written in
+  Python as a FastAPI application served by Uvicorn in a single process, a
+  module's process tree is ended through a Windows job object, and the backend
+  is a Python package installed with uv with the built interface files inside
+  it. The record cites only pages read directly that day; helper reports on
+  Litestar, Django, aiohttp, Quart, Hypercorn, Granian, .NET, Node.js, Go, Rust
+  and ten similar projects were leads. Nothing was run. Open: the exact Python
+  version, fixed when the first-stage libraries are chosen. Only documents
+  changed, so no tests were run.
+- Working arrangement set by the user on 2026-11-24: each decision of the
+  evaluation is put to the user once, for the ruling. After the ruling the ADR
+  is written and committed and the research for the next decision starts
+  without a further question. Pushing, experiments that install or run engines,
+  and changes to the requirements still need the user's consent each time.
+- Next bounded task: the fourth decision of the evaluation, job scheduling:
+  background work, continuing after an interruption, cancelling, and taking
+  turns on the graphics card (FR-7.2, FR-7.6, FR-7.7).
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

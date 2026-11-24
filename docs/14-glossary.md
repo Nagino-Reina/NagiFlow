@@ -19,7 +19,9 @@ This is the source of truth for project terminology. A proper term is defined on
 | Term | Definition |
 |------|------------|
 | ControlNet | A technique that conditions image generation on a reference image, used to fix composition or pose. |
+| FastAPI | A Python framework for building web APIs. The backend server is written with it; see [ADR-0004](adr/0004-backend-language-and-server.md). |
 | Fine-tuning | Further training of an existing model on a small data set, for example a speech model on one person's recordings. |
+| Job object | A Windows facility that groups processes so that they can be ended together. Used to end a module's process with the processes it started. |
 | JSON-RPC 2.0 | A specification for remote procedure calls written as JSON messages: requests, responses and notifications. Used between the backend server and a module; see [ADR-0003](adr/0003-engine-module-execution.md). |
 | JSON Schema | A standard for describing the structure of JSON data: types, ranges and default values. A module declares its inputs and parameters with it. |
 | LoRA | Low-Rank Adaptation: a small fine-tuned add-on to an image model, trained for a character or a theme and selected at generation time. |
@@ -27,4 +29,5 @@ This is the source of truth for project terminology. A proper term is defined on
 | MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
 | SPDX licence identifier | A short standard name for a licence, for example `MIT` or `GPL-3.0-or-later`, taken from the licence list of the SPDX project. Used when the licence of a component is recorded; see [ADR-0002](adr/0002-third-party-licensing.md). |
 | Skeletal animation | Animating a character by moving a hierarchy of bones to which its artwork or mesh is attached. |
+| Uvicorn | A Python server program that runs the backend's FastAPI application. |
 | uv | A tool that installs a chosen Python version and builds an isolated environment with locked package versions. The default way a module's environment is built; see [ADR-0003](adr/0003-engine-module-execution.md). |
