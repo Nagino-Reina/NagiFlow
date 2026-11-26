@@ -139,9 +139,23 @@ approved.
   ADR-0004 must ship SQLite 3.51.3 or later (or a backported version); a helper
   reported that Python 3.15 ships 3.53.4, which was not verified. Only documents
   changed, so no tests were run.
-- Next bounded task: the sixth decision of the evaluation, the protocol of the
-  interface for AI assistants and how the nature of each operation is marked
-  (FR-7.3, FR-1.3, NFR-5).
+- 2026-11-26, sixth decision: the user accepted
+  [ADR-0007](adr/0007-assistant-interface.md): the interface for AI assistants
+  is a Model Context Protocol server inside the backend, reached over HTTP on
+  the local address; the screen's API and the tools call one layer of
+  operations, where each operation declares its four natures once; operations
+  that cannot be undone or send something off the machine run only after the
+  creator confirms; tools are designed by task; origin is recorded from the
+  entry point; the interface is off until switched on. The record cites only
+  pages and source files read directly that day; helper reports on the support
+  of Codex, Cursor, VS Code, Gemini CLI and Claude Desktop, on OpenAPI, Agent
+  Skills and A2A, and on the servers of Blender, Figma, Canva, Unity,
+  Playwright and Notion were leads. Nothing was run. Only documents changed, so
+  no tests were run.
+- Next bounded task: the seventh decision of the evaluation, the frontend
+  framework and component library, including several languages and working
+  without a network (NFR-3, NFR-4, NFR-9). It is the last of the first group;
+  after it the experiment listed in ADR-0003 is put to the user.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

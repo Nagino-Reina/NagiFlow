@@ -21,6 +21,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | Alembic | A tool that applies versioned changes to a database schema; the companion of SQLAlchemy. |
 | BagIt | A folder layout for transferring files together with a manifest of their checksums, defined in RFC 8493. The layout of a project package; see [ADR-0006](adr/0006-project-and-asset-storage.md). |
 | ControlNet | A technique that conditions image generation on a reference image, used to fix composition or pose. |
+| Elicitation | The part of the Model Context Protocol through which a server asks the person using the assistant for input or confirmation. |
 | FastAPI | A Python framework for building web APIs. The backend server is written with it; see [ADR-0004](adr/0004-backend-language-and-server.md). |
 | Fine-tuning | Further training of an existing model on a small data set, for example a speech model on one person's recordings. |
 | IPTC Digital Source Type | A vocabulary of the International Press Telecommunications Council that states how a piece of media came to be, with a term for media created by a generative model. |
@@ -28,7 +29,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | JSON-RPC 2.0 | A specification for remote procedure calls written as JSON messages: requests, responses and notifications. Used between the backend server and a module; see [ADR-0003](adr/0003-engine-module-execution.md). |
 | JSON Schema | A standard for describing the structure of JSON data: types, ranges and default values. A module declares its inputs and parameters with it. |
 | LoRA | Low-Rank Adaptation: a small fine-tuned add-on to an image model, trained for a character or a theme and selected at generation time. |
-| Model Context Protocol (MCP) | An open protocol through which an AI system calls tools that a program offers, with each tool's parameters declared in JSON Schema. |
+| Model Context Protocol (MCP) | An open protocol through which an AI system calls tools that a program offers, with each tool's parameters declared in JSON Schema. The interface for AI assistants uses it; see [ADR-0007](adr/0007-assistant-interface.md). |
 | MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
 | NVML | NVIDIA Management Library: the interface of the NVIDIA graphics driver that reports a graphics card's memory and utilisation. Read through the Python package nvidia-ml-py; see [ADR-0005](adr/0005-job-scheduling.md). |
 | psutil | A Python library that reports CPU, memory and storage usage of the host. |
