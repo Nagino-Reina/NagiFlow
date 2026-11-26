@@ -185,10 +185,23 @@ approved.
 - Noted, not a requirement: exporting a manuscript as the sentence table. The
   user said on 2026-11-26 that there is no need for it yet and that it may
   serve to carry a manuscript between devices later.
-- Next bounded task: the ninth decision, the first speech synthesis and
-  fine-tuning engines to be made into modules (FR-3.1, FR-3.6, NFR-2). No
-  engine is a premise; the one `tools/` uses is a candidate with measurements
-  on record.
+- 2026-11-26, ninth decision: the user accepted
+  [ADR-0010](adr/0010-speech-synthesis-engines.md): GPT-SoVITS and VoxCPM2 are
+  the first speech synthesis modules and GPT-SoVITS the first fine-tuning
+  module; IndexTTS-2.5, CosyVoice, MOSS-TTS and BreezyVoice are candidates
+  after each has been run on the baseline hardware. A Mandarin reading is
+  stored as Hanyu Pinyin with a tone number, and the interface switches between
+  Zhuyin and pinyin; both points came from the user. The record cites only
+  pages and source files read directly that day and the October 2026
+  measurements in this handoff; helper reports on some fifteen other engines,
+  on audio.cpp, on the engines other tools support, on the OpenAI-compatible
+  speech endpoint, PLS and Wyoming, and on pypinyin, g2pW and the Ministry of
+  Education dictionaries were leads. Nothing was run. Only documents changed,
+  so no tests were run.
+- Next bounded task: the tenth decision, joining, encoding, tagging and
+  loudness of audio (FR-3.4, FR-3.8, FR-5.7). The experiment of ADR-0003 can
+  now use GPT-SoVITS; it and the experiment of ADR-0009 are still to be put to
+  the user.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

@@ -26,6 +26,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | Elicitation | The part of the Model Context Protocol through which a server asks the person using the assistant for input or confirmation. |
 | FastAPI | A Python framework for building web APIs. The backend server is written with it; see [ADR-0004](adr/0004-backend-language-and-server.md). |
 | Fine-tuning | Further training of an existing model on a small data set, for example a speech model on one person's recordings. |
+| Hanyu Pinyin | The romanization of Mandarin Chinese described in ISO 7098. With a tone number after each syllable, as in `hang2`, it is the form in which a Mandarin reading is stored; see [ADR-0010](adr/0010-speech-synthesis-engines.md). |
 | IPTC Digital Source Type | A vocabulary of the International Press Telecommunications Council that states how a piece of media came to be, with a term for media created by a generative model. |
 | Job object | A Windows facility that groups processes so that they can be ended together. Used to end a module's process with the processes it started. |
 | JSON-RPC 2.0 | A specification for remote procedure calls written as JSON messages: requests, responses and notifications. Used between the backend server and a module; see [ADR-0003](adr/0003-engine-module-execution.md). |
@@ -54,3 +55,5 @@ This is the source of truth for project terminology. A proper term is defined on
 | Vue Router | The officially supported library that maps addresses to screens in a Vue application. |
 | Vuetify | A library of ready-made interface components for Vue, such as tables, trees and dialogs. |
 | Write-ahead log (WAL) | A mode of SQLite in which changes are first appended to a separate log file, so that reading and writing do not block each other. |
+| Zero-shot voice cloning | Generating speech in the voice of a short reference recording without training a model on that voice. |
+| Zhuyin (Bopomofo) | The phonetic symbols used in Taiwan to write the sounds of Mandarin, as in ㄏㄤˊ. A reading can be shown and typed in it. |
