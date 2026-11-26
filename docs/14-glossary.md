@@ -18,6 +18,7 @@ This is the source of truth for project terminology. A proper term is defined on
 
 | Term | Definition |
 |------|------------|
+| AAC | Advanced Audio Coding: a lossy audio coding format, the one inside an m4a file. |
 | Alembic | A tool that applies versioned changes to a database schema; the companion of SQLAlchemy. |
 | BagIt | A folder layout for transferring files together with a manifest of their checksums, defined in RFC 8493. The layout of a project package; see [ADR-0006](adr/0006-project-and-asset-storage.md). |
 | Byte order mark (BOM) | The three bytes `EF BB BF` at the start of a UTF-8 file that mark its encoding. Excel needs it to open a UTF-8 CSV file correctly. |
@@ -25,13 +26,16 @@ This is the source of truth for project terminology. A proper term is defined on
 | CSV | Comma-separated values: a text file holding a table, one row per line, described in RFC 4180. The file form of a manuscript's sentence table; see [ADR-0009](adr/0009-manuscript-import.md). |
 | Elicitation | The part of the Model Context Protocol through which a server asks the person using the assistant for input or confirmation. |
 | FastAPI | A Python framework for building web APIs. The backend server is written with it; see [ADR-0004](adr/0004-backend-language-and-server.md). |
+| FFmpeg | A program that converts, encodes and measures audio and video. The tool runs it as a separate program to encode and tag output files; see [ADR-0011](adr/0011-audio-output.md). |
 | Fine-tuning | Further training of an existing model on a small data set, for example a speech model on one person's recordings. |
 | Hanyu Pinyin | The romanization of Mandarin Chinese described in ISO 7098. With a tone number after each syllable, as in `hang2`, it is the form in which a Mandarin reading is stored; see [ADR-0010](adr/0010-speech-synthesis-engines.md). |
 | IPTC Digital Source Type | A vocabulary of the International Press Telecommunications Council that states how a piece of media came to be, with a term for media created by a generative model. |
+| ITU-R BS.1770 | The Recommendation of the International Telecommunication Union that defines how programme loudness and true-peak level are measured. |
 | Job object | A Windows facility that groups processes so that they can be ended together. Used to end a module's process with the processes it started. |
 | JSON-RPC 2.0 | A specification for remote procedure calls written as JSON messages: requests, responses and notifications. Used between the backend server and a module; see [ADR-0003](adr/0003-engine-module-execution.md). |
 | JSON Schema | A standard for describing the structure of JSON data: types, ranges and default values. A module declares its inputs and parameters with it. |
 | LoRA | Low-Rank Adaptation: a small fine-tuned add-on to an image model, trained for a character or a theme and selected at generation time. |
+| LUFS | Loudness units relative to full scale: the unit of programme loudness measured according to ITU-R BS.1770, also written LKFS. A difference of one loudness unit (LU) equals one decibel. |
 | Model Context Protocol (MCP) | An open protocol through which an AI system calls tools that a program offers, with each tool's parameters declared in JSON Schema. The interface for AI assistants uses it; see [ADR-0007](adr/0007-assistant-interface.md). |
 | MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
 | NVML | NVIDIA Management Library: the interface of the NVIDIA graphics driver that reports a graphics card's memory and utilisation. Read through the Python package nvidia-ml-py; see [ADR-0005](adr/0005-job-scheduling.md). |
@@ -44,6 +48,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | SPDX licence identifier | A short standard name for a licence, for example `MIT` or `GPL-3.0-or-later`, taken from the licence list of the SPDX project. Used when the licence of a component is recorded; see [ADR-0002](adr/0002-third-party-licensing.md). |
 | SQLAlchemy | A Python library through which a program reads and writes a relational database. |
 | SQLite | A relational database kept in one file and run inside the program that uses it, with no server. It holds the tool's records; see [ADR-0006](adr/0006-project-and-asset-storage.md). |
+| True peak | The highest level of the audio waveform between as well as at its samples, estimated by over-sampling and written in dBTP (decibels relative to full scale, true peak). |
 | TypeScript | JavaScript with declared types, checked before the program runs. The frontend is written in it. |
 | UAX #29 | Unicode Standard Annex #29, Unicode Text Segmentation: the rules and character classes for finding the boundaries of characters, words and sentences. |
 | UUID version 7 | A 128-bit identifier defined in RFC 9562 whose value is ordered by the time it was created. |

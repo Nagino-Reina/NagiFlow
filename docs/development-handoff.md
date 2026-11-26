@@ -198,10 +198,23 @@ approved.
   speech endpoint, PLS and Wyoming, and on pypinyin, g2pW and the Ministry of
   Education dictionaries were leads. Nothing was run. Only documents changed,
   so no tests were run.
-- Next bounded task: the tenth decision, joining, encoding, tagging and
-  loudness of audio (FR-3.4, FR-3.8, FR-5.7). The experiment of ADR-0003 can
-  now use GPT-SoVITS; it and the experiment of ADR-0009 are still to be put to
-  the user.
+- 2026-11-26, tenth decision: the user accepted
+  [ADR-0011](adr/0011-audio-output.md): FFmpeg runs as a separate program that
+  the creator obtains; the tool joins the sentences itself and passes the audio
+  to FFmpeg, which encodes and writes the tags in one run; loudness is one
+  constant gain measured with `ebur128`, with a limiter only when the true peak
+  would exceed the limit, and the output file is measured again after encoding;
+  the default output is one channel with −16 LUFS measured on the file as it
+  is. The record cites only pages and source files read directly that day;
+  helper reports on the text of BS.1770-5 and EBU R 128, on the requirements of
+  audiobook retailers, on the licences of the Windows builds of FFmpeg, on
+  FFmpeg's way of joining listed files, on other tagging and loudness libraries
+  and on six similar tools were leads. Nothing was run. Only documents changed,
+  so no tests were run.
+- Next bounded task: the eleventh decision, preparation of recordings (noise
+  and reverberation removal, cutting into segments) and speech recognition
+  (FR-3.5, FR-3.7). The experiment of ADR-0003 can use GPT-SoVITS; it and the
+  experiment of ADR-0009 are still to be put to the user.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
