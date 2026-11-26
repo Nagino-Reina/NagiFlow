@@ -163,10 +163,32 @@ approved.
   specialised canvas, waveform and animation libraries were leads. Not
   verified: whether Vuetify has a split panel or drag-to-sort. Nothing was run.
   Only documents changed, so no tests were run. This closes the first group.
-- Next bounded task: put the experiment listed in ADR-0003 to the user (it
-  installs and runs an engine, so it needs consent), and start the eighth
-  decision, script import (docx, PDF, doc) and sentence splitting (FR-2.1,
-  FR-2.3), the first of the audiobook group.
+- 2026-11-26, eighth decision: the user accepted
+  [ADR-0009](adr/0009-manuscript-import.md): a manuscript is a table with one
+  sentence per row, with a UTF-8 CSV file as its file form; docx, PDF and doc
+  are converters into it. docx is read by the tool's own reader with lxml; PDF
+  through a permissively licensed library that gives each character's
+  coordinates, with grouping done by the tool; doc through LibreOffice when
+  installed; sentences are split by the tool's own rules on the character
+  classes of UAX #29, with a check that the joined sentences equal the
+  original. The sentence table as the base came from the user. The record cites
+  only pages and source files read directly that day; helper reports on other
+  docx and PDF libraries, text recognition engines, other sentence splitters
+  and the splitters of nine speech projects were leads. Nothing was run. Only
+  documents changed, so no tests were run.
+- Open, to put to the user: two experiments that install and run software and
+  so need consent. One is listed in ADR-0003 (an engine in a uv-built
+  environment driven through the JSON-RPC exchange); the user was asked on
+  2026-11-26 whether to run it after the ninth decision and has not answered.
+  The other is listed in ADR-0009 (the two PDF libraries and LibreOffice's doc
+  conversion on vertical Traditional Chinese pages).
+- Noted, not a requirement: exporting a manuscript as the sentence table. The
+  user said on 2026-11-26 that there is no need for it yet and that it may
+  serve to carry a manuscript between devices later.
+- Next bounded task: the ninth decision, the first speech synthesis and
+  fine-tuning engines to be made into modules (FR-3.1, FR-3.6, NFR-2). No
+  engine is a premise; the one `tools/` uses is a candidate with measurements
+  on record.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

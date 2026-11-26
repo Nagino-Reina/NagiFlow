@@ -20,7 +20,9 @@ This is the source of truth for project terminology. A proper term is defined on
 |------|------------|
 | Alembic | A tool that applies versioned changes to a database schema; the companion of SQLAlchemy. |
 | BagIt | A folder layout for transferring files together with a manifest of their checksums, defined in RFC 8493. The layout of a project package; see [ADR-0006](adr/0006-project-and-asset-storage.md). |
+| Byte order mark (BOM) | The three bytes `EF BB BF` at the start of a UTF-8 file that mark its encoding. Excel needs it to open a UTF-8 CSV file correctly. |
 | ControlNet | A technique that conditions image generation on a reference image, used to fix composition or pose. |
+| CSV | Comma-separated values: a text file holding a table, one row per line, described in RFC 4180. The file form of a manuscript's sentence table; see [ADR-0009](adr/0009-manuscript-import.md). |
 | Elicitation | The part of the Model Context Protocol through which a server asks the person using the assistant for input or confirmation. |
 | FastAPI | A Python framework for building web APIs. The backend server is written with it; see [ADR-0004](adr/0004-backend-language-and-server.md). |
 | Fine-tuning | Further training of an existing model on a small data set, for example a speech model on one person's recordings. |
@@ -34,6 +36,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | NVML | NVIDIA Management Library: the interface of the NVIDIA graphics driver that reports a graphics card's memory and utilisation. Read through the Python package nvidia-ml-py; see [ADR-0005](adr/0005-job-scheduling.md). |
 | Pinia | The state management library maintained by the Vue core team. |
 | psutil | A Python library that reports CPU, memory and storage usage of the host. |
+| Ruby | A small annotation placed beside a character to give its reading, such as Zhuyin beside a Chinese character or furigana beside a kanji. |
 | Server-Sent Events | A web standard in which a server pushes a stream of events to the browser over one HTTP connection. Used to push task progress. |
 | SHA-256 | A standard hash function that turns a file's content into a 256-bit value; a changed file gives a different value. Recorded for every asset file. |
 | Skeletal animation | Animating a character by moving a hierarchy of bones to which its artwork or mesh is attached. |
@@ -41,6 +44,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | SQLAlchemy | A Python library through which a program reads and writes a relational database. |
 | SQLite | A relational database kept in one file and run inside the program that uses it, with no server. It holds the tool's records; see [ADR-0006](adr/0006-project-and-asset-storage.md). |
 | TypeScript | JavaScript with declared types, checked before the program runs. The frontend is written in it. |
+| UAX #29 | Unicode Standard Annex #29, Unicode Text Segmentation: the rules and character classes for finding the boundaries of characters, words and sentences. |
 | UUID version 7 | A 128-bit identifier defined in RFC 9562 whose value is ordered by the time it was created. |
 | uv | A tool that installs a chosen Python version and builds an isolated environment with locked package versions. The default way a module's environment is built; see [ADR-0003](adr/0003-engine-module-execution.md). |
 | Uvicorn | A Python server program that runs the backend's FastAPI application. |
