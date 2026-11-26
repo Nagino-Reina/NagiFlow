@@ -1,6 +1,6 @@
 # Development handoff
 
-Updated: 2026-11-24. This records implementation evidence and the next task;
+Updated: 2026-11-26. This records implementation evidence and the next task;
 it does not replace target specifications or authorize new scope.
 
 ## Restart from requirements (2026-11-23)
@@ -115,9 +115,20 @@ approved.
   is written and committed and the research for the next decision starts
   without a further question. Pushing, experiments that install or run engines,
   and changes to the requirements still need the user's consent each time.
-- Next bounded task: the fourth decision of the evaluation, job scheduling:
-  background work, continuing after an interruption, cancelling, and taking
-  turns on the graphics card (FR-7.2, FR-7.6, FR-7.7).
+- 2026-11-26, fourth decision: the user accepted
+  [ADR-0005](adr/0005-job-scheduling.md): the queue is written in the backend
+  with a row per task and a row per item in the tool's database, a running task
+  returns to waiting on restart and skips its finished items, the graphics card
+  is held by one module at a time, progress is pushed as Server-Sent Events, and
+  resource figures come from psutil and nvidia-ml-py. The record cites only
+  pages and source files read directly on 2026-11-24; helper reports on ten
+  other queue libraries, on SwarmUI, Open WebUI, Fooocus, Immich, Paperless-ngx
+  and Jellyfin, and on the graphics counters of Windows were leads. Nothing was
+  run. Only documents changed, so no tests were run.
+- Next bounded task: the fifth decision of the evaluation, how projects and
+  assets are stored: the split between database and files, versions that are
+  not overwritten, undo and redo, backup and packaging (FR-1.1 to FR-1.8,
+  FR-7.8 to FR-7.10, NFR-6).
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

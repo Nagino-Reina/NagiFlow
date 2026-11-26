@@ -43,3 +43,4 @@ The status of a record is stated in the record itself.
 | 0002 | [Licensing of Third-Party Engines, Components, Models and Assets](0002-third-party-licensing.md) |
 | 0003 | [How Engine Modules Run](0003-engine-module-execution.md) |
 | 0004 | [Backend Language, Server Framework and Installation](0004-backend-language-and-server.md) |
+| 0005 | [Job Scheduling and Resource Monitoring](0005-job-scheduling.md) |

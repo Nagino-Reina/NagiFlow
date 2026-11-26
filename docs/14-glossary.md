@@ -28,6 +28,9 @@ This is the source of truth for project terminology. A proper term is defined on
 | Model Context Protocol (MCP) | An open protocol through which an AI system calls tools that a program offers, with each tool's parameters declared in JSON Schema. |
 | MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
 | SPDX licence identifier | A short standard name for a licence, for example `MIT` or `GPL-3.0-or-later`, taken from the licence list of the SPDX project. Used when the licence of a component is recorded; see [ADR-0002](adr/0002-third-party-licensing.md). |
+| NVML | NVIDIA Management Library: the interface of the NVIDIA graphics driver that reports a graphics card's memory and utilisation. Read through the Python package nvidia-ml-py; see [ADR-0005](adr/0005-job-scheduling.md). |
+| psutil | A Python library that reports CPU, memory and storage usage of the host. |
+| Server-Sent Events | A web standard in which a server pushes a stream of events to the browser over one HTTP connection. Used to push task progress. |
 | Skeletal animation | Animating a character by moving a hierarchy of bones to which its artwork or mesh is attached. |
 | Uvicorn | A Python server program that runs the backend's FastAPI application. |
 | uv | A tool that installs a chosen Python version and builds an isolated environment with locked package versions. The default way a module's environment is built; see [ADR-0003](adr/0003-engine-module-execution.md). |
