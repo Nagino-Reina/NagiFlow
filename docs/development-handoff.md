@@ -125,10 +125,23 @@ approved.
   other queue libraries, on SwarmUI, Open WebUI, Fooocus, Immich, Paperless-ngx
   and Jellyfin, and on the graphics counters of Windows were leads. Nothing was
   run. Only documents changed, so no tests were run.
-- Next bounded task: the fifth decision of the evaluation, how projects and
-  assets are stored: the split between database and files, versions that are
-  not overwritten, undo and redo, backup and packaging (FR-1.1 to FR-1.8,
-  FR-7.8 to FR-7.10, NFR-6).
+- 2026-11-26, fifth decision: the user accepted
+  [ADR-0006](adr/0006-project-and-asset-storage.md): one SQLite database for the
+  installation in write-ahead log mode, accessed through SQLAlchemy with Alembic
+  migrations; asset files in a separate data folder under generated UUID
+  version 7 names with their SHA-256 recorded; immutable outputs with the
+  selection recorded separately; undo records written per editing operation;
+  backup through SQLite's backup interface; packages as ZIP archives laid out as
+  BagIt. The record cites only pages and source files read directly that day;
+  helper reports on DuckDB, embedded PostgreSQL, other Python database
+  libraries, Audacity, Kdenlive, Immich, Stability Matrix, Blender, OCFL,
+  RO-Crate and C2PA were leads. Nothing was run. Open: the Python version of
+  ADR-0004 must ship SQLite 3.51.3 or later (or a backported version); a helper
+  reported that Python 3.15 ships 3.53.4, which was not verified. Only documents
+  changed, so no tests were run.
+- Next bounded task: the sixth decision of the evaluation, the protocol of the
+  interface for AI assistants and how the nature of each operation is marked
+  (FR-7.3, FR-1.3, NFR-5).
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
