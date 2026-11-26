@@ -152,10 +152,21 @@ approved.
   Skills and A2A, and on the servers of Blender, Figma, Canva, Unity,
   Playwright and Notion were leads. Nothing was run. Only documents changed, so
   no tests were run.
-- Next bounded task: the seventh decision of the evaluation, the frontend
-  framework and component library, including several languages and working
-  without a network (NFR-3, NFR-4, NFR-9). It is the last of the first group;
-  after it the experiment listed in ADR-0003 is put to the user.
+- 2026-11-26, seventh decision: the user accepted
+  [ADR-0008](adr/0008-frontend-framework.md): Vue 3 with TypeScript built by
+  Vite, Vue Router, Pinia, Vuetify as the component library, Vue I18n with all
+  messages bundled, system fonts and bundled SVG icons, nothing loaded from a
+  content delivery network. React with Ant Design also met the criteria; the
+  maintainers' working knowledge of Vue and Vuetify decided. The record cites
+  only pages and source files read directly that day; helper reports on Svelte,
+  Solid, Angular, other component libraries, drag-and-drop libraries and the
+  specialised canvas, waveform and animation libraries were leads. Not
+  verified: whether Vuetify has a split panel or drag-to-sort. Nothing was run.
+  Only documents changed, so no tests were run. This closes the first group.
+- Next bounded task: put the experiment listed in ADR-0003 to the user (it
+  installs and runs an engine, so it needs consent), and start the eighth
+  decision, script import (docx, PDF, doc) and sentence splitting (FR-2.1,
+  FR-2.3), the first of the audiobook group.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

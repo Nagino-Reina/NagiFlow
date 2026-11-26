@@ -46,3 +46,4 @@ The status of a record is stated in the record itself.
 | 0005 | [Job Scheduling and Resource Monitoring](0005-job-scheduling.md) |
 | 0006 | [Storage of Projects and Assets](0006-project-and-asset-storage.md) |
 | 0007 | [Interface for AI Assistants](0007-assistant-interface.md) |
+| 0008 | [Frontend Framework and Component Library](0008-frontend-framework.md) |

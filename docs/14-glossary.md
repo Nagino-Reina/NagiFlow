@@ -32,6 +32,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | Model Context Protocol (MCP) | An open protocol through which an AI system calls tools that a program offers, with each tool's parameters declared in JSON Schema. The interface for AI assistants uses it; see [ADR-0007](adr/0007-assistant-interface.md). |
 | MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
 | NVML | NVIDIA Management Library: the interface of the NVIDIA graphics driver that reports a graphics card's memory and utilisation. Read through the Python package nvidia-ml-py; see [ADR-0005](adr/0005-job-scheduling.md). |
+| Pinia | The state management library maintained by the Vue core team. |
 | psutil | A Python library that reports CPU, memory and storage usage of the host. |
 | Server-Sent Events | A web standard in which a server pushes a stream of events to the browser over one HTTP connection. Used to push task progress. |
 | SHA-256 | A standard hash function that turns a file's content into a 256-bit value; a changed file gives a different value. Recorded for every asset file. |
@@ -39,7 +40,13 @@ This is the source of truth for project terminology. A proper term is defined on
 | SPDX licence identifier | A short standard name for a licence, for example `MIT` or `GPL-3.0-or-later`, taken from the licence list of the SPDX project. Used when the licence of a component is recorded; see [ADR-0002](adr/0002-third-party-licensing.md). |
 | SQLAlchemy | A Python library through which a program reads and writes a relational database. |
 | SQLite | A relational database kept in one file and run inside the program that uses it, with no server. It holds the tool's records; see [ADR-0006](adr/0006-project-and-asset-storage.md). |
+| TypeScript | JavaScript with declared types, checked before the program runs. The frontend is written in it. |
 | UUID version 7 | A 128-bit identifier defined in RFC 9562 whose value is ordered by the time it was created. |
 | uv | A tool that installs a chosen Python version and builds an isolated environment with locked package versions. The default way a module's environment is built; see [ADR-0003](adr/0003-engine-module-execution.md). |
 | Uvicorn | A Python server program that runs the backend's FastAPI application. |
+| Vite | A build tool that turns a frontend's source files into the static files a browser loads. |
+| Vue | A JavaScript framework for building browser interfaces from components. The interface is written with it; see [ADR-0008](adr/0008-frontend-framework.md). |
+| Vue I18n | A library that holds an interface's messages in several languages for a Vue application and switches between them while it runs. |
+| Vue Router | The officially supported library that maps addresses to screens in a Vue application. |
+| Vuetify | A library of ready-made interface components for Vue, such as tables, trees and dialogs. |
 | Write-ahead log (WAL) | A mode of SQLite in which changes are first appended to a separate log file, so that reading and writing do not block each other. |
