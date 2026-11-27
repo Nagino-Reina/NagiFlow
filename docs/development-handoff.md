@@ -224,13 +224,23 @@ approved.
   engines and voice activity detectors, on text normalisation libraries, on
   forced alignment and on the checks of other audiobook tools were leads.
   Nothing was run. Only documents changed, so no tests were run.
-- Open, to put to the user: the user asked on 2026-11-27 whether transcribing
-  long recordings with speaker labels, and exporting the transcript, can
-  become a requirement (summarising excluded). It is not yet in
-  `docs/03-requirements.md`; the answer and the user's ruling come first.
+- 2026-11-27, requirements added at the user's request: FR-2.4 (a manuscript
+  produced from a recording of speech, each sentence with its time and
+  speaker) and FR-2.5 (exporting a manuscript, one sentence per row), both
+  Should, stage 1; FR-3.5 now includes keeping only a chosen speaker's clips
+  from a recording of several speakers. `docs/02-user-flows.md` follows, and
+  PRD-NF is at v1.12. Summarising a transcript is not included. The note above
+  on exporting a manuscript is replaced by FR-2.5. Telling speakers apart has
+  not been evaluated: it is an added topic of the evaluation, after the
+  twelfth decision, covering both uses and both ways of doing it (grouping
+  the speakers and picking one, or comparing against a sample of the wanted
+  voice), with recognition of long recordings. Its record states where the
+  step enters the order of preparation set in ADR-0012. Only documents
+  changed, so no tests were run.
 - Next bounded task: the twelfth decision, waveform display and playback in
-  the browser (FR-3.2). The experiment of ADR-0003 can use GPT-SoVITS; it and
-  the experiment of ADR-0009 are still to be put to the user.
+  the browser (FR-3.2), then the added topic on telling speakers apart
+  (FR-2.4, FR-3.5). The experiment of ADR-0003 can use GPT-SoVITS; it and the
+  experiment of ADR-0009 are still to be put to the user.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

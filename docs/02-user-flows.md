@@ -24,7 +24,7 @@ Outcome: one audio file per section, delivered, with earlier deliveries kept.
 | # | Step | What the creator does |
 |---|------|-----------------------|
 | 1 | Intake | Receives the recordings and the manuscript and creates a project for the book |
-| 2 | Prepare the recordings | Noise removal, reverb removal, cutting into clips and speech-to-text are done by the tool; the creator checks and corrects the result |
+| 2 | Prepare the recordings | Noise removal, reverb removal, cutting into clips and speech-to-text are done by the tool; the creator checks and corrects the result. When a recording holds more than one speaker, the creator chooses whose clips are kept |
 | 3 | Fine-tune the voice model | Fine-tunes a voice model of that person from the prepared recordings, listens to samples and picks one clip as the reference recording |
 | 4 | Prepare the manuscript | Imports the manuscript, which may come as one file per chapter, and divides it into chapters, sections, paragraphs and sentences. The link to the original text is kept; typos in the original are flagged, not silently changed |
 | 5 | Fix the defaults for the book | Reads a short passage as a trial and fixes the default voice, reference recording and speeds, for example slower for titles and normal for body text. Any sentence can later be given its own voice and reference recording, for example another voice for dialogue or another reference recording for an agitated line. The trial passage can be output as a sample for the person who commissioned the book to confirm |
@@ -71,9 +71,14 @@ About subtitles:
 - A subtitle has at most two lines of at most 16 characters each, with no punctuation at the end of a line.
 - Text rewritten for the sake of reading, which is sent only to the speech engine, never appears in the subtitles.
 
+About text that starts as a recording:
+
+- A recording of speech, for example an interview, can be turned into a manuscript by speech recognition, with the time and the speaker of each sentence. The creator corrects it and names the speakers.
+- The manuscript can be exported as a file, or serve as material when the narration script is written.
+
 Uploading to a video platform is done by the creator outside the tool (see [01 Vision & Scope](01-vision.md), non-goal 6).
 
-Maps to: FR-1.1 to FR-1.8, FR-2.2, FR-3.1 to FR-3.3, FR-5.1 to FR-5.4, FR-5.6 to FR-5.15, FR-7.1 to FR-7.11
+Maps to: FR-1.1 to FR-1.8, FR-2.2, FR-2.4, FR-2.5, FR-3.1 to FR-3.3, FR-5.1 to FR-5.4, FR-5.6 to FR-5.15, FR-7.1 to FR-7.11
 
 ### Flow 3: Character video
 
