@@ -211,10 +211,26 @@ approved.
   FFmpeg's way of joining listed files, on other tagging and loudness libraries
   and on six similar tools were leads. Nothing was run. Only documents changed,
   so no tests were run.
-- Next bounded task: the eleventh decision, preparation of recordings (noise
-  and reverberation removal, cutting into segments) and speech recognition
-  (FR-3.5, FR-3.7). The experiment of ADR-0003 can use GPT-SoVITS; it and the
-  experiment of ADR-0009 are still to be put to the user.
+- 2026-11-27, eleventh decision: the user accepted
+  [ADR-0012](adr/0012-recording-preparation-and-speech-recognition.md): noise
+  and reverb removal are optional steps, off by default; the tool cuts at
+  silence itself; speech recognition is a module, first faster-whisper with
+  Whisper large-v3, its Chinese output converted to Traditional Chinese with
+  OpenCC; after generation the tool compares text and recognised text
+  character by character, treats same-sounding characters as equal through
+  pinyin, and flags without regenerating. The record cites only pages and
+  source files read directly that day; helper reports on separation and noise
+  removal models and the licences of their weights, on other recognition
+  engines and voice activity detectors, on text normalisation libraries, on
+  forced alignment and on the checks of other audiobook tools were leads.
+  Nothing was run. Only documents changed, so no tests were run.
+- Open, to put to the user: the user asked on 2026-11-27 whether transcribing
+  long recordings with speaker labels, and exporting the transcript, can
+  become a requirement (summarising excluded). It is not yet in
+  `docs/03-requirements.md`; the answer and the user's ruling come first.
+- Next bounded task: the twelfth decision, waveform display and playback in
+  the browser (FR-3.2). The experiment of ADR-0003 can use GPT-SoVITS; it and
+  the experiment of ADR-0009 are still to be put to the user.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

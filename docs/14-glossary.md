@@ -39,6 +39,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | Model Context Protocol (MCP) | An open protocol through which an AI system calls tools that a program offers, with each tool's parameters declared in JSON Schema. The interface for AI assistants uses it; see [ADR-0007](adr/0007-assistant-interface.md). |
 | MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
 | NVML | NVIDIA Management Library: the interface of the NVIDIA graphics driver that reports a graphics card's memory and utilisation. Read through the Python package nvidia-ml-py; see [ADR-0005](adr/0005-job-scheduling.md). |
+| OpenCC | A library that converts Chinese text between Simplified and Traditional characters, with regional standards such as Taiwan's. |
 | Pinia | The state management library maintained by the Vue core team. |
 | psutil | A Python library that reports CPU, memory and storage usage of the host. |
 | Ruby | A small annotation placed beside a character to give its reading, such as Zhuyin beside a Chinese character or furigana beside a kanji. |
@@ -59,6 +60,8 @@ This is the source of truth for project terminology. A proper term is defined on
 | Vue I18n | A library that holds an interface's messages in several languages for a Vue application and switches between them while it runs. |
 | Vue Router | The officially supported library that maps addresses to screens in a Vue application. |
 | Vuetify | A library of ready-made interface components for Vue, such as tables, trees and dialogs. |
+| Voice activity detection (VAD) | Finding the stretches of a recording in which someone is speaking. |
+| Whisper | A family of speech recognition models published by OpenAI that covers many languages. Run through faster-whisper, it is the first speech recognition module; see [ADR-0012](adr/0012-recording-preparation-and-speech-recognition.md). |
 | Write-ahead log (WAL) | A mode of SQLite in which changes are first appended to a separate log file, so that reading and writing do not block each other. |
 | Zero-shot voice cloning | Generating speech in the voice of a short reference recording without training a model on that voice. |
 | Zhuyin (Bopomofo) | The phonetic symbols used in Taiwan to write the sounds of Mandarin, as in ㄏㄤˊ. A reading can be shown and typed in it. |

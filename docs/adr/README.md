@@ -50,3 +50,4 @@ The status of a record is stated in the record itself.
 | 0009 | [Manuscript Import and Sentence Splitting](0009-manuscript-import.md) |
 | 0010 | [First Speech Synthesis and Fine-Tuning Engines](0010-speech-synthesis-engines.md) |
 | 0011 | [Joining, Encoding, Tagging and Loudness of Audio](0011-audio-output.md) |
+| 0012 | [Preparation of Recordings, Speech Recognition and Sentence Checks](0012-recording-preparation-and-speech-recognition.md) |
