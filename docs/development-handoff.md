@@ -251,8 +251,23 @@ approved.
   playback and waveform libraries, the review screens of other audiobook and
   transcription tools, and keyboard conventions were leads. Nothing was run.
   Only documents changed, so no tests were run.
-- Next bounded task: the added topic on telling speakers apart (FR-2.4,
-  FR-3.5), then the third group. The experiment of ADR-0003 can use GPT-SoVITS; it and the
+- 2026-11-27, added decision on telling speakers apart: the user accepted
+  [ADR-0014](adr/0014-speaker-diarization.md): diarization is a module, first
+  sherpa-onnx with a segmentation model converted from pyannote's and the
+  CAM++ embedding model; pyannote.audio and NVIDIA's Nemotron-3-Diarization are
+  candidates; a speaker for training is chosen from the speakers found or by
+  comparison with samples, both from the same embeddings, with uncertain clips
+  left to the creator; overlapping speech is not used for training; speakers
+  are told apart before cutting; a character takes the speaker that overlaps
+  it longest; long recordings are recognised sequentially. The record cites
+  only pages and source files read directly that day; helper reports on a
+  dozen other diarization engines and embedding models, on thresholds, on the
+  handling of long recordings and hallucination, on sentence cutting, on other
+  transcription tools and on transcript formats were leads. Nothing was run.
+  Only documents changed, so no tests were run.
+- Next bounded task: the third group, the thirteenth topic, engines for image
+  generation, refinement and fine-tuning (FR-4.1, FR-4.2, FR-4.4), feasibility
+  only. The experiment of ADR-0003 can use GPT-SoVITS; it and the
   experiment of ADR-0009 are still to be put to the user.
 
 The sections below predate the restart. The audiobook production request under

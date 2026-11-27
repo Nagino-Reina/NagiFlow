@@ -52,3 +52,4 @@ The status of a record is stated in the record itself.
 | 0011 | [Joining, Encoding, Tagging and Loudness of Audio](0011-audio-output.md) |
 | 0012 | [Preparation of Recordings, Speech Recognition and Sentence Checks](0012-recording-preparation-and-speech-recognition.md) |
 | 0013 | [Waveform Display and Playback in the Browser](0013-waveform-and-playback.md) |
+| 0014 | [Telling Speakers Apart](0014-speaker-diarization.md) |
