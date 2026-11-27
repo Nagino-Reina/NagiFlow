@@ -61,6 +61,8 @@ This is the source of truth for project terminology. A proper term is defined on
 | Vue Router | The officially supported library that maps addresses to screens in a Vue application. |
 | Vuetify | A library of ready-made interface components for Vue, such as tables, trees and dialogs. |
 | Voice activity detection (VAD) | Finding the stretches of a recording in which someone is speaking. |
+| wavesurfer.js | A JavaScript library that draws the waveform of a piece of audio in the browser. |
+| Web Audio API | The browser interface for decoding, scheduling and mixing audio in a page. The tool plays sound through it; see [ADR-0013](adr/0013-waveform-and-playback.md). |
 | Whisper | A family of speech recognition models published by OpenAI that covers many languages. Run through faster-whisper, it is the first speech recognition module; see [ADR-0012](adr/0012-recording-preparation-and-speech-recognition.md). |
 | Write-ahead log (WAL) | A mode of SQLite in which changes are first appended to a separate log file, so that reading and writing do not block each other. |
 | Zero-shot voice cloning | Generating speech in the voice of a short reference recording without training a model on that voice. |

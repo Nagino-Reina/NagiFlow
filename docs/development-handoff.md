@@ -237,9 +237,22 @@ approved.
   voice), with recognition of long recordings. Its record states where the
   step enters the order of preparation set in ADR-0012. Only documents
   changed, so no tests were run.
-- Next bounded task: the twelfth decision, waveform display and playback in
-  the browser (FR-3.2), then the added topic on telling speakers apart
-  (FR-2.4, FR-3.5). The experiment of ADR-0003 can use GPT-SoVITS; it and the
+- 2026-11-27, twelfth decision: the user accepted
+  [ADR-0013](adr/0013-waveform-and-playback.md): sound is played through the
+  Web Audio API by one shared player, with the sentences and pauses of a
+  section scheduled on the audio clock; audio for review is sent in a lossless
+  form at an address that identifies one version; the backend computes
+  waveform peaks; wavesurfer.js draws the waveform and the tool's own player
+  makes the sound. At the user's remark, where a waveform appears, what a row
+  shows and the keys are left to the feature specifications as interface
+  design; the record keeps one constraint, no waveform component per row of a
+  long list. The record cites only pages and source files read directly that
+  day; helper reports on browser format support, autoplay rules, other
+  playback and waveform libraries, the review screens of other audiobook and
+  transcription tools, and keyboard conventions were leads. Nothing was run.
+  Only documents changed, so no tests were run.
+- Next bounded task: the added topic on telling speakers apart (FR-2.4,
+  FR-3.5), then the third group. The experiment of ADR-0003 can use GPT-SoVITS; it and the
   experiment of ADR-0009 are still to be put to the user.
 
 The sections below predate the restart. The audiobook production request under
