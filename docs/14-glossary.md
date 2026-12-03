@@ -38,9 +38,11 @@ This is the source of truth for project terminology. A proper term is defined on
 | LoRA | Low-Rank Adaptation: a small fine-tuned add-on to an image model, trained for a character or a theme and selected at generation time. |
 | LUFS | Loudness units relative to full scale: the unit of programme loudness measured according to ITU-R BS.1770, also written LKFS. A difference of one loudness unit (LU) equals one decibel. |
 | Model Context Protocol (MCP) | An open protocol through which an AI system calls tools that a program offers, with each tool's parameters declared in JSON Schema. The interface for AI assistants uses it; see [ADR-0007](adr/0007-assistant-interface.md). |
+| Mediabunny | A JavaScript library that reads and writes media files in the browser. The preview of the timeline reads files with it; see [ADR-0018](adr/0018-timeline-format-preview-and-output.md). |
 | MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
 | NVML | NVIDIA Management Library: the interface of the NVIDIA graphics driver that reports a graphics card's memory and utilisation. Read through the Python package nvidia-ml-py; see [ADR-0005](adr/0005-job-scheduling.md). |
 | OpenCC | A library that converts Chinese text between Simplified and Traditional characters, with regional standards such as Taiwan's. |
+| OpenTimelineIO (OTIO) | An open format, maintained under the Academy Software Foundation, for exchanging the cut of a timeline between editing programs: tracks, clips, gaps, transitions and markers. The tool exports to it; see [ADR-0018](adr/0018-timeline-format-preview-and-output.md). |
 | Pinia | The state management library maintained by the Vue core team. |
 | psutil | A Python library that reports CPU, memory and storage usage of the host. |
 | Ruby | A small annotation placed beside a character to give its reading, such as Zhuyin beside a Chinese character or furigana beside a kanji. |
@@ -67,6 +69,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | Voice activity detection (VAD) | Finding the stretches of a recording in which someone is speaking. |
 | wavesurfer.js | A JavaScript library that draws the waveform of a piece of audio in the browser. |
 | Web Audio API | The browser interface for decoding, scheduling and mixing audio in a page. The tool plays sound through it; see [ADR-0013](adr/0013-waveform-and-playback.md). |
+| WebCodecs | The browser interface that decodes and encodes single frames of video and audio. The preview of the timeline decodes video with it; see [ADR-0018](adr/0018-timeline-format-preview-and-output.md). |
 | Whisper | A family of speech recognition models published by OpenAI that covers many languages. Run through faster-whisper, it is the first speech recognition module; see [ADR-0012](adr/0012-recording-preparation-and-speech-recognition.md). |
 | Write-ahead log (WAL) | A mode of SQLite in which changes are first appended to a separate log file, so that reading and writing do not block each other. |
 | Zero-shot voice cloning | Generating speech in the voice of a short reference recording without training a model on that voice. |

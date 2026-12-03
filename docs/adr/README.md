@@ -56,3 +56,4 @@ The status of a record is stated in the record itself.
 | 0015 | [Licences Are Recorded and Reported, Not Judged](0015-licence-recording-and-reporting.md) |
 | 0016 | [Feasibility of Image Generation, Refinement and LoRA Training](0016-image-engines-feasibility.md) |
 | 0017 | [Sharing Graphics Memory and Ordering Tasks](0017-graphics-memory-sharing.md) |
+| 0018 | [Data Format, Preview and Output of the Timeline](0018-timeline-format-preview-and-output.md) |

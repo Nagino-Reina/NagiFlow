@@ -304,8 +304,21 @@ approved.
   the card in use, within any order the creator set by hand. FR-7.2 and
   FR-7.6 were reworded; PRD-NF was revised to v1.15. No source on scheduling
   algorithms was read. Only documents changed, so no tests were run.
-- Next bounded task: the fourth group, the fourteenth topic, the data format,
-  preview and output of the timeline (FR-5.1, FR-5.3, FR-5.13, FR-5.14). The
+- 2026-12-03, fourteenth decision: the user left the choice to the
+  recommendation, and
+  [ADR-0018](adr/0018-timeline-format-preview-and-output.md) was written from
+  it. A timeline is stored in a format of the tool's own with integer times
+  and a version number; OpenTimelineIO is an export; FFmpeg computes the
+  output from a filter graph; the preview is composited in the browser with
+  WebCodecs and Mediabunny; text is drawn once into images used by both; the
+  timeline as a screen element is drawn by the tool. Three helpers researched
+  it and the key quotations were checked in the browser that day; the rest of
+  their reports are leads. Nothing was run; decoding and scrubbing on the
+  baseline computer are to be measured before stage 3. Only documents
+  changed, so no tests were run.
+- Next bounded task: the fifteenth topic, the file format and timing of
+  subtitles, with alignment of a script to a recording and the export of
+  speaker labels (FR-5.2, FR-5.9, FR-5.10). The
   experiment of ADR-0003 can use GPT-SoVITS; it and the
   experiment of ADR-0009 are still to be put to the user.
 
