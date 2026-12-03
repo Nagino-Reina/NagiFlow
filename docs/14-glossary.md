@@ -32,6 +32,8 @@ This is the source of truth for project terminology. A proper term is defined on
 | Fine-tuning | Further training of an existing model on a small data set, for example a speech model on one person's recordings. |
 | Forced alignment | Finding, for a recording and the text spoken in it, the time at which each word or character is spoken. See [ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md). |
 | Hanyu Pinyin | The romanization of Mandarin Chinese described in ISO 7098. With a tone number after each syllable, as in `hang2`, it is the form in which a Mandarin reading is stored; see [ADR-0010](adr/0010-speech-synthesis-engines.md). |
+| Headless browser | A browser run without a window, driven by a program, here to draw a web page frame by frame. See [ADR-0020](adr/0020-visuals-made-by-an-assistant.md). |
+| HyperFrames | An open-source tool that renders a web page into video one frame at a time with a headless browser and FFmpeg. The first module for visuals made by an AI assistant wraps it; see [ADR-0020](adr/0020-visuals-made-by-an-assistant.md). |
 | IPTC Digital Source Type | A vocabulary of the International Press Telecommunications Council that states how a piece of media came to be, with a term for media created by a generative model. |
 | ITU-R BS.1770 | The Recommendation of the International Telecommunication Union that defines how programme loudness and true-peak level are measured. |
 | Job object | A Windows facility that groups processes so that they can be ended together. Used to end a module's process with the processes it started. |

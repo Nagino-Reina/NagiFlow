@@ -327,9 +327,19 @@ approved.
   first candidate. Three helpers researched it and the key quotations were
   checked in the browser that day. Nothing was run. Only documents changed,
   so no tests were run.
-- Next bounded task: the sixteenth topic, the form in which an AI assistant
-  makes visuals from a spoken description and puts them into the project
-  (FR-5.4). The
+- 2026-12-03, sixteenth decision: the user accepted
+  [ADR-0020](adr/0020-visuals-made-by-an-assistant.md). A visual made by an
+  AI assistant is a web page, rendered frame by frame by a module whose first
+  implementation wraps HyperFrames with its usage data turned off; a page is
+  untrusted and confined in the preview and in the renderer; the tool bundles
+  no animation library, and GSAP, whose licence is not open source, is
+  recorded as an asset when a page uses it; the rendered visual reaches the
+  timeline with transparency and ADR-0018 stands. Three helpers researched
+  it, interrupted once by a usage limit and resumed; the key quotations were
+  checked in the browser that day. Nothing was run. Only documents changed,
+  so no tests were run.
+- Next bounded task: the seventeenth topic, AI video generation engines
+  (FR-5.6), to confirm feasibility only. The
   experiment of ADR-0003 can use GPT-SoVITS; it and the
   experiment of ADR-0009 are still to be put to the user.
 
