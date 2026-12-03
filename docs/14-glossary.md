@@ -8,6 +8,7 @@ This is the source of truth for project terminology. A proper term is defined on
 
 | Term | Definition |
 |------|------------|
+| Asset | Any piece of content the tool holds: text, audio, an image, video or a model. Content imported from outside, content produced by a module and content produced by editing inside the tool are assets alike, and any asset can be imported, exported and used on its own. See FR-1.2 and FR-1.10 in [03 Requirements](03-requirements.md). |
 | Character | A figure that appears in works, with assets of its own such as a voice model, images and a rig. A character is independent of projects and can be used in several. See FR-1.5 in [03 Requirements](03-requirements.md). |
 | Engine | External software that performs AI generation or training, for example a speech synthesis or image generation program. The project uses an engine's computation as it is and does not reuse the engine's own interface or usage flow. |
 | Module | The form in which an engine joins the tool. A module provides one thing: given input and parameters, run once and return the output. See design principle 3 in [01 Vision & Scope](01-vision.md) and FR-7.1 in [03 Requirements](03-requirements.md). |

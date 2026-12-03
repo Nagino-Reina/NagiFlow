@@ -277,6 +277,17 @@ approved.
   their licence are open to later modules. PRD-NF was revised to v1.13. No new
   sources were read for this record. Only documents changed, so no tests were
   run.
+- 2026-12-03, requirements revised by the user: everything the tool takes in or
+  produces is an asset, and any asset can be the goal (new design principle 12
+  in `docs/01-vision.md`; "Asset" defined in the glossary). FR-1.2 now treats
+  imported, generated and edited content alike and records the assets an
+  asset was made from; new FR-1.10 (Must, stage 1) covers importing a file as
+  an asset and exporting any asset on its own; FR-1.9 lists licences for any
+  asset, where it said each output. ADR-0015 was written before this change
+  and says "output"; read it as any asset. ADR-0006 was compared and needs no
+  change: the record of what an asset was made from belongs to the record
+  layout it leaves to the architecture. PRD-NF was revised to v1.14. Only
+  documents changed, so no tests were run.
 - 2026-11-27, thirteenth topic researched, not yet decided: three helpers
   reported on image generation programs and models, on control by a reference
   image, upscaling, image-to-image and repainting, and on LoRA training tools;
