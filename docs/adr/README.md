@@ -57,3 +57,4 @@ The status of a record is stated in the record itself.
 | 0016 | [Feasibility of Image Generation, Refinement and LoRA Training](0016-image-engines-feasibility.md) |
 | 0017 | [Sharing Graphics Memory and Ordering Tasks](0017-graphics-memory-sharing.md) |
 | 0018 | [Data Format, Preview and Output of the Timeline](0018-timeline-format-preview-and-output.md) |
+| 0019 | [Storage, File Formats, Splitting and Timing of Subtitles](0019-subtitles-format-splitting-and-timing.md) |

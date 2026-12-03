@@ -22,6 +22,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | AAC | Advanced Audio Coding: a lossy audio coding format, the one inside an m4a file. |
 | Alembic | A tool that applies versioned changes to a database schema; the companion of SQLAlchemy. |
 | BagIt | A folder layout for transferring files together with a manifest of their checksums, defined in RFC 8493. The layout of a project package; see [ADR-0006](adr/0006-project-and-asset-storage.md). |
+| BudouX | A library published by Google that finds the places where a line of Chinese, Japanese or Thai text can break without splitting a phrase. Subtitles are split with it; see [ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md). |
 | Byte order mark (BOM) | The three bytes `EF BB BF` at the start of a UTF-8 file that mark its encoding. Excel needs it to open a UTF-8 CSV file correctly. |
 | ControlNet | A technique that conditions image generation on a reference image, used to fix composition or pose. |
 | CSV | Comma-separated values: a text file holding a table, one row per line, described in RFC 4180. The file form of a manuscript's sentence table; see [ADR-0009](adr/0009-manuscript-import.md). |
@@ -29,6 +30,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | FastAPI | A Python framework for building web APIs. The backend server is written with it; see [ADR-0004](adr/0004-backend-language-and-server.md). |
 | FFmpeg | A program that converts, encodes and measures audio and video. The tool runs it as a separate program to encode and tag output files; see [ADR-0011](adr/0011-audio-output.md). |
 | Fine-tuning | Further training of an existing model on a small data set, for example a speech model on one person's recordings. |
+| Forced alignment | Finding, for a recording and the text spoken in it, the time at which each word or character is spoken. See [ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md). |
 | Hanyu Pinyin | The romanization of Mandarin Chinese described in ISO 7098. With a tone number after each syllable, as in `hang2`, it is the form in which a Mandarin reading is stored; see [ADR-0010](adr/0010-speech-synthesis-engines.md). |
 | IPTC Digital Source Type | A vocabulary of the International Press Telecommunications Council that states how a piece of media came to be, with a term for media created by a generative model. |
 | ITU-R BS.1770 | The Recommendation of the International Telecommunication Union that defines how programme loudness and true-peak level are measured. |
@@ -55,6 +57,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | SPDX licence identifier | A short standard name for a licence, for example `MIT` or `GPL-3.0-or-later`, taken from the licence list of the SPDX project. Used when the licence of a component, module, model or asset is recorded; see [ADR-0015](adr/0015-licence-recording-and-reporting.md). |
 | SQLAlchemy | A Python library through which a program reads and writes a relational database. |
 | SQLite | A relational database kept in one file and run inside the program that uses it, with no server. It holds the tool's records; see [ADR-0006](adr/0006-project-and-asset-storage.md). |
+| SRT (SubRip) | A plain-text subtitle file format: numbered entries, each with a start time, an end time and text. The tool writes it for upload to a video platform; see [ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md). |
 | True peak | The highest level of the audio waveform between as well as at its samples, estimated by over-sampling and written in dBTP (decibels relative to full scale, true peak). |
 | TypeScript | JavaScript with declared types, checked before the program runs. The frontend is written in it. |
 | UAX #29 | Unicode Standard Annex #29, Unicode Text Segmentation: the rules and character classes for finding the boundaries of characters, words and sentences. |
@@ -70,6 +73,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | wavesurfer.js | A JavaScript library that draws the waveform of a piece of audio in the browser. |
 | Web Audio API | The browser interface for decoding, scheduling and mixing audio in a page. The tool plays sound through it; see [ADR-0013](adr/0013-waveform-and-playback.md). |
 | WebCodecs | The browser interface that decodes and encodes single frames of video and audio. The preview of the timeline decodes video with it; see [ADR-0018](adr/0018-timeline-format-preview-and-output.md). |
+| WebVTT | Web Video Text Tracks: the W3C subtitle file format that browsers play, in which a voice span names the speaker of a subtitle. The tool writes it; see [ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md). |
 | Whisper | A family of speech recognition models published by OpenAI that covers many languages. Run through faster-whisper, it is the first speech recognition module; see [ADR-0012](adr/0012-recording-preparation-and-speech-recognition.md). |
 | Write-ahead log (WAL) | A mode of SQLite in which changes are first appended to a separate log file, so that reading and writing do not block each other. |
 | Zero-shot voice cloning | Generating speech in the voice of a short reference recording without training a model on that voice. |

@@ -316,9 +316,20 @@ approved.
   their reports are leads. Nothing was run; decoding and scrubbing on the
   baseline computer are to be measured before stage 3. Only documents
   changed, so no tests were run.
-- Next bounded task: the fifteenth topic, the file format and timing of
-  subtitles, with alignment of a script to a recording and the export of
-  speaker labels (FR-5.2, FR-5.9, FR-5.10). The
+- 2026-12-03, fifteenth decision: the user accepted
+  [ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md). Subtitles
+  are data of the tool linked to their narration sentences; SRT and WebVTT
+  are written by the tool's own code, with speakers as WebVTT voice spans; a
+  sentence is split at punctuation and then at BudouX phrase boundaries;
+  synthesised speech divides a sentence's time by character count; a
+  recording is timed by recognition and matching of the script; a forced
+  aligner is left to a test before stage 3, with Qwen3-ForcedAligner-0.6B as
+  first candidate. Three helpers researched it and the key quotations were
+  checked in the browser that day. Nothing was run. Only documents changed,
+  so no tests were run.
+- Next bounded task: the sixteenth topic, the form in which an AI assistant
+  makes visuals from a spoken description and puts them into the project
+  (FR-5.4). The
   experiment of ADR-0003 can use GPT-SoVITS; it and the
   experiment of ADR-0009 are still to be put to the user.
 
