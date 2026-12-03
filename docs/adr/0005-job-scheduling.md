@@ -1,6 +1,6 @@
 # ADR-0005: Job Scheduling and Resource Monitoring
 
-- Status: Accepted
+- Status: Accepted; decisions 4 and 5 replaced by [ADR-0017](0017-graphics-memory-sharing.md)
 - Date: 2026-11-26
 - Deciders: project owner
 

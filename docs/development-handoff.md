@@ -288,16 +288,25 @@ approved.
   change: the record of what an asset was made from belongs to the record
   layout it leaves to the architecture. PRD-NF was revised to v1.14. Only
   documents changed, so no tests were run.
-- 2026-11-27, thirteenth topic researched, not yet decided: three helpers
-  reported on image generation programs and models, on control by a reference
-  image, upscaling, image-to-image and repainting, and on LoRA training tools;
-  key quotations were checked in the browser the same day. The recommendation
-  put to the user (feasible; no engine chosen; five things the module
-  framework must provide, among them a module process that stays loaded
-  between calls) awaits a ruling and is rewritten under ADR-0015 as ADR-0016.
-- Next bounded task: the third group, the thirteenth topic, engines for image
-  generation, refinement and fine-tuning (FR-4.1, FR-4.2, FR-4.4), feasibility
-  only. The experiment of ADR-0003 can use GPT-SoVITS; it and the
+- 2026-12-03, thirteenth decision: the user accepted
+  [ADR-0016](adr/0016-image-engines-feasibility.md): image generation, control
+  by a reference image, upscaling, image-to-image, repainting and LoRA
+  training each have a way to run that its documentation places within 8 GB;
+  no engine is chosen until stage 2 starts; the record lists what the module
+  framework and the asset records must provide. Three helpers researched it
+  on 2026-11-27 and the key quotations were checked in the browser that day;
+  the rest of their reports are leads. Nothing was run.
+- 2026-12-03, scheduling revised by the user:
+  [ADR-0017](adr/0017-graphics-memory-sharing.md) replaces decisions 4 and 5
+  of ADR-0005. The graphics card and system memory are budgets: a module
+  declares what each way of running needs, modules that fit stay loaded
+  together, and the scheduler orders waiting tasks to keep reloads low and
+  the card in use, within any order the creator set by hand. FR-7.2 and
+  FR-7.6 were reworded; PRD-NF was revised to v1.15. No source on scheduling
+  algorithms was read. Only documents changed, so no tests were run.
+- Next bounded task: the fourth group, the fourteenth topic, the data format,
+  preview and output of the timeline (FR-5.1, FR-5.3, FR-5.13, FR-5.14). The
+  experiment of ADR-0003 can use GPT-SoVITS; it and the
   experiment of ADR-0009 are still to be put to the user.
 
 The sections below predate the restart. The audiobook production request under

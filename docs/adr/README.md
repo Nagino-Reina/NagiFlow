@@ -54,3 +54,5 @@ The status of a record is stated in the record itself.
 | 0013 | [Waveform Display and Playback in the Browser](0013-waveform-and-playback.md) |
 | 0014 | [Telling Speakers Apart](0014-speaker-diarization.md) |
 | 0015 | [Licences Are Recorded and Reported, Not Judged](0015-licence-recording-and-reporting.md) |
+| 0016 | [Feasibility of Image Generation, Refinement and LoRA Training](0016-image-engines-feasibility.md) |
+| 0017 | [Sharing Graphics Memory and Ordering Tasks](0017-graphics-memory-sharing.md) |
