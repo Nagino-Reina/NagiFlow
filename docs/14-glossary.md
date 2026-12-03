@@ -49,7 +49,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | Skeletal animation | Animating a character by moving a hierarchy of bones to which its artwork or mesh is attached. |
 | Speaker diarization | Finding who speaks when in a recording of several people. See [ADR-0014](adr/0014-speaker-diarization.md). |
 | Speaker embedding | A list of numbers computed from a stretch of speech that is similar for stretches spoken by the same person, used to group or compare voices. |
-| SPDX licence identifier | A short standard name for a licence, for example `MIT` or `GPL-3.0-or-later`, taken from the licence list of the SPDX project. Used when the licence of a component is recorded; see [ADR-0002](adr/0002-third-party-licensing.md). |
+| SPDX licence identifier | A short standard name for a licence, for example `MIT` or `GPL-3.0-or-later`, taken from the licence list of the SPDX project. Used when the licence of a component, module, model or asset is recorded; see [ADR-0015](adr/0015-licence-recording-and-reporting.md). |
 | SQLAlchemy | A Python library through which a program reads and writes a relational database. |
 | SQLite | A relational database kept in one file and run inside the program that uses it, with no server. It holds the tool's records; see [ADR-0006](adr/0006-project-and-asset-storage.md). |
 | True peak | The highest level of the audio waveform between as well as at its samples, estimated by over-sampling and written in dBTP (decibels relative to full scale, true peak). |

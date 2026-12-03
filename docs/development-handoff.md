@@ -265,6 +265,25 @@ approved.
   handling of long recordings and hallucination, on sentence cutting, on other
   transcription tools and on transcript formats were leads. Nothing was run.
   Only documents changed, so no tests were run.
+- 2026-12-03, licensing revised by the user:
+  [ADR-0015](adr/0015-licence-recording-and-reporting.md) supersedes ADR-0002.
+  The rules for code in the repository or in the tool's own processes, for
+  engines run as modules and for downloads are unchanged. A licence is no
+  longer a criterion for choosing or suggesting a module, model or asset; the
+  tool records licences and, for each output, lists what went into it and the
+  conditions gathered from those licences, without judging a use (new FR-1.9,
+  Should, stage 1; NFR-7 and FR-5.15 reworded). The engine choices of
+  ADR-0010, ADR-0012 and ADR-0014 stand; candidates set aside there only for
+  their licence are open to later modules. PRD-NF was revised to v1.13. No new
+  sources were read for this record. Only documents changed, so no tests were
+  run.
+- 2026-11-27, thirteenth topic researched, not yet decided: three helpers
+  reported on image generation programs and models, on control by a reference
+  image, upscaling, image-to-image and repainting, and on LoRA training tools;
+  key quotations were checked in the browser the same day. The recommendation
+  put to the user (feasible; no engine chosen; five things the module
+  framework must provide, among them a module process that stays loaded
+  between calls) awaits a ruling and is rewritten under ADR-0015 as ADR-0016.
 - Next bounded task: the third group, the thirteenth topic, engines for image
   generation, refinement and fine-tuning (FR-4.1, FR-4.2, FR-4.4), feasibility
   only. The experiment of ADR-0003 can use GPT-SoVITS; it and the

@@ -36,6 +36,7 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-1.6 | Candidates are compared and selected by one shared method for every type of asset: the best of several is picked, or the candidates are ranked, and the result is recorded. | Should | 2 | From a set of candidates of any asset type, the creator picks the best or produces a ranking, and the recorded result can be opened later. |
 | FR-1.7 | Assets can be tagged, searched by name and tag, and looked up for where they are used. | Must | 1 | A search by a tag or part of a name returns the matching assets. For any asset, the works that use it are listed. |
 | FR-1.8 | Assets can carry a status, for example finished or discarded, and a content rating, general or adult, and can be filtered by both. | Should | 2 | Setting a status and a rating on an asset and filtering by either shows only the matching assets. |
+| FR-1.9 | For each output (audio, image, video) the tool lists the modules, models and assets that went into it, each with its source and licence, and gathers the conditions of those licences into one statement. The tool does not judge whether a use is allowed and does not block an output on these grounds. | Should | 1 | The list of an output names every module, model and asset used, including those behind the generated assets it contains, with the source and licence recorded under FR-1.2. The statement says whether any item forbids commercial use, which items require attribution, and gives any other condition as recorded. An item with no recorded licence is listed as not known. The list can be exported. |
 
 ## FR-2 Manuscripts and scripts
 
@@ -89,7 +90,7 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-5.12 | A thumbnail is made for a video, in several versions to choose from. | Should | 3 | More than one thumbnail version can be made for a video and one is selected. |
 | FR-5.13 | A version of the video with the subtitles burned into the picture is output. | Should | 3 | Output offers a version with subtitles in the picture alongside the version without. |
 | FR-5.14 | After output a technical check runs on frame rate, encoding, complete decoding and loudness, and its result is recorded. | Should | 3 | Each output has a record of the check stating the result of every item. |
-| FR-5.15 | A list of the assets used in a video and their licences is exported, from the records of the asset library. | Should | 3 | The exported list names every asset placed on the video's timeline with its source and licence as recorded under FR-1.2. |
+| FR-5.15 | The list of FR-1.9 is exported with a video and covers everything placed on its timeline. | Should | 3 | The exported list names every asset placed on the video's timeline, and the modules and models behind them, with source and licence as recorded under FR-1.2. |
 
 ## FR-6 Characters and 3D
 
@@ -136,7 +137,7 @@ These are evaluated after the five stages. Acceptance conditions are set if a fu
 | NFR-4 | Offline operation | Editing, management and local generation work without a network. A network is needed only to download engines, models or assets and to assign work to a cloud host. The tool makes no outward connection on its own: it sends no usage data, and the scripts and fonts its screens use are installed with it. |
 | NFR-5 | Privacy | The content of an asset marked as not to leave the machine is never sent outside the local computer, by any path (FR-1.3). |
 | NFR-6 | Persistence | After the tool is closed and opened again, every version, selection, marker and passed state is still there. |
-| NFR-7 | Licensing | The licence of every component and asset the project uses allows use in a public repository, and is recorded when the component or asset is adopted. The rules are in [ADR-0002](adr/0002-third-party-licensing.md). |
+| NFR-7 | Licensing | The licence of every component in the repository or loaded into the tool's own processes allows the project to stay public under the MIT licence, and is recorded when the component is adopted. The licence of every module, engine, model and asset is recorded; the tool does not exclude or rank any of them by licence. The rules are in [ADR-0015](adr/0015-licence-recording-and-reporting.md). |
 | NFR-8 | Single user | The tool is used by one person on their own computer; it has no accounts or permissions. |
 | NFR-9 | Interface language | The interface is in Traditional Chinese and is built so that other languages can be added. An English interface has Should priority. |
 ## Acceptance by kind of work
@@ -167,6 +168,7 @@ Should, checked separately:
 - [ ] Every long-running task appears in one place with its progress, and the order can be arranged (FR-7.6).
 - [ ] The interface shows the host's CPU, graphics card and memory usage and the remaining storage space (FR-7.7).
 - [ ] At the creator's request the tool downloads an engine, a model or an asset from its original source, showing the licence first and recording the source and licence (FR-7.11).
+- [ ] An output lists the modules, models and assets that went into it with their sources and licences, and states the conditions gathered from them; an item with no recorded licence is listed as not known (FR-1.9).
 
 ### AI images (stage 2)
 

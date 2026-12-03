@@ -1,6 +1,6 @@
 # ADR-0002: Licensing of Third-Party Engines, Components, Models and Assets
 
-- Status: Accepted
+- Status: Superseded (→[ADR-0015](0015-licence-recording-and-reporting.md))
 - Date: 2026-11-24
 - Deciders: project owner
 

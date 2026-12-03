@@ -41,7 +41,7 @@ The flow has to allow:
 - Delivering before everything has been reviewed. For example the whole book is delivered at the deadline with a note of which chapters have been checked.
 - Handing the tedious parts to an AI assistant. For example redoing every marked sentence one by one, or finding sentences that may have a problem (a dropped character, a wrong reading) so that the creator listens to those first.
 
-Maps to: FR-1.1 to FR-1.8, FR-2.1, FR-2.3, FR-3.1 to FR-3.8, FR-5.5, FR-5.7, FR-7.1 to FR-7.11
+Maps to: FR-1.1 to FR-1.9, FR-2.1, FR-2.3, FR-3.1 to FR-3.8, FR-5.5, FR-5.7, FR-7.1 to FR-7.11
 
 ### Flow 2: Video
 
@@ -78,7 +78,7 @@ About text that starts as a recording:
 
 Uploading to a video platform is done by the creator outside the tool (see [01 Vision & Scope](01-vision.md), non-goal 6).
 
-Maps to: FR-1.1 to FR-1.8, FR-2.2, FR-2.4, FR-2.5, FR-3.1 to FR-3.3, FR-5.1 to FR-5.4, FR-5.6 to FR-5.15, FR-7.1 to FR-7.11
+Maps to: FR-1.1 to FR-1.9, FR-2.2, FR-2.4, FR-2.5, FR-3.1 to FR-3.3, FR-5.1 to FR-5.4, FR-5.6 to FR-5.15, FR-7.1 to FR-7.11
 
 ### Flow 3: Character video
 
@@ -110,7 +110,7 @@ Outcome: the selected images in the asset library, each with the model, prompt a
 | 6 | Refine the selected image | Raises the resolution; image-to-image; repaints part of the image. When a change has to be made by hand, sends the image to an external image editor and brings the result back |
 | 7 | Store and output | The selected image goes into the asset library together with the model, prompt and parameters used, and is written to a file |
 
-Maps to: FR-1.1 to FR-1.8, FR-4.1 to FR-4.5, FR-7.1 to FR-7.11
+Maps to: FR-1.1 to FR-1.9, FR-4.1 to FR-4.5, FR-7.1 to FR-7.11
 
 ### Flow 5: 3D animation
 
@@ -127,7 +127,7 @@ Outcome: a finished video file.
 | 4 | Render | Renders a short preview first, then the full clip once it is confirmed. Runs in the background with visible progress | Started from this tool, run by Blender |
 | 5 | Post-production and output | The rendered clips return to this tool for editing, subtitles, music and output | This tool |
 
-Maps to: FR-1.1 to FR-1.8, FR-5.1 to FR-5.3, FR-6.3, FR-7.1 to FR-7.11
+Maps to: FR-1.1 to FR-1.9, FR-5.1 to FR-5.3, FR-6.3, FR-7.1 to FR-7.11
 
 ## Edge Cases & Exceptions
 
