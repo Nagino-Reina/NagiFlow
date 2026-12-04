@@ -61,7 +61,8 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-3.6 | A voice model is fine-tuned from prepared recordings. The training data set is a versioned asset. One training run keeps the models of several training stages; they are compared, one is selected, and the selection is recorded. | Should | 1 | A voice model trained inside the tool can be selected for generation. The data set version and the training stage behind the selected model can be looked up. Whether training runs on the baseline hardware (NFR-2) depends on the engine. |
 | FR-3.7 | Sentences are checked automatically. Before generation, sentences likely to go wrong are flagged: a long sentence that was cut, digits, English or symbols, unpaired quotation marks or brackets, and phonetic symbols. After generation, speech recognition is compared with the text to find dropped words, and silent or too-quiet sentences are flagged. | Should | 1 | Flagged sentences are listed before generation and after it, each with the reason, so that the creator can deal with them first. |
 | FR-3.8 | The output format options of FR-3.4 include further formats, for example mp4. | Should | 1 | Picking another format among the options produces the section in that format. |
-| FR-3.9 | Voice conversion: a recording is converted into the voice of a chosen voice model, keeping the tone and rhythm of the recording. Conversion of singing belongs to FR-8.2. | Should | 4 | A recorded line converted to a voice model appears as a take that can be reviewed, selected and used in a video, like generated speech. |
+| FR-3.9 | Voice conversion: the voice in a recording, made by the creator or imported as audio or video, is converted into the voice of a chosen voice model, keeping the tone and rhythm of the source. Speech and singing are both covered. When the source has background music, the voice is separated from it, converted and put back; the backing vocals of a song stay as they are. | Should | 4 | A recorded line converted to a voice model appears as a take that can be reviewed, selected and used in a video, like generated speech. A song, or a clip of speech over music, comes back with the voice converted, the background unchanged and the timing of the original. |
+| FR-3.10 | When the source of FR-3.9 holds several voices, each is converted to a voice model chosen for it, or left as it is. For speech the tool tells the speakers apart and the creator corrects the result; for a song the creator marks the stretches of each singer. Voices that sound at the same time are not split. | Could | — | From a clip of two people speaking in turn, each stretch comes back in the voice chosen for its speaker. In a song, the stretches the creator marked come back in the voice chosen for each. |
 
 ## FR-4 Images
 
@@ -126,7 +127,7 @@ These are evaluated after the five stages. Acceptance conditions are set if a fu
 | ID | Requirement | Priority | Stage | Acceptance |
 |----|-------------|----------|-------|------------|
 | FR-8.1 | Sending the picture to a streaming platform and switching scenes during a live stream, as software such as OBS does. | Could | — | Set if the function is taken up. |
-| FR-8.2 | Music and singing voice. | Could | — | Set if the function is taken up. |
+| FR-8.2 | Music and singing voice, other than the conversion of FR-3.9 and FR-3.10. It includes telling the singers of a song apart automatically and splitting voices that sound at the same time. | Could | — | Set if the function is taken up. |
 | FR-8.3 | A conversational AI assistant built into the tool. | Could | — | Set if the function is taken up. |
 | FR-8.4 | A real-time interaction mode, in which a character streams live or converses as an assistant. Close in nature to FR-8.3. | Could | — | Set if the function is taken up. |
 
@@ -221,7 +222,7 @@ Every condition for videos applies, and in addition (FR-6.1):
 
 Should, checked separately:
 
-- [ ] A recorded line can be converted into the character's voice, reviewed and selected like generated speech, and used in the video (FR-3.9).
+- [ ] A recorded line can be converted into the character's voice, reviewed and selected like generated speech, and used in the video; the voice of an imported song or of speech over music is converted with the background unchanged (FR-3.9).
 - [ ] Hair and clothing physics, natural sway, the direction of the eyes, the change between motions, placing a hand or foot, and fitting a motion to another body each work on an imported character without a rigging step, can be switched off and adjusted, and give the same picture when output twice (FR-6.4).
 - [ ] A motion imported from another source plays on a character it was not made for, and what the conversion could not carry over is reported (FR-6.5).
 

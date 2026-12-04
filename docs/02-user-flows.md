@@ -90,7 +90,7 @@ The flow and the functions are the same as Flow 2. The one addition is the skele
 - Motions can come from other sources and are applied to the character.
 - The creator can adjust the result after checking it.
 
-The speech is generated with the character's voice model; generation and review work as in Flow 2. When generated speech does not carry the right tone, the creator can record the line and have it converted into the character's voice.
+The speech is generated with the character's voice model; generation and review work as in Flow 2. When generated speech does not carry the right tone, the creator can record the line and have it converted into the character's voice. The voice in an imported recording or video, speech or singing, can be converted in the same way; background music is separated first and put back afterwards.
 
 Preconditions: the character model and the character's voice model are ready. How an external asset becomes a character the tool can use is a flow of its own, to be defined before work on this flow starts.
 Outcome: as in Flow 2.

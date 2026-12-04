@@ -52,6 +52,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | OpenTimelineIO (OTIO) | An open format, maintained under the Academy Software Foundation, for exchanging the cut of a timeline between editing programs: tracks, clips, gaps, transitions and markers. The tool exports to it; see [ADR-0018](adr/0018-timeline-format-preview-and-output.md). |
 | Pinia | The state management library maintained by the Vue core team. |
 | psutil | A Python library that reports CPU, memory and storage usage of the host. |
+| RVC | Retrieval-based Voice Conversion: an open-source voice conversion program in which a voice is trained before use. |
 | Ruby | A small annotation placed beside a character to give its reading, such as Zhuyin beside a Chinese character or furigana beside a kanji. |
 | Server-Sent Events | A web standard in which a server pushes a stream of events to the browser over one HTTP connection. Used to push task progress. |
 | SHA-256 | A standard hash function that turns a file's content into a 256-bit value; a changed file gives a different value. Recorded for every asset file. |
@@ -77,6 +78,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | Vue Router | The officially supported library that maps addresses to screens in a Vue application. |
 | Vuetify | A library of ready-made interface components for Vue, such as tables, trees and dialogs. |
 | Voice activity detection (VAD) | Finding the stretches of a recording in which someone is speaking. |
+| Voice conversion | Changing the voice of a recording into another voice while keeping what is said or sung and how. See [ADR-0023](adr/0023-voice-conversion-feasibility.md). |
 | VRM | A file format for humanoid 3D characters built on glTF, maintained by the VRM Consortium. It names the bones, expressions and spring bones of a character and carries the terms of use of a model; VRM Animation is its format for motions. See [ADR-0022](adr/0022-character-animation.md). |
 | wavesurfer.js | A JavaScript library that draws the waveform of a piece of audio in the browser. |
 | Web Audio API | The browser interface for decoding, scheduling and mixing audio in a page. The tool plays sound through it; see [ADR-0013](adr/0013-waveform-and-playback.md). |

@@ -359,17 +359,31 @@ approved.
   computed by the tool from time and a seed; VRM and layered PSD images are
   imported first; Live2D, the Spine runtimes and Koikatsu are not read. New
   FR-6.4 (automatic techniques of skeletal animation) and FR-6.5 (import of
-  motions), both Should in stage 4 at a priority the assistant chose and the
-  user has yet to confirm; Flow 3 was extended; PRD-NF was revised to v1.16.
+  motions), both Should in stage 4, a priority the user confirmed; Flow 3 was
+  extended; PRD-NF was revised to v1.16.
   Five helpers researched it in two rounds and the key quotations were
   checked in the browser that day. Nothing was run. Only documents changed,
   so no tests were run.
-- Next bounded task: the nineteenth topic, voice conversion engines (FR-3.9),
-  to confirm feasibility only. It is the last topic of the plan; after it the
-  open rulings and the trials each record asks for are listed for the user.
-  The
-  experiment of ADR-0003 can use GPT-SoVITS; it and the
-  experiment of ADR-0009 are still to be put to the user.
+- 2026-12-04, nineteenth decision: the user accepted
+  [ADR-0023](adr/0023-voice-conversion-feasibility.md) and widened the
+  requirements. Voice conversion is feasible within the constraints and no
+  engine is selected; RVC and its continuations are the evidence for a
+  trained voice, and the user reported having used RVC with an acceptable
+  result. FR-3.9 covers imported audio and video, speech and singing, with
+  background music separated and put back. New FR-3.10 (several voices each
+  converted, Could): the assistant proposed it as Could in stage 4 and wrote
+  it with no stage, because the requirements define Could as evaluated after
+  the five stages; the user was told of that change in the same reply.
+  Telling singers apart automatically and splitting simultaneous voices stay
+  in FR-8.2. Flow 3 was extended; PRD-NF was revised to v1.17.
+  Helpers researched it in two rounds and the key quotations were checked in
+  the browser that day. A README read by a helper carried a passage addressed
+  to agents; it was not acted on. Nothing was run. Only documents changed, so
+  no tests were run.
+- As of 2026-12-04 every topic of the evaluation plan has a record. Next
+  bounded task: put the open rulings and the trials each record asks for to
+  the user as one list, including the experiments of ADR-0003 (which can use
+  GPT-SoVITS) and ADR-0009.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
