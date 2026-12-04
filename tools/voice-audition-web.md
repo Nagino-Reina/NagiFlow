@@ -17,8 +17,9 @@ notes on pinned audio.
 The user chose a browser page for the week of the first audiobook delivery
 (decision of 2026-11-11) because it was the quickest to build; a Qt window can
 provide the same functions. The generation process and its commands are the
-durable part and the page is a replaceable layer. When audition moves into the
-NagiFlow desktop product, build a Qt panel on the same commands.
+durable part and the page is a replaceable layer. Review of generated speech in
+NagiFlow itself is designed as a subsystem of the
+[roadmap](../docs/13-roadmap.md), not built on this tool.
 
 ## Parts of the tool
 

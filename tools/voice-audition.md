@@ -1,9 +1,10 @@
 # Voice audition utility
 
 The utility lets a creator locate problems in pinned experimental audio and keep
-timestamped notes while comparing takes. It uses the existing D1 Qt runtime and
-Reina palette. It is a local experiment tool; production candidate review and
-selection continue to belong to NagiFlow's public commands.
+timestamped notes while comparing takes. It runs in the Qt environment of the
+earlier desktop proof, `.logs/d1-env`, which is ignored by Git; the script that
+creates it, `d1/setup.ps1`, is in Git history at `768707d`. It is a local
+experiment tool, not part of the new application.
 
 From the repository root, run:
 

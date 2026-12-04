@@ -44,23 +44,18 @@ The documentation skeleton this project follows assigns the numbers below. Each 
 ## Feature Specs
 Collected under [`features/`](features/README.md), independently numbered, each tracing to `FR-x.y`.
 
-## Records of the earlier implementation
-Before 2026-11-23 the project targeted a desktop editor. The files below record that work and are kept as they were.
+## Progress record and earlier work
+[development-handoff.md](development-handoff.md) is the shared progress record. Its entries dated before 2026-11-23 describe the audiobook utilities in `tools/`.
 
-| Path | Content |
-|------|---------|
-| [development-handoff.md](development-handoff.md) | Shared progress record. Entries dated before 2026-11-23 describe the desktop proof in `d1/` and the audiobook utilities in `tools/`. |
-| [d1/](d1/) | Dated design and evidence notes of the desktop proof. |
-| [reference-sources/](reference-sources/2026-10-07.json) | Pinned versions of the projects reviewed for the earlier design. |
-
-The design documents of the earlier series (`01-vision-and-scope.md` through `28-ai-workspaces-execution-plan.md`) were withdrawn on 2026-11-23 and are not a premise for the new design. They remain in Git history:
+Before 2026-11-23 the project targeted a desktop editor. The design documents of that series (`01-vision-and-scope.md` through `28-ai-workspaces-execution-plan.md`) were withdrawn on 2026-11-23 and are not a premise for the new design. The desktop proof (`d1/`), its notes (`docs/d1/`) and the pinned versions of the projects reviewed for it (`docs/reference-sources/`) left the working tree on 2026-12-04. All remain in Git history:
 
 ```
 git ls-tree --name-only 0934ce5 docs/
 git show 0934ce5:docs/02-requirements-specification.md
+git ls-tree -r --name-only 768707d d1/ docs/d1/ docs/reference-sources/
 ```
 
-The records above, and the code in `d1/` and `tools/`, cite those documents by path and by the IDs NF-01 to NF-28. In those files an `NF-NN` refers to the earlier series, not to a document in this index, and the path links no longer resolve in the working tree.
+The older handoff entries and the code in `tools/` cite those documents by path and by the IDs NF-01 to NF-28. There an `NF-NN` refers to the earlier series, not to a document in this index, and the path links no longer resolve in the working tree.
 
 ## Maintenance
 - **Stable IDs**: file numbers and Doc IDs never change; a new document takes the highest number plus one. Reading order is the grouping above.

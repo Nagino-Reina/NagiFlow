@@ -32,9 +32,10 @@ and commit messages in English; retain the language of existing non-English file
   2026-11-23 and are in Git history at `0934ce5`. They, the OneDrive planning and
   reviews, and old P0/P1/P2 labels are historical: consult them when the user
   refers to them, not as a premise for new design.
-- `d1/`, `tools/`, `docs/d1/` and handoff entries dated before 2026-11-23 belong
-  to the earlier desktop proof and the audiobook utilities. Source/tests show that
-  implementation; the handoff records observed evidence.
+- `tools/` and handoff entries dated before 2026-11-23 belong to the audiobook
+  utilities. Source/tests show that implementation; the handoff records observed
+  evidence. The earlier desktop proof left the working tree on 2026-12-04 and is
+  in Git history at `768707d`; consult it when the user refers to it.
 - Distinguish required behavior, candidate implementation and verified results.
   Never turn missing engines into successful Echo/Silent production acceptance.
 
@@ -47,7 +48,7 @@ and commit messages in English; retain the language of existing non-English file
   `docs/05-data-model.md` on the basis of accepted ADRs; parts they mark as
   provisional are not a premise until confirmed. No technology or model family
   outside the accepted ADRs is a premise; the Qt/PySide6 and MLT direction of the
-  earlier design applies only to the `d1/` code.
+  earlier design is historical.
 - Do not write new product code before the architecture stage is approved. After
   that, subsystems follow the order in `docs/13-roadmap.md`, and a subsystem's
   code waits for the approval of its design.
@@ -80,9 +81,11 @@ Build the smallest coherent end-to-end slice. Avoid directory-wide rewrites,
 speculative frameworks and unrelated cleanup. Maintain schemas and behavior
 examples alongside their owning implementation.
 
-The `d1/` code requires Python 3.12 and its isolated `.logs/d1-env` environment;
-system Python may differ. This applies only to work on `d1/` and `tools/`. The
-retired Vue/FastAPI app is not a development entry point.
+The new application uses Python 3.14 ([ADR-0024](docs/adr/0024-python-version-of-the-backend.md)).
+The Qt audition utility in `tools/` runs in the ignored `.logs/d1-env`
+environment with Python 3.12, created by `d1/setup.ps1` at `768707d`; the web
+audition tool runs with the Python its engine needs, as its guide states. System
+Python may differ. The retired Vue/FastAPI app is not a development entry point.
 
 Run focused tests/lint for the changed behavior. Persistence, idempotency, timing
 and recovery need failure-path evidence. Use isolated temporary workspaces and
