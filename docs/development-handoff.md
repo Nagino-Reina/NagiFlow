@@ -338,8 +338,20 @@ approved.
   it, interrupted once by a usage limit and resumed; the key quotations were
   checked in the browser that day. Nothing was run. Only documents changed,
   so no tests were run.
-- Next bounded task: the seventeenth topic, AI video generation engines
-  (FR-5.6), to confirm feasibility only. The
+- 2026-12-04, seventeenth decision: the user accepted
+  [ADR-0021](adr/0021-video-generation-engines-feasibility.md). AI video
+  generation is feasible on the baseline hardware according to documentation
+  (Wan 2.2 TI2V-5B through ComfyUI; CogVideoX-2B, Wan 2.1 1.3B and FramePack
+  as further candidates); no engine is chosen; a module also declares
+  storage, reports progress in two levels, and states what it returned; an
+  interrupted generation starts again. Three helpers researched it on
+  2026-12-03 and the key quotations were checked in the browser that day. One
+  helper met instructions addressed to AI tools in two pages of a GPU rental
+  service and did not follow them; those pages are not cited. Nothing was
+  run. Only documents changed, so no tests were run.
+- Next bounded task: the eighteenth topic, skeletal animation (file format
+  and playback, lip sync to speech, import or conversion of external assets;
+  FR-6.1, FR-6.2), to be decided. The
   experiment of ADR-0003 can use GPT-SoVITS; it and the
   experiment of ADR-0009 are still to be put to the user.
 
