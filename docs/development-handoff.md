@@ -494,6 +494,34 @@ approved.
 - Next bounded task: subsystem 1 of [the roadmap](13-roadmap.md), the module
   protocol. Following its "How each subsystem is done", it starts by putting
   the understanding of the subsystem and its open points to the user.
+- 2026-12-04: subsystem 1 started. The understanding of the module protocol
+  and its open points was put to the user, who raised no correction and ruled
+  on the one question asked: the model decides the module. A model asset
+  records which modules can load it, so choosing a model chooses the module;
+  only when several modules can load it does the function's default decide,
+  held in the database for the whole tool and overridable per project. The
+  other points went to the user as leanings, to be written into
+  `docs/15-module-protocol.md` with their sources:
+  - A module's declaration is a JSON file in its folder, readable before the
+    module runs or its environment is built (acceptance of FR-7.1, storage
+    check of ADR-0021 decision 3). Figures the tool measures are kept in the
+    database, not written back into that file.
+  - The protocol's version is a date string checked when the exchange
+    starts, as the Model Context Protocol does.
+  - A cancelled request is always answered: with an error once the safe point
+    is reached, or with its result if it finished first. Errors for
+    cancellation and for lack of memory are distinguishable (ADR-0017
+    decision 7). The time limit before the process tree is ended comes from
+    the longest interval between safe points that the module declares.
+  - The module warms up while loading, before it reports ready; the protocol
+    has no field for it. Identical output across processes was not tested,
+    so regenerating (FR-1.2) promises the same settings, not the same bytes.
+  - Names without an equivalent in the Model Context Protocol (the
+    declaration file, the loading and running methods) are put to the user
+    as candidates in the design document.
+- Next bounded task: look up the sources for subsystem 1 (roadmap step 4)
+  and write `docs/15-module-protocol.md` for the user's approval, proposing
+  any change 04 or 05 needs.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
