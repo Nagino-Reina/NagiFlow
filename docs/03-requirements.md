@@ -100,6 +100,8 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-6.1 | An additional module animates a character's skeleton: the mouth follows the speech, breathing and blinking are automatic, and expressions and motions are applied from the notes in the script. | Must | 4 | The mouth matches the speech of every sentence. After a line is changed and its speech generated again, the mouth movement of that sentence is updated and other sentences are unaffected. Breathing and blinking appear without the creator setting each one. Expressions and motions follow the notes and can be adjusted at each place. |
 | FR-6.2 | An external asset is imported or converted into a character the tool can use. | Must | 4 | A character brought in this way can be animated by FR-6.1. The flow and its detailed conditions are defined before stage 4 starts, and this row is revised then. |
 | FR-6.3 | Blender is connected: material is selected in the tool, composing and rendering are started from it, and rendered clips are brought back. | Should | 5 | Set after Flow 5 in [02 User Flows](02-user-flows.md) has been carried out once and revised. |
+| FR-6.4 | The advanced techniques of skeletal animation are applied to a character automatically, or through a simple control, without the creator needing to know how a character is rigged: physics of hair and clothing; natural sway added to a held pose and to a motion; the direction of the eyes; smooth change from one motion to the next, and a motion applied to part of the body over another; a hand or foot placed by position, with feet kept on the ground; a motion made for one body fitted to another. | Should | 4 | Each technique listed works on an imported character without a rigging step by the creator. Each can be switched off and has its strength adjusted. Output twice from the same state gives the same picture. The list is revised before stage 4 starts. |
+| FR-6.5 | A motion is imported or converted from another source and applied to characters. | Should | 4 | An imported motion plays on a character other than the one it was made for. What a conversion could not carry over is reported at import. The motion is an asset with its source and licence (FR-1.2). |
 
 ## FR-7 Framework and interfaces
 
@@ -220,6 +222,8 @@ Every condition for videos applies, and in addition (FR-6.1):
 Should, checked separately:
 
 - [ ] A recorded line can be converted into the character's voice, reviewed and selected like generated speech, and used in the video (FR-3.9).
+- [ ] Hair and clothing physics, natural sway, the direction of the eyes, the change between motions, placing a hand or foot, and fitting a motion to another body each work on an imported character without a rigging step, can be switched off and adjusted, and give the same picture when output twice (FR-6.4).
+- [ ] A motion imported from another source plays on a character it was not made for, and what the conversion could not carry over is reported (FR-6.5).
 
 ### 3D animation (stage 5)
 

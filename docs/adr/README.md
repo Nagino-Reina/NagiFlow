@@ -60,3 +60,4 @@ The status of a record is stated in the record itself.
 | 0019 | [Storage, File Formats, Splitting and Timing of Subtitles](0019-subtitles-format-splitting-and-timing.md) |
 | 0020 | [The Form of Visuals Made by an AI Assistant](0020-visuals-made-by-an-assistant.md) |
 | 0021 | [Feasibility of AI Video Generation](0021-video-generation-engines-feasibility.md) |
+| 0022 | [Character Format, Motion, Automatic Techniques and Import for Character Animation](0022-character-animation.md) |

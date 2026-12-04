@@ -86,6 +86,8 @@ The flow and the functions are the same as Flow 2. The one addition is the skele
 
 - The mouth follows the speech; breathing and blinking are added automatically.
 - Expressions and motions are applied from the notes in the script. The script is the narration script of Flow 2 with a note on each sentence for the character's expression or motion.
+- The techniques that make a character move naturally, such as the physics of hair and clothing, a slight sway, the direction of the eyes and the change from one motion to the next, are applied automatically. Each can be switched off or adjusted with a simple control; the creator does not need to know how a character is rigged.
+- Motions can come from other sources and are applied to the character.
 - The creator can adjust the result after checking it.
 
 The speech is generated with the character's voice model; generation and review work as in Flow 2. When generated speech does not carry the right tone, the creator can record the line and have it converted into the character's voice.

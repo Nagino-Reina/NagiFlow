@@ -349,9 +349,25 @@ approved.
   helper met instructions addressed to AI tools in two pages of a GPU rental
   service and did not follow them; those pages are not cited. Nothing was
   run. Only documents changed, so no tests were run.
-- Next bounded task: the eighteenth topic, skeletal animation (file format
-  and playback, lip sync to speech, import or conversion of external assets;
-  FR-6.1, FR-6.2), to be decided. The
+- 2026-12-04, eighteenth decision: the user accepted
+  [ADR-0022](adr/0022-character-animation.md) and widened the requirements. A
+  character is stored as glTF 2.0 with the VRM 1.0 extensions, and what they
+  lack is kept in the tool's own data; a 2D character is a set of flat meshes
+  bound to bones in the same form; it is drawn in the browser with three.js
+  and three-vrm; motions are stored as VRM Animation; mouth shapes come from
+  the reading and timing of each sentence; the automatic techniques are
+  computed by the tool from time and a seed; VRM and layered PSD images are
+  imported first; Live2D, the Spine runtimes and Koikatsu are not read. New
+  FR-6.4 (automatic techniques of skeletal animation) and FR-6.5 (import of
+  motions), both Should in stage 4 at a priority the assistant chose and the
+  user has yet to confirm; Flow 3 was extended; PRD-NF was revised to v1.16.
+  Five helpers researched it in two rounds and the key quotations were
+  checked in the browser that day. Nothing was run. Only documents changed,
+  so no tests were run.
+- Next bounded task: the nineteenth topic, voice conversion engines (FR-3.9),
+  to confirm feasibility only. It is the last topic of the plan; after it the
+  open rulings and the trials each record asks for are listed for the user.
+  The
   experiment of ADR-0003 can use GPT-SoVITS; it and the
   experiment of ADR-0009 are still to be put to the user.
 
