@@ -428,6 +428,35 @@ approved.
   feet and for fitting a motion to another body (ADR-0022), and what becomes
   of `d1/` and `tools/`. The plan is put to the user before any document is
   written, and no product code is written before the stage is approved.
+- 2026-12-04: the user approved the plan of the architecture stage. Part one
+  writes the foundation every subsystem follows: the core of the data model
+  and how it is extended, the structure the five flows share, how operations
+  are written for the screen and assistants alike, and how a step names a kind
+  of module rather than an engine. The documents are, in order, ADR-0024
+  (Python version), ADR-0025 (the shared flow structure and how it is stored),
+  `docs/04-architecture.md`, `docs/05-data-model.md` and `docs/13-roadmap.md`;
+  the user reviews 04 and 05 before 13 is written. Part two, after approval,
+  first runs one sentence through a speech module into an asset played in the
+  browser, then designs and builds one subsystem at a time, the module
+  protocol first (`docs/15-module-protocol.md`).
+- 2026-12-04, rulings of the user: "the design of the flows" means the shared
+  structure, and `docs/02-user-flows.md` is not changed; on approval of the
+  architecture stage, `d1/`, `docs/d1/`, `docs/reference-sources/` and
+  `tools/d1_probe.py` leave the working tree after a local tag marks the last
+  commit holding them, while `tools/voice_audition*` stays. The framework was
+  agreed in conversation: each generated or imported output is one immutable
+  asset with its provenance; manuscripts, timelines and presets are editable
+  records with undo, and an output function (the word of 02 and 03, kept apart
+  from exporting a single asset) produces the result asset from them; each
+  step works on items that hold candidates, a selection and a review state.
+- 2026-12-04: ADR-0024 fixes Python 3.14. uv 0.11.17 installed builds with
+  SQLite 3.50.4, which fails the check of ADR-0006; uv 0.13.12 installed
+  3.14.10 and 3.15.2 with SQLite 3.54.1. The check ran in
+  `.logs/python-check/`; no engine was installed. OpenTimelineIO had no
+  Windows package for 3.14 and is checked again before stage 3.
+- Next bounded task: research how similar projects store candidates,
+  selections and flow steps, and write ADR-0025 with options for the user's
+  ruling.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

@@ -55,7 +55,7 @@ We chose the first option under each heading, because one database answers the c
 - Positive: no service to install; one place to back up; versions, selections and where an asset is used are ordinary queries; a damaged or missing file is detected by its hash.
 - Negative / costs: one writer at a time, so long write transactions are avoided; schema changes on SQLite rebuild tables; identical files imported twice are stored twice; taking a project elsewhere needs the export of decision 8; every editing operation needs its reversal written and tested.
 - Follow-ups:
-  - The Python version left open in [ADR-0004](0004-backend-language-and-server.md) has to ship a SQLite library that passes the check of decision 1; this is confirmed on an actual installation. A Python older than 3.14 needs a library for UUID version 7.
+  - The Python version left open in [ADR-0004](0004-backend-language-and-server.md) has to ship a SQLite library that passes the check of decision 1; this is confirmed on an actual installation. A Python older than 3.14 needs a library for UUID version 7. Confirmed on 2026-12-04 in [ADR-0024](0024-python-version-of-the-backend.md): Python 3.14.10 installed by uv 0.13.12 carries SQLite 3.54.1 and `uuid.uuid7()`; 3.14.5 installed by uv 0.11.17 carries SQLite 3.50.4, which fails decision 1.
   - Whether the backend calls the database from worker threads or through SQLAlchemy's asyncio extension is decided in the architecture stage.
   - How the files are divided into subfolders, and the full record layout, are designed in the architecture and data documents.
   - The details of the package format are fixed when FR-7.10 is scheduled.
