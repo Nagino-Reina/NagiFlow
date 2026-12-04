@@ -417,8 +417,17 @@ approved.
   facial expressions are FR-6.1 and camera movement is not part of a
   character; FR-7.6 orders tasks automatically and keeps positions the
   creator set by hand.
-- Next bounded task: the user's approval of the evaluation stage, which the
-  architecture stage waits for.
+- 2026-12-04: the user approved the evaluation stage. ADR-0003 to ADR-0023
+  are the basis of the architecture; ADR-0002 is superseded by ADR-0015.
+- Next bounded task: plan the architecture stage in a new session, starting
+  with `docs/04-architecture.md`, which may rely only on accepted records
+  (ADR-0001). Points the records leave to this stage are in their Follow-ups;
+  among them the layout of a module's declaration and messages, including
+  whether a cancelled request is answered (ADR-0003), how the frontend
+  obtains the backend's types (ADR-0008), the method for placing hands and
+  feet and for fitting a motion to another body (ADR-0022), and what becomes
+  of `d1/` and `tools/`. The plan is put to the user before any document is
+  written, and no product code is written before the stage is approved.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
