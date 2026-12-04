@@ -448,15 +448,23 @@ approved.
   asset with its provenance; manuscripts, timelines and presets are editable
   records with undo, and an output function (the word of 02 and 03, kept apart
   from exporting a single asset) produces the result asset from them; each
-  step works on items that hold candidates, a selection and a review state.
+  step works on segments that hold candidates, a selection and a review
+  state (names chosen later the same day, see ADR-0025).
 - 2026-12-04: ADR-0024 fixes Python 3.14. uv 0.11.17 installed builds with
   SQLite 3.50.4, which fails the check of ADR-0006; uv 0.13.12 installed
   3.14.10 and 3.15.2 with SQLite 3.54.1. The check ran in
   `.logs/python-check/`; no engine was installed. OpenTimelineIO had no
   Windows package for 3.14 and is checked again before stage 3.
-- Next bounded task: research how similar projects store candidates,
-  selections and flow steps, and write ADR-0025 with options for the user's
-  ruling.
+- 2026-12-04: ADR-0025, ruled by the user: one set of tables shared by every
+  kind of work holds assets and provenance, segments, candidates, selections,
+  review states and dependencies; each kind of work adds tables for its own
+  content, each row referring to one segment. What needs redoing is computed
+  by comparing a hash of a segment's inputs with that of its selected
+  candidate. The user chose the names: a segment is what a step works on, and
+  the parts of a task are subtasks (ADR-0005's items). The glossary has
+  Candidate, Output, Segment, Selection and Subtask.
+- Next bounded task: write `docs/04-architecture.md` and
+  `docs/05-data-model.md` for the user's review, then `docs/13-roadmap.md`.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

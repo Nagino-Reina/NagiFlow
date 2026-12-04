@@ -40,6 +40,7 @@ We chose option 1, because the three requirements that shape the scheduler — r
 - Negative / costs: recovery and cancellation need tests of their failure paths; each change of engine reloads a model, which earlier measurements in this project put at 25 and 83 seconds for two speech engines; graphics figures are shown for NVIDIA cards only.
 - Follow-ups:
   - Which database holds the tables is decided with project and asset storage.
+  - From 2026-12-04 the items of a task are called subtasks ([ADR-0025](0025-shared-structure-of-the-flows.md) decision 9). The decisions above are unchanged.
   - Whether the scheduler groups waiting tasks of the same engine to avoid reloads is decided in the architecture stage; the order the creator sets stays authoritative.
   - The remaining quota of a connected cloud service (FR-7.7) is designed with the first such service.
   - The graphics counters of Windows itself were not evaluated; no reference documentation for them was found.

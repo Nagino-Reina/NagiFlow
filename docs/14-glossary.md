@@ -9,12 +9,16 @@ This is the source of truth for project terminology. A proper term is defined on
 | Term | Definition |
 |------|------------|
 | Asset | Any piece of content the tool holds: text, audio, an image, video or a model. Content imported from outside, content produced by a module and content produced by editing inside the tool are assets alike, and any asset can be imported, exported and used on its own. See FR-1.2 and FR-1.10 in [03 Requirements](03-requirements.md). |
+| Candidate | One of the assets made for a segment, for example one take of a sentence or one image of a batch. Candidates are never replaced; one of them is selected. See FR-1.6 in [03 Requirements](03-requirements.md) and [ADR-0025](adr/0025-shared-structure-of-the-flows.md). |
 | Character | A figure that appears in works, with assets of its own such as a voice model, images and a rig. A character is independent of projects and can be used in several. See FR-1.5 in [03 Requirements](03-requirements.md). |
 | Engine | External software that performs AI generation or training, for example a speech synthesis or image generation program. The project uses an engine's computation as it is and does not reuse the engine's own interface or usage flow. |
 | Module | The form in which an engine joins the tool. A module provides one thing: given input and parameters, run once and return the output. See design principle 3 in [01 Vision & Scope](01-vision.md) and FR-7.1 in [03 Requirements](03-requirements.md). |
+| Output | Producing a file from content the creator edits in the tool, as it stands: a manuscript as a CSV file, a section as one audio file from its selected takes and pauses, a timeline as a video. The file is a new asset. Distinct from exporting, which writes one existing asset to a file (FR-1.10). See [ADR-0025](adr/0025-shared-structure-of-the-flows.md). |
 | Project | The container for one piece of work, holding its working state and the assets that belong only to it. See FR-1.1 and FR-1.5 in [03 Requirements](03-requirements.md). |
 | Prompt management | Saving each element of an image prompt (main character, scene, action, extra theme) on its own so that it can be reused in later prompts. See FR-4.3 in [03 Requirements](03-requirements.md). |
-
+| Segment | What a step of a flow works on and checks: a sentence of narration, the visual of a row of a narration script, a subtitle, an image being worked on, a training run, a section to be output. A segment has candidates, one selection and a review state. Screens name a segment by what it is. Elsewhere in the records, "segment" also keeps its ordinary meaning of a stretch of audio or video. See [ADR-0025](adr/0025-shared-structure-of-the-flows.md). |
+| Selection | The record of which candidate of a segment is used, kept apart from the candidates so that changing it keeps them all. See FR-1.4 in [03 Requirements](03-requirements.md). |
+| Subtask | One part of a long-running task, for example generating one sentence; it produces a candidate for one segment. See [ADR-0005](adr/0005-job-scheduling.md) and [ADR-0025](adr/0025-shared-structure-of-the-flows.md). |
 ## External terms
 
 | Term | Definition |
