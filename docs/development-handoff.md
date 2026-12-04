@@ -380,10 +380,38 @@ approved.
   the browser that day. A README read by a helper carried a passage addressed
   to agents; it was not acted on. Nothing was run. Only documents changed, so
   no tests were run.
-- As of 2026-12-04 every topic of the evaluation plan has a record. Next
-  bounded task: put the open rulings and the trials each record asks for to
-  the user as one list, including the experiments of ADR-0003 (which can use
-  GPT-SoVITS) and ADR-0009.
+- As of 2026-12-04 every topic of the evaluation plan has a record, and the
+  open rulings and the trials each record asks for were put to the user as
+  one list that day.
+- 2026-12-04, the two experiments the user consented to were run on the
+  user's computer (RTX 3070, Windows 11); results are in the Follow-ups of
+  [ADR-0003](adr/0003-engine-module-execution.md) and
+  [ADR-0009](adr/0009-manuscript-import.md). No decision was overturned.
+  - ADR-0009, workspace `.logs/ai-workspaces/2026-12-04-adr-0009-pdf-trial/`:
+    `make_docs.ps1` wrote synthetic documents with an invisible Word
+    instance; `uv run python compare.py` ran both PDF libraries
+    (`out/results.json`); LibreOffice 26.2.7 was downloaded from
+    download.documentfoundation.org, its SHA-256 checked, and unpacked with
+    `msiexec /a` into the workspace without installing;
+    `uv run python docx_compare.py` compared its docx output with Word's
+    (`out/docx_compare.json`). The run favours `pypdfium2`; the user has not
+    ruled on the choice.
+  - ADR-0003, workspace `.logs/ai-workspaces/2026-12-04-adr-0003-module-trial/`:
+    `uv lock` and `uv sync` built the environment from `pyproject.toml`;
+    `module.py` wraps GPT-SoVITS inference and `driver.py` plays the backend
+    (`run/results.json`). The first run hung for its ten-minute limit because
+    standard input was left on the pipe; `probe.py 1 75` reproduces the hang
+    and `probe.py 0 55` shows the correction.
+  - The engine was read from the user's existing GPT-SoVITS folder, whose
+    `git status` was the same before and after. No voice model, recording or
+    manuscript of the user was used. Word, LibreOffice and the module left no
+    process behind, and graphics memory returned to its earlier level. The
+    generated audio was checked for format, length and non-silence, not by
+    listening.
+  - The workspaces hold about 7 GB (the environment of 5.5 GB and the
+    unpacked LibreOffice) and can be deleted once the results are accepted.
+- Next bounded task: the user's rulings on the open points of that list and
+  on the choice of `pypdfium2`, then approval of the evaluation stage.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
