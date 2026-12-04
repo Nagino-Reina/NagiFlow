@@ -1,0 +1,9 @@
+[project]
+name = "tone"
+version = "1.0.0"
+description = "Module for testing the module protocol: speaks a sine tone instead of text."
+requires-python = "==3.10.*"
+dependencies = []
+
+[tool.uv]
+package = false

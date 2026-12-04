@@ -188,6 +188,7 @@ How errors are reported and what is logged is decided with the first subsystems 
 | `src/nagiflow/` | The backend Python package, with the built interface files placed inside it when the package is assembled | ADR-0004 decision 4; the `src` layout that `uv init --package` creates |
 | `frontend/` | The Vue application's sources | ADR-0008 |
 | `modules/` | One folder per module, each stating its licence and how its environment is built | ADR-0003 decisions 1 and 4 |
+| `tests/` | Tests of the backend, with a module made for them | [09 Test Strategy](09-testing.md) |
 | `docs/` | Requirements, records and design | — |
 
 The names avoid `backend/` and `web/` at the root, which hold ignored data of an earlier prototype.

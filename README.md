@@ -9,9 +9,11 @@ that AI assistants can do the same work through conversation.
 **Status as of 2026-12-04: the project is being rebuilt from requirements as a
 browser interface with a backend server. The requirements, the evaluation of
 existing solutions and the architecture are approved; implementation proceeds one
-subsystem at a time in the order of the roadmap. The new application has no code
-yet.** The code in this repository as of 2026-12-04 is a set of audiobook
-production utilities; see [Earlier implementation](#earlier-implementation).
+subsystem at a time in the order of the roadmap. On 2026-12-04 the first
+subsystem, the module protocol and its management, was built under
+`src/nagiflow/`; the application could not run yet.** The rest of the code in this
+repository as of 2026-12-04 is a set of audiobook production utilities; see
+[Earlier implementation](#earlier-implementation).
 
 ## Direction
 
@@ -39,6 +41,7 @@ architecture, implementation.
 | Vision, user flows and requirements | [01 Vision & Scope](docs/01-vision.md), [02 User Flows](docs/02-user-flows.md), [03 Requirements](docs/03-requirements.md) |
 | Technical decisions | [Architecture Decision Records](docs/adr/README.md) |
 | Architecture, data model and order of work | [04 System Architecture](docs/04-architecture.md), [05 Data Model & Storage](docs/05-data-model.md), [13 Roadmap & Milestones](docs/13-roadmap.md) |
+| Setting up and testing the backend | [08 Dev Environment & Onboarding](docs/08-dev-setup.md), [09 Test Strategy](docs/09-testing.md) |
 | Progress record and next task | [Development handoff](docs/development-handoff.md) |
 
 `AGENTS.md` is the Codex discovery entry; `CLAUDE.md` imports the shared
@@ -49,6 +52,8 @@ in the handoff rather than competing tool-specific memories.
 
 ```text
 docs/          Requirements, decisions and design; the shared progress record
+src/nagiflow/  The backend package
+tests/         Tests of the backend
 tools/         Audiobook production utilities
 AGENT.md       Shared AI working agreement
 AGENTS.md      Codex instruction entry

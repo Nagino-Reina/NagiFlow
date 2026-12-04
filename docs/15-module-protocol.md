@@ -60,6 +60,19 @@ The declaration is UTF-8 JSON, checked against the declaration schema that the b
 | `storage` | Disk space for the environment and for the models of `models`, in MiB | ADR-0021 decision 3 |
 | `longest_step` | The longest time, in seconds, between two points at which the module can stop | ADR-0021 decision 5; section 8 |
 
+The backend's copy of the schema is `src/nagiflow/modules/declaration.schema.json`. The parts of the fields above:
+
+| Part | Form |
+|---|---|
+| A licence, in `licence`, `engine` and `models` | `{"spdx": "MIT"}`, or `{"name": …, "path": …}` with the path of the licence text inside the module folder |
+| `engine` | `name`, `source`, `licence`; left out when the module's own code does the work |
+| `models` | Each with `name`, `source`, `licence` and `size` in MiB; may be left out |
+| Each entry of `functions` | `name`; `common_parameters`, the common parameters of section 11 it supports; `parameters`, the JSON Schema of all its parameters, listing each supported common parameter under `properties`; `model_formats`; `file_properties`, the JSON Schema of the properties returned with each file |
+| Each entry of `modes` | `name`, `graphics_memory`, `system_memory` |
+| `storage` | `environment` and `models` |
+
+A parameter schema may carry the JSON Schema keyword `examples`. Each example has to match the schema, and the check of section 14 runs the first.
+
 No similar tool read on 2026-12-04 declares memory or disk needs in its static file: Cog has a switch for a graphics card, ComfyUI lists accelerators, Xinference estimates memory on request, and Jupyter, Visual Studio Code, InvokeAI, Stability Matrix and Ollama declare neither. The figures in `modes` and `storage` are therefore this project's own: the module's author estimates them, and the backend keeps the figures it measures in the database without changing the file (ADR-0017 decision 1).
 
 The backend records the licences of `licence`, `engine` and `models` as rows of `licence` with `entered_by` set to `module`, so that the report of an output can list them (FR-1.9; [05](05-data-model.md)).
@@ -69,6 +82,8 @@ A path the creator sets on one computer, such as an existing interpreter, is kep
 ## 3. Environment and start
 
 **Environment.** For `{"kind": "uv"}` the backend runs `uv sync --locked` in the module folder, which fails rather than changing the lock file ("Assert that the `uv.lock` will remain unchanged", uv 0.11.17 help). The environment is the folder's `.venv`, the place uv uses for a project ("a `.venv` directory next to the `pyproject.toml`", [uv project layout](https://docs.astral.sh/uv/concepts/projects/layout/)). The Python version comes from the module's `pyproject.toml`. Building happens when the creator installs or updates a module; with `--offline` it uses only what uv has cached (NFR-4). `UV_PROJECT_ENVIRONMENT` is not used, because an absolute path shared by several projects makes them overwrite one environment ([uv project configuration](https://docs.astral.sh/uv/concepts/projects/config/)).
+
+A build that fails can leave `.venv` with an interpreter and without the packages: uv 0.13.12 created the environment before it found, on 2026-12-04, that a lock file was out of date. The backend therefore records that a build succeeded, and does not take an interpreter in `.venv` as proof.
 
 **Start.** The backend starts the environment's `python.exe` with the arguments of `start`, directly and not through `uv run`, which would check the environment first and leave uv as the process the backend holds. In order:
 
@@ -112,6 +127,8 @@ Each step answers a fault seen in a trial (ADR-0003 Follow-ups):
 
 The module reads messages on a thread of its own, so that it can answer `ping` and receive a cancellation while it runs a request.
 
+The backend ships a file that does all of the above for a module: `nagiflow_module.py`, in `src/nagiflow/modules/runtime/`, standard library only, for Python 3.9 and later. The backend puts that folder first on `PYTHONPATH` when it starts a module, so a module imports the file without a copy of its own. A module subclasses its `Module`, imports its engine inside `load`, and calls `serve()`. The file answers `ping`, `Busy` and lines that are not JSON, passes a cancellation to the request in progress, and turns `MemoryError` into `OutOfMemory` and any other exception into `EngineFailed`; any other error the module raises as a `ModuleError` with its code. A module may also speak the protocol without the file. The file was run on Python 3.10.20; Python 3.9 was not tried.
+
 ## 5. Life of a module process
 
 | Phase | What happens |
@@ -124,7 +141,7 @@ The module reads messages on a thread of its own, so that it can answer `ping` a
 
 **Warming up.** In the first trial, the first request after loading took 40.3 seconds against 1.4 to 1.8 seconds for later ones, and its audio differed from later takes with the same seed by up to 137 of 32767 per sample (ADR-0003 Follow-ups). The module therefore warms up inside `load`, and the protocol has no field for it. Output under the same seed was identical within one process; across processes it was not tested, so generating again (FR-1.2) promises the same settings, not the same bytes.
 
-**One request at a time.** A module runs one `run` request at a time; a second one is answered with `Busy` (section 9). `ping` and `notifications/cancelled` are handled while a request runs. The budget of ADR-0017 is given to the module as a whole, and on the baseline card one engine at a time is what fits (NFR-2).
+**One request at a time.** A module handles one request at a time; another request that arrives meanwhile, other than `ping`, is answered with `Busy` (section 9). `ping` and `notifications/cancelled` are handled while a request runs. The budget of ADR-0017 is given to the module as a whole, and on the baseline card one engine at a time is what fits (NFR-2).
 
 ## 6. Methods and notifications
 
@@ -180,7 +197,7 @@ This protocol's own codes lie outside the range JSON-RPC reserves (-32768 to -32
 | 2 | `OutOfMemory` | The engine ran out of graphics or system memory | Runs the task again with the other modules ended and raises the module's figure (ADR-0017 decision 7) |
 | 3 | `UnsupportedProtocolVersion` | `initialize` asked for a version the module does not speak; `data` lists `supported` and `requested`, as in MCP | Marks the module not usable |
 | 4 | `NotLoaded` | `run` before `load` | Sends `load` |
-| 5 | `Busy` | `run` while another `run` is in progress | Treats it as a fault of the backend and logs it |
+| 5 | `Busy` | A request other than `ping` while another request is in progress | Treats it as a fault of the backend and logs it |
 | 6 | `UnsupportedModel` | The model's format is not one the module loads | Shows it on the step (ADR-0026 decision 7) |
 | 7 | `EngineFailed` | Any other failure of the engine; `data.detail` carries the engine's message | Marks the subtask failed and shows the message |
 
@@ -220,5 +237,5 @@ The backend lists the versions it speaks. A declaration whose `protocol` is not 
 
 ## 14. Checking a module
 
-- **When the backend finds a module**, it checks the declaration against its schema, the protocol version, that `name` is not taken by another folder, and that each function's parameters are a valid schema. A module that fails is listed with the reason and is not offered.
-- **Before a module is used for production work**, its author runs a check script that comes with the protocol. The script uses the standard library only, starts the module as section 3 describes, and sends each method, a cancellation, a parameter that does not validate and a line that is not JSON, comparing every answer with this document. It is written with the module manager.
+- **When the backend finds a module**, it checks the declaration against its schema and the protocol version; that `name` is not declared by another folder, in which case every folder declaring it is set aside; that each function is one of section 11, with common parameters among those listed there and present in its parameter schema; and that each schema and each example is valid. A module that fails is listed with the reason and is not offered.
+- **Before a module is used for production work**, its author runs `python -m nagiflow.modules.check <folder>` with the backend installed (`--offline` builds from uv's cache only; `--parameters` names a JSON file of parameters when the schema has no example). It builds the environment, starts the module as section 3 describes, and sends each method, an unknown protocol version, an unknown method, a line that is not JSON, `run` before `load`, parameters that do not validate, a run and a cancellation, comparing every answer with this document. It uses the backend's own code, so that starting the module, the job object and the transport are those of production work; a script of its own would need a JSON Schema library and a second copy of that code.

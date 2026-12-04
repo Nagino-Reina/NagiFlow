@@ -1,0 +1,47 @@
+{
+  "protocol": "2026-12-04",
+  "name": "tone",
+  "version": "1.0.0",
+  "licence": {"spdx": "MIT"},
+  "environment": {"kind": "uv"},
+  "start": ["module.py"],
+  "functions": [
+    {
+      "name": "speech_synthesis",
+      "common_parameters": ["text", "language", "speed", "seed"],
+      "parameters": {
+        "type": "object",
+        "required": ["text"],
+        "additionalProperties": false,
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "language": {"type": "string"},
+          "speed": {"type": "number", "exclusiveMinimum": 0},
+          "seed": {"type": "integer"},
+          "steps": {"type": "integer", "minimum": 1},
+          "step_seconds": {"type": "number", "minimum": 0},
+          "behaviour": {
+            "enum": ["normal", "ignore_cancel", "crash", "print", "spawn", "out_of_memory"]
+          }
+        },
+        "examples": [{"text": "A short test sentence.", "language": "en", "seed": 1}]
+      },
+      "model_formats": [],
+      "file_properties": {
+        "type": "object",
+        "required": ["sampleRate", "channels", "duration"],
+        "properties": {
+          "sampleRate": {"type": "integer"},
+          "channels": {"type": "integer"},
+          "duration": {"type": "integer"}
+        }
+      }
+    }
+  ],
+  "modes": [
+    {"name": "fast", "graphics_memory": 512, "system_memory": 128},
+    {"name": "small", "graphics_memory": 0, "system_memory": 64}
+  ],
+  "storage": {"environment": 30, "models": 0},
+  "longest_step": 1
+}

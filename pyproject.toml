@@ -1,0 +1,31 @@
+[project]
+name = "nagiflow"
+version = "0.3.0.dev0"
+description = "Backend server of NagiFlow, a production tool for AI multimedia generation."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "jsonschema>=4.26.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest]
+addopts = ["--import-mode=importlib"]
+strict = true
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+per-file-target-version = { "src/nagiflow/modules/runtime/*.py" = "py39", "tests/modules/tone/*.py" = "py310" }

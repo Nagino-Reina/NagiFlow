@@ -23,6 +23,12 @@ These three are the engineering form of the product requirements document, which
 | 15 | [Module Protocol](15-module-protocol.md) |
 | — | [Architecture Decision Records](adr/README.md) (own `NNNN` numbering) |
 
+## Development
+| # | Title |
+|---|-------|
+| 08 | [Dev Environment & Onboarding](08-dev-setup.md) |
+| 09 | [Test Strategy](09-testing.md) |
+
 ## Planning & Reference
 | # | Title |
 |---|-------|
@@ -36,8 +42,6 @@ The documentation skeleton this project follows assigns the numbers below. Each 
 |---|-------|
 | 06 | API Spec |
 | 07 | UI/UX Design |
-| 08 | Dev Environment & Onboarding |
-| 09 | Test Strategy |
 | 10 | Security & Privacy |
 | 11 | Configuration |
 | 12 | Deployment & Operations |

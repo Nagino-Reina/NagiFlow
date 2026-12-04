@@ -561,6 +561,57 @@ approved.
   the design of subsystem 1; then plan its code (roadmap step 6): the module
   manager, the check script of section 14 and a first module, before the
   end-to-end run of one sentence.
+- 2026-12-04: the user approved `docs/15-module-protocol.md` and then the plan
+  for its code, with consent to update uv, to download Python 3.14 and the
+  packages below, and to commit once the tests pass.
+  - Environment: uv went from 0.11.17 to 0.13.12 (`uv self update`); uv
+    installed Python 3.14.10, whose SQLite is 3.54.1. The backend package is
+    `nagiflow` 0.3.0.dev0 at the root (`pyproject.toml`, `.python-version`,
+    `uv.lock`), created with `uv init --package`; 0.1.0 and 0.2.0 belong to the
+    retired prototype in `CHANGELOG.md`. The authors field that `uv init`
+    filled from the Git settings was removed, since the repository is public.
+    Locked: jsonschema 4.26.0, pytest 9.2.0, pytest-asyncio 1.5.0, ruff
+    0.17.6. The defaults in the settings tables of the plan were confirmed
+    in the installed sources of pytest and pytest-asyncio and in
+    `ruff config`, with one correction: `ruff check --isolated
+    --show-settings` lists D419 as the only docstring rule enabled by
+    default, so the planned `lint.ignore = ["D"]` was not kept.
+  - Written: `src/nagiflow/modules/` (`protocol`, `declaration` with
+    `declaration.schema.json`, `jobs`, `environment`, `process`, `manager`,
+    `check`, and `runtime/nagiflow_module.py` for the module side);
+    `tests/modules/` with the module `tone` (Python 3.10) and `misbehave.py`;
+    [08](08-dev-setup.md) and [09](09-testing.md); the index, 04 section 7,
+    the status of stage 1 in 13, and README.
+  - Changes to 15, approved with the plan: the check of section 14 is the
+    command `python -m nagiflow.modules.check`, which reuses the backend's
+    code; section 4.2 describes the module-side file. Settled while writing
+    the code and recorded in 15: the parts of the declaration's fields
+    (`common_parameters`, `parameters`, `model_formats`, `file_properties`,
+    the forms of a licence, `engine` and `models` optional), `examples` in a
+    parameter schema as what the check runs, `Busy` for any request but
+    `ping` while another is in progress, and that every folder of a
+    duplicated name is set aside.
+  - Checks: `uv run pytest tests/modules` passed 43 tests in about 15 s, four
+    runs in a row; `uv run ruff check src tests` and
+    `uv run ruff format --check src tests` passed (`tools/` does not pass
+    ruff's default rules and was left as it is); the check command passed all 16 items on a copy of `tone` in
+    3.2 s. Afterwards no process had `module.py`, `misbehave.py` or
+    `holder.py` in its command line; the same search found a sleeping
+    process started for the purpose. `tools/` tests were not run, since
+    nothing there changed.
+  - Found: a `uv sync --locked` that fails leaves `.venv` with an interpreter
+    and no packages (15 section 3 now says the backend records a successful
+    build); with `--offline`, a dependency missing from the cache fails in
+    resolution before the lock file is compared.
+  - Not covered: those in 09 section 2, among them Python 3.9 for the module
+    side and a real engine. The default margin after a cancellation (10 s)
+    and the time limits for answers are the backend's own and unmeasured.
+- Next bounded task: the end-to-end run of one sentence (13, stage 1). Open
+  points to settle first: how a module learns where its engine and model
+  files are (the trial used an environment variable); where module logs live
+  in the data folder (05 section 6); storing modules, defaults, model formats,
+  licences and successful builds in the database; and a GPT-SoVITS module
+  built from the trial's wrapper.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
