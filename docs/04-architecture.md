@@ -197,7 +197,7 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 - The shared structure of section 3.1 fits Flows 1, 2 and 4 on paper. It is first exercised by running one sentence through a speech module into an asset played in the browser, before any subsystem is built in depth; this section records what that run confirms or changes.
 - The rules for extending the data model ([05](05-data-model.md)) are confirmed only when the first kind of work after audiobooks is added.
 
-**Left to subsystems.** Each is listed with its subsystem, order and the records it rests on in the roadmap, `docs/13-roadmap.md`:
+**Left to subsystems.** Each is listed with its subsystem, order and the records it rests on in [13 Roadmap & Milestones](13-roadmap.md):
 
 - The messages and declaration of the module protocol, its own version number, whether a cancelled request is answered, and whether a module warms up before its first request (ADR-0003, ADR-0010, ADR-0017, ADR-0021).
 - Which module serves a function, and where that choice is held.

@@ -470,9 +470,21 @@ approved.
   `assets/<year>/<month>/`, and where licence conditions come from (the
   module, the download, or the creator at import). Flow 1 was walked step
   by step against the core tables. Only documents changed; no tests ran.
-- Next bounded task: the user reviews 04 and 05; then write
-  `docs/13-roadmap.md`, turn its mention in 04 section 8 into a link, and
-  ask for approval of the architecture stage.
+- 2026-12-04: the user reviewed 04 and 05 and asked for the roadmap.
+  `docs/13-roadmap.md` lists the stages with the requirements each covers,
+  the subsystems of stage 1 in order with the records they rest on and the
+  open points each settles, the experiments known in advance, what precedes
+  stages 2 to 5, and follow-ups no subsystem takes up. Whether to record
+  which output of a section was delivered, to whom and when, is listed there
+  as a question for the user, not as a requirement. `README.md`, `AGENT.md`
+  and the documentation index now point to 04, 05 and 13. Only documents
+  changed; no tests ran.
+- Next bounded task: the user decides on approval of the architecture stage.
+  On approval, a local tag marks the last commit holding `d1/`, `docs/d1/`,
+  `docs/reference-sources/` and `tools/d1_probe.py`; they leave the working
+  tree with the handoff entries that describe only the desktop proof, and
+  `README.md`, `AGENT.md`, `CLAUDE.md` and the documentation index drop what
+  applies only to them. Then subsystem 1 of the roadmap, the module protocol.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

@@ -22,9 +22,10 @@ These three are the engineering form of the product requirements document, which
 | 05 | [Data Model & Storage](05-data-model.md) |
 | — | [Architecture Decision Records](adr/README.md) (own `NNNN` numbering) |
 
-## Reference
+## Planning & Reference
 | # | Title |
 |---|-------|
+| 13 | [Roadmap & Milestones](13-roadmap.md) |
 | 14 | [Glossary](14-glossary.md) |
 
 ## Reserved numbers
@@ -39,7 +40,6 @@ The documentation skeleton this project follows assigns the numbers below. Each 
 | 10 | Security & Privacy |
 | 11 | Configuration |
 | 12 | Deployment & Operations |
-| 13 | Roadmap & Milestones |
 
 ## Feature Specs
 Collected under [`features/`](features/README.md), independently numbered, each tracing to `FR-x.y`.

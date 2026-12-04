@@ -43,10 +43,14 @@ and commit messages in English; retain the language of existing non-English file
 - The product is built around the workflows of AI multimedia generation and is
   used through a browser interface with a backend server on the user's own
   computer. Its design principles are in `docs/01-vision.md`.
-- The architecture is undecided until its ADRs are accepted. No candidate
-  technology or model family is a premise; the Qt/PySide6 and MLT direction of the
+- The architecture is defined by `docs/04-architecture.md` and
+  `docs/05-data-model.md` on the basis of accepted ADRs; parts they mark as
+  provisional are not a premise until confirmed. No technology or model family
+  outside the accepted ADRs is a premise; the Qt/PySide6 and MLT direction of the
   earlier design applies only to the `d1/` code.
-- Do not write new product code before the architecture stage is approved.
+- Do not write new product code before the architecture stage is approved. After
+  that, subsystems follow the order in `docs/13-roadmap.md`, and a subsystem's
+  code waits for the approval of its design.
   Maintaining the audiobook utilities in `tools/` for production work in progress
   continues when the user asks for it.
 - Preserve existing data and behavior tests. Work on copies; never run old and new
