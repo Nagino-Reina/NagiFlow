@@ -394,8 +394,9 @@ approved.
     download.documentfoundation.org, its SHA-256 checked, and unpacked with
     `msiexec /a` into the workspace without installing;
     `uv run python docx_compare.py` compared its docx output with Word's
-    (`out/docx_compare.json`). The run favours `pypdfium2`; the user has not
-    ruled on the choice.
+    (`out/docx_compare.json`). The run favours `pypdfium2`; the user then left
+    choices without a real trade-off to the assistant, and `pypdfium2` was
+    recorded as the library.
   - ADR-0003, workspace `.logs/ai-workspaces/2026-12-04-adr-0003-module-trial/`:
     `uv lock` and `uv sync` built the environment from `pyproject.toml`;
     `module.py` wraps GPT-SoVITS inference and `driver.py` plays the backend
@@ -410,8 +411,14 @@ approved.
     listening.
   - The workspaces hold about 7 GB (the environment of 5.5 GB and the
     unpacked LibreOffice) and can be deleted once the results are accepted.
-- Next bounded task: the user's rulings on the open points of that list and
-  on the choice of `pypdfium2`, then approval of the evaluation stage.
+- 2026-12-04: the three points the assistant had set without a ruling stay
+  as written, on the same instruction: FR-3.10 is Could with no stage; the
+  list of FR-6.4 is unchanged, since finger poses travel with a motion,
+  facial expressions are FR-6.1 and camera movement is not part of a
+  character; FR-7.6 orders tasks automatically and keeps positions the
+  creator set by hand.
+- Next bounded task: the user's approval of the evaluation stage, which the
+  architecture stage waits for.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
