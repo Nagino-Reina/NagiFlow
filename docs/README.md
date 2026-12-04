@@ -20,6 +20,7 @@ These three are the engineering form of the product requirements document, which
 |---|-------|
 | 04 | [System Architecture](04-architecture.md) |
 | 05 | [Data Model & Storage](05-data-model.md) |
+| 15 | [Module Protocol](15-module-protocol.md) |
 | — | [Architecture Decision Records](adr/README.md) (own `NNNN` numbering) |
 
 ## Planning & Reference

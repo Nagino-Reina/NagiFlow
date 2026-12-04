@@ -75,8 +75,34 @@ A module the tool has found (FR-1.9 lists modules among what went into an asset)
 | folder | String | Path of the module's folder | Not null |
 | licence_id | Uuid | Licence of the module code | Foreign key to `licence` |
 | engine_licence_id | Uuid | Licence of the engine it runs | Foreign key to `licence`, nullable |
+| protocol_version | String | The protocol version its declaration states | Not null |
+| declaration_sha256 | String | Hash of `module.json` when it was read | Not null |
+| interpreter_path | String | An existing interpreter the creator named, for a module whose environment is not built by uv | Nullable |
 
-The functions a module provides and its declared parameters and needs are kept in its declaration, designed with the module protocol.
+One row per `name` and `version`, unique together, so that a generation keeps the version that made it (FR-1.2); a new version of a module adds a row. The functions a module provides, its parameters and its needs are read from its declaration, `module.json`, as [15 Module Protocol](15-module-protocol.md) defines.
+
+### module_memory
+
+Graphics memory and system memory measured while a module ran alone, which replace the figures of its declaration when the scheduler gives budgets ([ADR-0017](adr/0017-graphics-memory-sharing.md) decisions 1 and 7).
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| module_id | Uuid | | Foreign key to `module`; primary key with `mode` |
+| mode | String | A way of running from the declaration's `modes` | Not null |
+| graphics_memory | Integer | MiB | Nullable |
+| system_memory | Integer | MiB | Nullable |
+| measured_at | DateTime | | Not null |
+
+### function_default
+
+The module that runs a function where several modules can ([ADR-0026](adr/0026-choosing-the-module-for-a-step.md) decisions 4 and 5).
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| id | Uuid | | Primary key |
+| function | String | Identifier of the function, such as `speech_synthesis` | Not null |
+| project_id | Uuid | Null for the tool's default; set for a project's | Foreign key to `project`, nullable; unique with `function`, with a partial unique index on `function` where `project_id` is null, since SQLite treats nulls as distinct in a unique constraint |
+| module_name | String | The module's `name`; the installed version with that name runs | Not null |
 
 ### asset
 
@@ -115,6 +141,15 @@ What an asset was made from (FR-1.2, FR-1.9): a model, a reference recording, a 
 | source_asset_id | Uuid | An asset that went into it | Foreign key to `asset` |
 | role | String | What the source was used as, such as `model`, `reference`, `source`, `dataset` | Not null |
 | content_revision | Integer | For a source held as records: the action after which the content was output | Nullable |
+
+### model
+
+The format of an asset whose kind is `model`, which decides the modules that can load it ([ADR-0026](adr/0026-choosing-the-module-for-a-step.md) decisions 1 and 2).
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| asset_id | Uuid | | Primary key, foreign key to `asset` |
+| format | String | A model format named as [15 Module Protocol](15-module-protocol.md) section 11 defines, such as `gpt-sovits-v2` | Not null |
 
 ### generation
 
@@ -213,6 +248,9 @@ erDiagram
     character ||--o{ asset : "scope character"
     licence ||--o{ asset : ""
     licence ||--o{ module : ""
+    module ||--o{ module_memory : "measured"
+    project ||--o{ function_default : "overrides"
+    asset ||--o| model : "format"
     asset ||--o{ asset_source_link : "made from"
     asset ||--o| generation : ""
     module ||--o{ generation : ""
@@ -260,7 +298,7 @@ Every change of schema is an Alembic migration, applied at startup after the dat
 | File | Defined in |
 |---|---|
 | A manuscript's table as CSV | [ADR-0009](adr/0009-manuscript-import.md); columns with the manuscript subsystem; `start`, `end`, `speaker`, `text` when it carries times and speakers ([ADR-0014](adr/0014-speaker-diarization.md) decision 8) |
-| A module's declaration and messages | The module protocol, `docs/15-module-protocol.md`, written with that subsystem |
+| A module's declaration, `module.json`, and its messages | [15 Module Protocol](15-module-protocol.md) |
 | A project package | ZIP laid out as BagIt (ADR-0006 decision 8); details when FR-7.10 is scheduled |
 | Subtitle files | SRT and WebVTT ([ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md)) |
 | Timeline export | OpenTimelineIO (ADR-0018 decision 4) |

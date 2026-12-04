@@ -519,9 +519,48 @@ approved.
   - Names without an equivalent in the Model Context Protocol (the
     declaration file, the loading and running methods) are put to the user
     as candidates in the design document.
-- Next bounded task: look up the sources for subsystem 1 (roadmap step 4)
-  and write `docs/15-module-protocol.md` for the user's approval, proposing
-  any change 04 or 05 needs.
+- 2026-12-04: the user approved the plan for the design of subsystem 1,
+  which included one trial and committing documents without asking each
+  time.
+  - Sources: three helpers read the specifications of JSON-RPC 2.0, MCP
+    (revisions 2026-07-28 and 2025-11-25), the Language Server Protocol 3.17,
+    the Debug Adapter Protocol and JSON Lines; the Python, uv and Microsoft
+    Learn pages on subprocesses, encodings and job objects; and how Jupyter,
+    Cog, Xinference, InvokeAI, ComfyUI, Visual Studio Code, Stability Matrix
+    and Ollama describe modules and choose engines. Four more helpers re-read
+    the pages of every quotation used. MCP 2026-07-28 has dropped the
+    `initialize` handshake and `ping`, and forbids any message for a
+    cancelled request; the design follows MCP 2025-11-25, LSP and DAP there.
+    None of the similar tools declares memory or disk needs in its file.
+  - Trial in `.logs/ai-workspaces/2026-12-04-module-launch-check/` (148 KB),
+    run with `C:\Python314\python.exe driver.py` after `uv lock --offline`
+    and `uv sync --locked --offline`; results in `run/results.json` and the
+    Follow-ups of ADR-0003. A module has to be started suspended, assigned to
+    its job object and then resumed, because the environment's `python.exe`
+    is a launcher that starts the interpreter at once. No process was left
+    behind; no model was loaded and nothing was downloaded.
+  - The user accepted the naming table and ADR-0026 as proposed: the
+    declaration is `module.json`; the methods are `initialize`, `load`,
+    `run`, `ping` and `shutdown`; ways of running are `modes`; the interval
+    between two points where a module checks for a cancellation is
+    `longest_step`; functions and model formats are named like
+    `speech_synthesis` and `gpt-sovits-v2`; the new tables of 05 are `model`,
+    `function_default` and `module_memory`. With no default set, the creator
+    is asked once and the answer is kept; a recorded module that is missing
+    is never replaced on its own.
+  - Written: [15 Module Protocol](15-module-protocol.md),
+    [ADR-0026](adr/0026-choosing-the-module-for-a-step.md), the tables above
+    and the `module` fields in 05, links in 04 with the two settled items
+    removed from its section 8, Declaration and Model format in the glossary,
+    the index, the status of the foundation and stage 1 in 13, and Follow-ups
+    in ADR-0003, 0010, 0017 and 0021. Only documents changed; no tests ran.
+  - Not covered by the trial: an environment built by Python's own `venv`,
+    an interpreter named directly, an engine with job objects of its own, and
+    Ctrl+C in a console.
+- Next bounded task: the user's approval of `docs/15-module-protocol.md` as
+  the design of subsystem 1; then plan its code (roadmap step 6): the module
+  manager, the check script of section 14 and a first module, before the
+  end-to-end run of one sentence.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

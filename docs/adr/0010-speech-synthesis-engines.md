@@ -48,3 +48,4 @@ We chose option 1.
   - Fine-tuning VoxCPM2 on the baseline hardware is not assumed; a helper reported documentation figures well above 8 GB.
   - The experiment listed in ADR-0003 can use GPT-SoVITS.
   - Confidence is moderate to high. The decision is revisited if a candidate engine proves clearly better on the baseline hardware in quality and in control of readings, or if the licence or maintenance of a first module changes.
+  - Warming up was settled on 2026-12-04 in [15 Module Protocol](../15-module-protocol.md) section 5: a module runs one short generation of its own while loading, before it reports ready, and the protocol has no field for it. The common parameters of decision 3 are the function `speech_synthesis` in section 11 of that document.

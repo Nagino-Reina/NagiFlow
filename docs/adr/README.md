@@ -64,3 +64,4 @@ The status of a record is stated in the record itself.
 | 0023 | [Feasibility of Voice Conversion for Speech and Singing](0023-voice-conversion-feasibility.md) |
 | 0024 | [Python Version of the Backend](0024-python-version-of-the-backend.md) |
 | 0025 | [The Structure Shared by the Production Flows and How It Is Stored](0025-shared-structure-of-the-flows.md) |
+| 0026 | [Choosing the Module That Runs a Step](0026-choosing-the-module-for-a-step.md) |

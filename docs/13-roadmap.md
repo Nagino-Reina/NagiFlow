@@ -10,8 +10,8 @@ The stages are those of [03 Requirements](03-requirements.md); a stage is comple
 
 | Stage | Content | Requirements covered | Status (as of 2026-12-04) |
 |---|---|---|---|
-| Foundation | Architecture and data model, ADR-0024 and ADR-0025 | FR-1, FR-7 as structure | Written, awaiting approval |
-| 1 | Audiobooks in a particular person's voice | FR-1.1 to 1.5, 1.7, 1.9, 1.10; FR-2.1, 2.3 to 2.5; FR-3.1 to 3.8; FR-5.7; FR-7.1 to 7.9, 7.11 | Planned |
+| Foundation | Architecture and data model, ADR-0024 and ADR-0025 | FR-1, FR-7 as structure | Approved 2026-12-04 |
+| 1 | Audiobooks in a particular person's voice | FR-1.1 to 1.5, 1.7, 1.9, 1.10; FR-2.1, 2.3 to 2.5; FR-3.1 to 3.8; FR-5.7; FR-7.1 to 7.9, 7.11 | In progress: subsystem 1 started 2026-12-04 |
 | 2 | AI images | FR-1.6, 1.8; FR-4 | Planned |
 | 3 | Videos | FR-2.2; FR-5.1 to 5.4, 5.6, 5.8 to 5.15 | Planned |
 | 4 | Character videos | FR-3.9; FR-6.1, 6.2, 6.4, 6.5 | Planned |

@@ -63,7 +63,7 @@ The backend is one process ([ADR-0004](adr/0004-backend-language-and-server.md))
 | Store | The database through SQLAlchemy and Alembic, the data folder, file hashes, backup | ADR-0006, [ADR-0024](adr/0024-python-version-of-the-backend.md) |
 | Segments | Segments, candidates, selections, review states and dependencies; working out which segments need redoing | [ADR-0025](adr/0025-shared-structure-of-the-flows.md) |
 | Scheduler | Tasks and subtasks, their order, memory budgets, cancellation, continuation after a restart, progress events | ADR-0005, ADR-0017 |
-| Module manager | Finds module folders, reads their declarations, builds their environments with uv, starts each as a child process in a Windows job object, exchanges messages with it, ends idle ones | [ADR-0003](adr/0003-engine-module-execution.md), ADR-0004 decision 3, ADR-0017 |
+| Module manager | Finds module folders, reads their declarations, builds their environments with uv, starts each as a child process in a Windows job object, exchanges messages with it, ends idle ones, as [15 Module Protocol](15-module-protocol.md) defines | [ADR-0003](adr/0003-engine-module-execution.md), ADR-0004 decision 3, ADR-0017 |
 | Work done by the tool itself | Manuscript converters and sentence splitting; joining audio and running FFmpeg; subtitles; checks before and after generation; drawing text into images; the automatic techniques of character animation; resource figures; the licence report | [ADR-0009](adr/0009-manuscript-import.md), [ADR-0011](adr/0011-audio-output.md), [ADR-0012](adr/0012-recording-preparation-and-speech-recognition.md), [ADR-0018](adr/0018-timeline-format-preview-and-output.md), [ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md), [ADR-0022](adr/0022-character-animation.md), ADR-0005 decision 7, [ADR-0015](adr/0015-licence-recording-and-reporting.md) |
 
 The browser interface is a Vue application built with Vite into static files, with Vuetify components and Vue I18n messages ([ADR-0008](adr/0008-frontend-framework.md)). It plays audio through one shared Web Audio player and draws waveforms from peaks the backend computes ([ADR-0013](adr/0013-waveform-and-playback.md)). The preview of a timeline and the drawing of characters run in the browser ([ADR-0018](adr/0018-timeline-format-preview-and-output.md) decision 6, ADR-0022 decision 4).
@@ -100,6 +100,8 @@ The five flows are uses of one structure ([ADR-0025](adr/0025-shared-structure-o
 ### 3.2 Steps name a function; modules provide it
 
 A step of a flow names a function, such as speech synthesis or speech recognition, with the parameters common to that function. A module declares which function it provides, which of the common parameters it supports and the parameters of its own, with JSON Schema (ADR-0003 decision 2; for speech, ADR-0010 decision 3). The candidate a module produces records the module, the engine and model assets and the settings actually used, with the seed for generated content (FR-1.2). Adding or replacing an engine therefore adds a module: the steps of the flows and the records of existing projects stay as they are (FR-7.1).
+
+Where several modules provide the function, the model the step uses decides: the modules that load its format are the candidates, and a default for the function, set for the tool and overridable per project, decides between several ([ADR-0026](adr/0026-choosing-the-module-for-a-step.md)). The messages and the declaration are defined in [15 Module Protocol](15-module-protocol.md).
 
 ### 3.3 Flow 1: audiobook
 
@@ -161,7 +163,7 @@ The rules decided for every kind of long work ([ADR-0005](adr/0005-job-schedulin
 
 | With | How | Basis |
 |---|---|---|
-| Modules | A child process per module, kept running, exchanging JSON-RPC 2.0 messages over its standard input and output; outputs written as files and returned as paths; each module in its own environment built by uv | ADR-0003 |
+| Modules | A child process per module, kept running, exchanging JSON-RPC 2.0 messages over its standard input and output; outputs written as files and returned as paths; each module in its own environment built by uv | ADR-0003, [15 Module Protocol](15-module-protocol.md) |
 | AI assistants | The Model Context Protocol, served by the backend on the local address only, switched off until the creator switches it on, with an `Origin` check and a generated token | ADR-0007 |
 | Another host | The other host runs the same backend and starts its own modules; protected assets are checked before anything is sent | ADR-0003 decision 3 |
 | FFmpeg | A separate program the creator installs and the tool finds | ADR-0011, ADR-0018 |
@@ -199,8 +201,6 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 
 **Left to subsystems.** Each is listed with its subsystem, order and the records it rests on in [13 Roadmap & Milestones](13-roadmap.md):
 
-- The messages and declaration of the module protocol, its own version number, whether a cancelled request is answered, and whether a module warms up before its first request (ADR-0003, ADR-0010, ADR-0017, ADR-0021).
-- Which module serves a function, and where that choice is held.
 - Whether the backend calls the database from worker threads or through SQLAlchemy's asynchronous extension (ADR-0006).
 - How the interface obtains the backend's types and fetches server data (ADR-0008).
 - The ordering algorithm and the memory margin of the scheduler (ADR-0017).
