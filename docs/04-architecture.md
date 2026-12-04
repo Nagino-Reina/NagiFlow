@@ -2,26 +2,210 @@
 
 > Doc ID: NF-04
 
-## 1. One-Paragraph Overview
-〔One paragraph: the components and how data flows.〕
+This document states the parts of the tool, what each is responsible for, and the rules every subsystem follows, so that subsystems can be designed and built one at a time on one foundation. Each statement rests on an accepted record in [the ADR index](adr/README.md) or on a requirement in [03 Requirements](03-requirements.md). What is not decided yet is listed in [section 8](#8-not-yet-decided), not written as a decision. The tables and fields are in [05 Data Model & Storage](05-data-model.md).
+
+The architecture is written in parts. This version, of 2026-12-04, covers the foundation; each subsystem adds its detail here or in its own document when it is designed.
+
+## 1. Overview
+
+The creator works in a browser. The browser talks to a backend server on the creator's own computer, which holds every project in one database and a data folder of files. Generation and other engine work runs in modules: separate processes that the backend starts, keeps loaded and stops. Encoding and measuring audio and video is done by FFmpeg, run as a separate program. An AI assistant reaches the same backend through an interface of its own, and another host can take work by running the same backend.
+
+```mermaid
+flowchart LR
+    creator([Creator]) --> browser[Browser interface]
+    assistant([AI assistant]) --> backend
+    browser --> backend[Backend server]
+    backend --> modules[Modules: one process per engine]
+    backend --> ffmpeg[FFmpeg and other programs]
+    backend --> store[(Database and data folder)]
+    backend <-->|optional| host[Backend on another host]
+```
+
+```mermaid
+flowchart TB
+    subgraph local[Creator's computer]
+        ui[Browser: Vue application] -- HTTP and Server-Sent Events --> api
+        subgraph server[Backend process: FastAPI on Uvicorn]
+            api[Screen API] --> ops[Operations]
+            mcp[Assistant interface] --> ops
+            ops --> flow[Segments, candidates and selections]
+            ops --> sched[Scheduler]
+            sched --> mm[Module manager]
+        end
+        mm -- JSON-RPC over standard input and output --> mod1[Module process]
+        mm --> mod2[Module process]
+        sched --> ff[FFmpeg process]
+        ops --> db[(SQLite database)]
+        ops --> files[(Data folder)]
+        mod1 -- writes output files --> files
+    end
+```
+
+The requirements that shape the architecture most, and how it meets them:
+
+| Requirement | How it is met |
+|---|---|
+| Engines can be replaced without changing the flows (FR-7.1, goal 4) | A step of a flow names a function, such as speech synthesis, never an engine; a module provides the function ([section 3.2](#32-steps-name-a-function-modules-provide-it)) |
+| Every Must requirement runs on a graphics card with 8 GB and 32 GB of memory (NFR-2) | Modules declare the memory they need, the scheduler gives each a budget and keeps modules that fit loaded together ([ADR-0017](adr/0017-graphics-memory-sharing.md)) |
+| Works without a network and connects outward only on request (NFR-4) | Everything the interface loads is installed with it; the assistant interface listens on the local address only ([section 6](#6-cross-cutting-concerns)) |
+| Assets marked as not to leave the machine never leave it (FR-1.3, NFR-5) | The filter sits in the operations that every entry point calls, and in the check before work is sent to another host |
+| Everything is still there after a restart (NFR-6) | All state is in the database and the data folder; outputs are never overwritten; tasks continue after a restart ([section 4](#4-scheduling-and-persistence)) |
+| An assistant can do what the creator does on screen (FR-7.3) | The screen API and the assistant interface call the same operations ([section 2.1](#21-how-an-operation-is-written)) |
 
 ## 2. Components
-| Component | Responsibility | Technology |
-|-----------|----------------|------------|
-| 〔〕 | 〔〕 | 〔〕 |
 
-## 3. Processing Pipeline / Data Flow
-〔step → step → step; attach a diagram.〕
+The backend is one process ([ADR-0004](adr/0004-backend-language-and-server.md)). Its parts:
 
-## 4. Concurrency & Persistence
-〔Background jobs, queues, how state is persisted; crash recovery.〕
+| Part | Responsibility | Basis |
+|---|---|---|
+| Web server | Serves the built interface files, the screen API, progress as Server-Sent Events, and the assistant interface, from one FastAPI application on Uvicorn in single-process mode | ADR-0004, [ADR-0005](adr/0005-job-scheduling.md) decision 6, [ADR-0007](adr/0007-assistant-interface.md) |
+| Operations | Every function of the tool as an operation with a declared nature; the confirmation, origin, protected-asset filter and undo records of [section 2.1](#21-how-an-operation-is-written) | ADR-0007, [ADR-0006](adr/0006-project-and-asset-storage.md) decision 6 |
+| Store | The database through SQLAlchemy and Alembic, the data folder, file hashes, backup | ADR-0006, [ADR-0024](adr/0024-python-version-of-the-backend.md) |
+| Segments | Segments, candidates, selections, review states and dependencies; working out which segments need redoing | [ADR-0025](adr/0025-shared-structure-of-the-flows.md) |
+| Scheduler | Tasks and subtasks, their order, memory budgets, cancellation, continuation after a restart, progress events | ADR-0005, ADR-0017 |
+| Module manager | Finds module folders, reads their declarations, builds their environments with uv, starts each as a child process in a Windows job object, exchanges messages with it, ends idle ones | [ADR-0003](adr/0003-engine-module-execution.md), ADR-0004 decision 3, ADR-0017 |
+| Work done by the tool itself | Manuscript converters and sentence splitting; joining audio and running FFmpeg; subtitles; checks before and after generation; drawing text into images; the automatic techniques of character animation; resource figures; the licence report | [ADR-0009](adr/0009-manuscript-import.md), [ADR-0011](adr/0011-audio-output.md), [ADR-0012](adr/0012-recording-preparation-and-speech-recognition.md), [ADR-0018](adr/0018-timeline-format-preview-and-output.md), [ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md), [ADR-0022](adr/0022-character-animation.md), ADR-0005 decision 7, [ADR-0015](adr/0015-licence-recording-and-reporting.md) |
 
-## 5. Integration Points
-〔External systems, pluggable backend interfaces.〕
+The browser interface is a Vue application built with Vite into static files, with Vuetify components and Vue I18n messages ([ADR-0008](adr/0008-frontend-framework.md)). It plays audio through one shared Web Audio player and draws waveforms from peaks the backend computes ([ADR-0013](adr/0013-waveform-and-playback.md)). The preview of a timeline and the drawing of characters run in the browser ([ADR-0018](adr/0018-timeline-format-preview-and-output.md) decision 6, ADR-0022 decision 4).
 
-## 6. Cross-Cutting Concerns
-- Error handling: 〔〕
-- Logging / observability: 〔〕
+Engines never run inside the backend process. Speech synthesis, speech recognition, telling speakers apart, separating voices, voice conversion, image and video generation, training, and rendering a visual written as a web page are modules ([ADR-0010](adr/0010-speech-synthesis-engines.md), ADR-0012, [ADR-0014](adr/0014-speaker-diarization.md), [ADR-0016](adr/0016-image-engines-feasibility.md), [ADR-0020](adr/0020-visuals-made-by-an-assistant.md), [ADR-0021](adr/0021-video-generation-engines-feasibility.md), [ADR-0023](adr/0023-voice-conversion-feasibility.md)).
 
-## 7. Repository Layout
-〔Directory structure mapped to responsibilities.〕
+### 2.1 How an operation is written
+
+Every function the creator or an assistant uses is an operation of the backend. The screen API and the assistant interface are two entry points to the same operations (ADR-0007 decision 1). Each subsystem adds its functions as operations that follow these rules:
+
+1. **Declared inputs.** An operation declares its inputs, so that the screen API and the assistant interface describe them from one definition.
+2. **Declared nature.** An operation declares whether it only reads, makes a change, cannot be undone, or sends something off the machine. One that declares nothing is treated as the least safe case (ADR-0007 decision 2).
+3. **Confirmation.** One that cannot be undone or that sends something off the machine runs only after the creator confirms it; no argument grants the confirmation (ADR-0007 decision 3).
+4. **Origin.** The record of every action states the entry point it came through (ADR-0007 decision 5).
+5. **Protected assets.** For an asset marked as not to leave the machine, what an operation returns to the assistant interface is its identifier and description only (ADR-0007 decision 6).
+6. **Undo.** An editing operation writes a record with what is needed to reverse it (ADR-0006 decision 6). Generation is not undone; its earlier outputs stay as candidates (FR-7.8, FR-1.4).
+7. **Long work is a task.** An operation that runs a module, FFmpeg or any other long work creates a task and returns at once; progress is followed separately (ADR-0020 decision 7, ADR-0005).
+
+## 3. Flows and how data moves
+
+### 3.1 The structure every flow shares
+
+The five flows are uses of one structure ([ADR-0025](adr/0025-shared-structure-of-the-flows.md)):
+
+- **Project.** A piece of work. Assets belong to the global scope, a project or a character (FR-1.5).
+- **Asset.** Every file the tool holds is an asset, recorded once and never overwritten, with its source, licence and what it was made from (FR-1.2, FR-1.4). Content the creator edits in place — manuscripts, narration scripts, timelines, presets, reading rules — is also an asset of its project, held as rows of the tables of its kind of work rather than as a file.
+- **Segment.** What a step works on and checks: a sentence, the visual of a row of a narration script, a subtitle, an image being worked on, a training run, a section to be output.
+- **Candidates and selection.** Every result of a step for a segment is a candidate; one is selected, and the others are kept.
+- **Review.** A segment carries passed, markers and notes.
+- **Dependencies and redoing.** A segment records the segments whose selections it uses. Each candidate records a hash of its inputs; a segment needs redoing when the hash of its inputs as they stand differs from that of its selected candidate. Whether a step redoes it automatically or flags it is decided per step.
+- **Output.** Producing a file from edited content as it stands, such as one audio file from a section; the file is a new asset that records the content it came from. Exporting writes one existing asset to a file (FR-1.10).
+- **Task and subtasks.** Long work is a task; a subtask produces one candidate for one segment (ADR-0005, ADR-0025 decision 9).
+
+### 3.2 Steps name a function; modules provide it
+
+A step of a flow names a function, such as speech synthesis or speech recognition, with the parameters common to that function. A module declares which function it provides, which of the common parameters it supports and the parameters of its own, with JSON Schema (ADR-0003 decision 2; for speech, ADR-0010 decision 3). The candidate a module produces records the module, the engine and model assets and the settings actually used, with the seed for generated content (FR-1.2). Adding or replacing an engine therefore adds a module: the steps of the flows and the records of existing projects stay as they are (FR-7.1).
+
+### 3.3 Flow 1: audiobook
+
+| # | Step in [02](02-user-flows.md) | Segments | Done by | Result |
+|---|---|---|---|---|
+| 1 | Intake | — | Operations: create a project, import files as assets (FR-1.10) | Recordings and manuscript files as assets |
+| 2 | Prepare the recordings | The data set; each clip | Modules: voice separation, telling speakers apart, speech recognition. The tool: cutting at silence, conversion to Traditional Chinese (ADR-0012, ADR-0014) | Clips with transcripts, corrected by the creator, as a versioned data set (FR-3.6) |
+| 3 | Fine-tune the voice model | A training run | Module: fine-tuning (ADR-0010) | The stages saved by the run are its candidates; the selected one is the voice model |
+| 4 | Prepare the manuscript | — | The tool: converters and sentence splitting (ADR-0009) | The manuscript as rows of its table, linked to the original |
+| 5 | Fix the defaults for the book | — | Editing operations | Defaults held with the manuscript; a trial passage is output as a sample |
+| 6 | Generate in bulk | Each sentence | Checks before generation by the tool (ADR-0012 decision 8); module: speech synthesis | One task with a subtask per sentence; each result a candidate |
+| 7 | Review and correct | Each sentence | Editing operations; generation again | A changed text, reading or speed changes the inputs of that sentence only, so only it needs redoing |
+| 8 | Apply book-wide reading rules | Each sentence | Editing operations on the reading rules | The sentences whose inputs change are listed and redone (FR-3.3) |
+| 9 | Confirm a section | The section to be output | Editing operations on pauses and volume; the shared player | Passed on the section |
+| 10 | Background music | — | Not designed: FR-5.5 has no stage | — |
+| 11 | Output and delivery | The section to be output | Output: joining by the tool, encoding and tags by FFmpeg (ADR-0011) | Each output is a new candidate of the section |
+| 12 | Revision | Affected sentences and sections | As steps 7 and 11 | Earlier outputs stay as candidates |
+
+### 3.4 Flow 2: video
+
+| # | Step in [02](02-user-flows.md) | Segments | Done by | Result |
+|---|---|---|---|---|
+| 1 | Topic and outline | — | Editing operations, by the creator or an assistant | An outline as edited content |
+| 2 | Write the narration script | — | Editing operations | Rows with a sentence, a picture description and an expression or motion note (FR-2.2) |
+| 3 | Prepare the material | The narration of each row; the visual of each row | Narration as in Flow 1, or an imported recording; visuals as pages rendered by a module (ADR-0020), clips from a video generation module (ADR-0021), or imports | Candidates per segment; music and sound effects as assets |
+| 4 | Assemble the video | Each subtitle | Editing operations on the timeline; subtitles by the tool from the script (ADR-0019) | A timeline whose clips refer to assets (ADR-0018); a changed narration sentence shows on the clips and subtitles that depend on it |
+| 5 | Output | — | Output: FFmpeg from a filter graph the backend builds (ADR-0018) | The video, subtitle files and chapter list from one state of the timeline (FR-5.3) |
+
+### 3.5 Flow 4: AI images
+
+| # | Step in [02](02-user-flows.md) | Segments | Done by | Result |
+|---|---|---|---|---|
+| 1 | Pick a preset | — | Editing operations | Presets as edited content holding a model and its settings (ADR-0016 decision 4) |
+| 2 | Train a LoRA | A training run | Module: training (ADR-0016) | Saved stages as candidates; the data set version recorded |
+| 3 | Write the prompt | — | Editing operations | The prompt as edited content |
+| 4 | Constrain composition or pose | The control image | Module: extraction of pose, edges or depth (ADR-0016 decision 5) | Candidates the creator inspects or replaces |
+| 5 | Generate a batch and select | The image being worked on | Module: image generation | Each image of a batch is a candidate; one is selected or the candidates are ranked (FR-1.6) |
+| 6 | Refine the selected image | The image being worked on | Modules: raising the resolution, image-to-image, repainting; an external editor (FR-4.5) | Each result is a new candidate made from the selected one |
+| 7 | Store and output | — | Export (FR-1.10) | The selected image is already an asset with its model, prompt and settings |
+
+### 3.6 Flows 3 and 5
+
+Flow 3 adds a character to Flow 2. Known parts: a character is stored as glTF with the VRM extensions and drawn in the browser; the mouth shapes of each sentence are a segment that depends on the speech of that sentence (ADR-0022 decision 8); a converted recording is a candidate of its sentence like generated speech (ADR-0023 decision 3). How an external asset becomes a character is not defined (FR-6.2), and this document does not design for it.
+
+Flow 5 is provisional (02). Its connection to Blender is designed after the flow has been carried out once (FR-6.3).
+
+## 4. Scheduling and persistence
+
+The rules decided for every kind of long work ([ADR-0005](adr/0005-job-scheduling.md), [ADR-0017](adr/0017-graphics-memory-sharing.md), ADR-0006):
+
+- A task is one row and each of its subtasks is one row. A subtask is finished only after its output file is written.
+- On startup a task that was running returns to waiting; its finished subtasks are skipped and the rest continue. A generation interrupted inside a module starts again from its first step with the same seed (ADR-0021 decision 6).
+- A waiting task is cancelled at once. A running task is sent a cancellation; if the module does not stop in time, its process tree is ended. Finished subtasks are kept.
+- Modules declare the graphics memory and system memory each way of running needs. The scheduler gives each a budget, keeps modules that fit together loaded, ends idle modules when room is needed, and orders waiting tasks to reload models as little as possible within the positions the creator set.
+- Progress events are written to a table and pushed to the browser as Server-Sent Events; a browser that reconnects continues from the last event it received.
+- Output never overwrites earlier output. Records and files are written so that a record never points at a file that is not complete.
+
+## 5. Integration points
+
+| With | How | Basis |
+|---|---|---|
+| Modules | A child process per module, kept running, exchanging JSON-RPC 2.0 messages over its standard input and output; outputs written as files and returned as paths; each module in its own environment built by uv | ADR-0003 |
+| AI assistants | The Model Context Protocol, served by the backend on the local address only, switched off until the creator switches it on, with an `Origin` check and a generated token | ADR-0007 |
+| Another host | The other host runs the same backend and starts its own modules; protected assets are checked before anything is sent | ADR-0003 decision 3 |
+| FFmpeg | A separate program the creator installs and the tool finds | ADR-0011, ADR-0018 |
+| LibreOffice | Optional, to convert doc files to docx | ADR-0009 decision 5 |
+| Blender | Connected in stage 5 | FR-6.3 |
+
+## 6. Cross-cutting concerns
+
+- **No outward connection on its own (NFR-4).** The interface ships its fonts and icons (ADR-0008 decision 4); the backend's documentation pages are served locally or switched off (ADR-0004 decision 2); a visual written as a web page runs sandboxed with no connection outside the tool (ADR-0020 decision 4). Downloads happen only at the creator's request (FR-7.11, ADR-0015 decision 7).
+- **Protected assets (FR-1.3, NFR-5).** Filtered in the operations for the assistant interface, and checked before work is sent to another host.
+- **Origin of actions (FR-7.3).** Recorded from the entry point, never from what an assistant reports about itself.
+- **Licences (NFR-7).** Every module, engine, model and asset records its source and licence; the tool reports the conditions for an output and does not judge them (ADR-0015).
+- **Interface language (NFR-9).** Messages are held by Vue I18n; Traditional Chinese first (ADR-0008 decision 3).
+- **Single user (NFR-8).** No accounts or permissions; the assistant interface is protected by being local, switched off by default and token-guarded.
+
+How errors are reported and what is logged is decided with the first subsystems that produce them (section 8).
+
+## 7. Repository layout
+
+| Folder | Holds | Basis |
+|---|---|---|
+| `src/nagiflow/` | The backend Python package, with the built interface files placed inside it when the package is assembled | ADR-0004 decision 4; the `src` layout that `uv init --package` creates |
+| `frontend/` | The Vue application's sources | ADR-0008 |
+| `modules/` | One folder per module, each stating its licence and how its environment is built | ADR-0003 decisions 1 and 4 |
+| `docs/` | Requirements, records and design | — |
+
+The names avoid `backend/` and `web/` at the root, which hold ignored data of an earlier prototype.
+
+## 8. Not yet decided
+
+**Provisional parts of the foundation.**
+
+- The shared structure of section 3.1 fits Flows 1, 2 and 4 on paper. It is first exercised by running one sentence through a speech module into an asset played in the browser, before any subsystem is built in depth; this section records what that run confirms or changes.
+- The rules for extending the data model ([05](05-data-model.md)) are confirmed only when the first kind of work after audiobooks is added.
+
+**Left to subsystems.** Each is listed with its subsystem, order and the records it rests on in the roadmap, `docs/13-roadmap.md`:
+
+- The messages and declaration of the module protocol, its own version number, whether a cancelled request is answered, and whether a module warms up before its first request (ADR-0003, ADR-0010, ADR-0017, ADR-0021).
+- Which module serves a function, and where that choice is held.
+- Whether the backend calls the database from worker threads or through SQLAlchemy's asynchronous extension (ADR-0006).
+- How the interface obtains the backend's types and fetches server data (ADR-0008).
+- The ordering algorithm and the memory margin of the scheduler (ADR-0017).
+- The columns of the manuscript's table, the spelling of stored readings and the Zhuyin table, the source of reading suggestions (ADR-0009, ADR-0010).
+- The inputs that enter the hash of each step (ADR-0025).
+- The list of assistant tools and the confirmation flow (ADR-0007).
+- How files move to another host (ADR-0003).
+- How errors are reported to the creator and what is logged.

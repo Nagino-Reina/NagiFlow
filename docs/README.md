@@ -19,6 +19,7 @@ These three are the engineering form of the product requirements document, which
 | # | Title |
 |---|-------|
 | 04 | [System Architecture](04-architecture.md) |
+| 05 | [Data Model & Storage](05-data-model.md) |
 | — | [Architecture Decision Records](adr/README.md) (own `NNNN` numbering) |
 
 ## Reference
@@ -31,7 +32,6 @@ The documentation skeleton this project follows assigns the numbers below. Each 
 
 | # | Title |
 |---|-------|
-| 05 | Data Model & Storage |
 | 06 | API Spec |
 | 07 | UI/UX Design |
 | 08 | Dev Environment & Onboarding |

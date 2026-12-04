@@ -463,8 +463,16 @@ approved.
   candidate. The user chose the names: a segment is what a step works on, and
   the parts of a task are subtasks (ADR-0005's items). The glossary has
   Candidate, Output, Segment, Selection and Subtask.
-- Next bounded task: write `docs/04-architecture.md` and
-  `docs/05-data-model.md` for the user's review, then `docs/13-roadmap.md`.
+- 2026-12-04: `docs/04-architecture.md` and `docs/05-data-model.md` were
+  written for the user's review. Choices made there on the evidence: media
+  times in flicks (705,600,000 per second), the `src/nagiflow/`,
+  `frontend/` and `modules/` folders, asset files under
+  `assets/<year>/<month>/`, and where licence conditions come from (the
+  module, the download, or the creator at import). Flow 1 was walked step
+  by step against the core tables. Only documents changed; no tests ran.
+- Next bounded task: the user reviews 04 and 05; then write
+  `docs/13-roadmap.md`, turn its mention in 04 section 8 into a link, and
+  ask for approval of the architecture stage.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
