@@ -182,7 +182,7 @@ The rules decided for every kind of long work ([ADR-0005](adr/0005-job-schedulin
 - **Failures of long work.** A subtask that fails records the error's code and message as the module or the backend gave them, and a progress event carries them to the browser, so that the creator sees which item failed and why ([05](05-data-model.md) `subtask`).
 - **Logs.** The backend writes its log in the data folder's `logs/`, in a few files of limited size, configured once with Python's `logging.config.dictConfig`, which the [logging HOWTO](https://docs.python.org/3.14/howto/logging.html) recommends for applications. What a module writes to standard error goes to a file of its own for each start of the module, because Python's logging does not support several processes writing one file ([logging cookbook](https://docs.python.org/3.14/howto/logging-cookbook.html)); the latest few are kept (05 section 6).
 
-How the screen API reports an error to the interface is set with the API in subsystem 3 (section 8).
+How the screen API reports an error to the interface is set with the conventions of the API in subsystem 2 (section 8).
 
 ## 7. Repository layout
 
@@ -200,7 +200,7 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 
 **Provisional parts of the foundation.**
 
-- The shared structure of section 3.1 fits Flows 1, 2 and 4 on paper. It is first exercised by running one sentence through a speech module into an asset played in the browser, before any subsystem is built in depth; section 8.1 designs that run, and this section records what it confirms or changes.
+- The shared structure of section 3.1 fits Flows 1, 2 and 4 on paper. Each subsystem checks it against its links to other subsystems when it designs its data model ([13 Roadmap & Milestones](13-roadmap.md)), and the subsystems that build it exercise it in code. Section 8.1 designs a trial that checks, before those designs, that the technologies of sections 2 to 4 connect.
 - The rules for extending the data model ([05](05-data-model.md)) are confirmed only when the first kind of work after audiobooks is added.
 
 **Left to subsystems.** Each is listed with its subsystem, order and the records it rests on in [13 Roadmap & Milestones](13-roadmap.md):
@@ -213,30 +213,29 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 - The list of assistant tools and the confirmation flow (ADR-0007).
 - How files move to another host (ADR-0003).
 - How the screen API reports an error to the interface (ADR-0008).
+- Where the creator enters a module's settings on screen ([11](11-config.md)).
 
-### 8.1 The first run of one sentence
+### 8.1 The trial of one sentence
 
-The run checks that the parts of sections 2 to 4 connect in code, each built only as far as the next part needs, with the first speech synthesis module, GPT-SoVITS ([ADR-0010](adr/0010-speech-synthesis-engines.md) decision 1). The design was written on 2026-12-05.
+The trial shows, before the designs of subsystems 2 to 6 rely on them, that the technologies chosen in sections 2 to 4 connect: one sentence goes through the first speech synthesis module, GPT-SoVITS ([ADR-0010](adr/0010-speech-synthesis-engines.md) decision 1), and is played in the browser. It writes nothing meant to stay. It keeps its state in memory, with no database tables and no screen API, and its server and page are discarded afterwards. The GPT-SoVITS module is kept, since it is a module as [15](15-module-protocol.md) defines one. The design was written on 2026-12-05 and narrowed to a trial the same day, when the project owner asked that each subsystem be designed, from data model to tables, before its code ([13](13-roadmap.md)).
 
 | # | Part | What happens |
 |---|---|---|
-| 1 | Interface | The creator types a sentence on a page and starts generation |
-| 2 | Operations | An operation records its action, creates the sentence's segment, a task and one subtask, and returns at once (section 2.1, rule 7) |
-| 3 | Module manager | The voice model's format chooses the module (ADR-0026); the module is started, given its settings in `initialize`, loaded and asked to `run` ([15](15-module-protocol.md)) |
-| 4 | Progress | Each progress notification becomes a row of `progress_event` and an event the page receives |
-| 5 | Store | The returned WAV file is checked against what the module stated, hashed and moved into the data folder; then the asset, its generation record, its sources (model and reference recording), the candidate and the selection are written ([05](05-data-model.md)) |
-| 6 | Interface | The page plays the selected candidate through Web Audio (ADR-0013) |
+| 1 | Page | The creator types a sentence and starts generation |
+| 2 | Trial server | Starts the module through the module manager, gives it its settings in `initialize`, and sends `load` and `run` (15) |
+| 3 | Progress | The module's progress notifications reach the page as Server-Sent Events |
+| 4 | File | The returned WAV file is checked against what the module stated, and hashed |
+| 5 | Page | The page plays the file through Web Audio (ADR-0013) |
 
-The voice is the pretrained voice of GPT-SoVITS version 2, imported as a model asset of the format `gpt-sovits-v2` ([ADR-0027](adr/0027-assets-held-as-folders.md)); the reference recording is synthetic. Automated tests use the test module of [09](09-testing.md) instead of an engine.
+The voice is the pretrained voice of GPT-SoVITS version 2, in the folder layout of the format `gpt-sovits-v2` ([ADR-0027](adr/0027-assets-held-as-folders.md)); the reference recording is synthetic. Automated tests of the module manager keep using the test module of [09](09-testing.md).
 
-How the run is built, with what later subsystems confirm or replace:
+What the trial uses, as input to the subsystems that decide:
 
-- **Progress.** The browser creates the task with a POST and then follows it with an `EventSource`, which reconnects by itself and sends back the identifier of the last event it received; the identifiers are those of `progress_event`, so the backend continues from there ([WHATWG: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)). The backend uses the Server-Sent Events support built into FastAPI since 0.135.0 ([FastAPI: Server-Sent Events](https://fastapi.tiangolo.com/tutorial/server-sent-events/)). A last event marks the end of the task, after which the page closes the connection. The content of progress events is set by subsystem 4.
-- **Audio.** An asset file is sent with `Cache-Control: max-age=31536000, immutable` ([RFC 8246](https://www.rfc-editor.org/rfc/rfc8246.html)), which suits files that never change (ADR-0006 decision 5). The page creates or resumes its audio context in the click that starts generation, since browsers start one created without a user gesture as suspended ([MDN: Autoplay guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay)).
-- **Module settings.** The page has a small section where the creator enters a module's settings, such as the folder of the engine, through the screen API; the entry points of section 2.1 are the screen API and the assistant interface, so there is no command line for it.
-- **Database access, provisional.** The run calls SQLAlchemy without its asynchronous extension, from FastAPI's worker threads, with the transaction handling that Python 3.12 and later offer for SQLite. SQLAlchemy describes the asynchronous SQLite driver as "useful for testing and prototyping purposes" ([SQLAlchemy 2.1: aiosqlite](https://docs.sqlalchemy.org/en/21/dialects/sqlite.html#module-sqlalchemy.dialects.sqlite.aiosqlite)), and on 2026-12-05 its package on PyPI listed no support for Python 3.14. Subsystem 2 decides.
-- **Errors of the screen API, provisional.** FastAPI's default answer, an object with `detail`; subsystem 3 decides, with RFC 9457 among the candidates.
-- **The page, provisional.** One page built with the tools of ADR-0008, without Vue Router and Pinia, which serve several screens; it has no feature specification, because the organisation of screens belongs to subsystem 3, which replaces the page. TypeScript stays on the 6.0 line, because the type checker for Vue files did not yet run on TypeScript 7 ([TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)). During development Vite forwards the API to the backend; the built files are served by FastAPI ([FastAPI: Frontend](https://fastapi.tiangolo.com/tutorial/frontend/)).
-- **Scheduling.** The task runs as soon as it is created; ordering and memory budgets come with subsystem 4.
+- **Progress.** The browser starts the work with a POST and then follows it with an `EventSource`, which reconnects by itself and sends back the identifier of the last event it received, so the server can continue from there ([WHATWG: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)). The server uses the Server-Sent Events support built into FastAPI since 0.135.0 ([FastAPI: Server-Sent Events](https://fastapi.tiangolo.com/tutorial/server-sent-events/)). A last event marks the end, after which the page closes the connection. Subsystem 2 sets how the screen API follows a task, and subsystem 4 what an event holds.
+- **Audio.** The file is sent with `Cache-Control: max-age=31536000, immutable` ([RFC 8246](https://www.rfc-editor.org/rfc/rfc8246.html)), which suits files that never change (ADR-0006 decision 5). The page creates or resumes its audio context in the click that starts generation, since browsers start one created without a user gesture as suspended ([MDN: Autoplay guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay)). Subsystem 6 sets the format of the audio sent for review.
+- **Module settings.** The trial gives the module the folder of its engine as the check command does, from a JSON file (15 section 14). Subsystem 2 places the screen where the creator enters them.
+- **The page.** Built with the tools of ADR-0008. TypeScript stays on the 6.0 line, because the type checker for Vue files did not yet run on TypeScript 7 ([TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)). During development Vite forwards requests to the server; FastAPI can serve the built files ([FastAPI: Frontend](https://fastapi.tiangolo.com/tutorial/frontend/)).
+- **Found while designing, for subsystem 3.** SQLAlchemy describes its asynchronous SQLite driver as "useful for testing and prototyping purposes" ([SQLAlchemy 2.1: aiosqlite](https://docs.sqlalchemy.org/en/21/dialects/sqlite.html#module-sqlalchemy.dialects.sqlite.aiosqlite)), and on 2026-12-05 the driver's package on PyPI listed no support for Python 3.14; calling SQLAlchemy from FastAPI's worker threads avoids both.
+- **Found while designing, for subsystem 2.** RFC 9457 is a candidate format for errors of the screen API; FastAPI's default is an object with `detail`.
 
-What the run confirms or changes in the shared structure is recorded here after it has run.
+What the trial finds, such as whether Chromium decodes the 32 kHz 16-bit WAV that GPT-SoVITS writes, is recorded here after it has run.

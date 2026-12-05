@@ -11,7 +11,7 @@ The stages are those of [03 Requirements](03-requirements.md); a stage is comple
 | Stage | Content | Requirements covered | Status (as of 2026-12-05) |
 |---|---|---|---|
 | Foundation | Architecture and data model, ADR-0024 and ADR-0025 | FR-1, FR-7 as structure | Approved 2026-12-04 |
-| 1 | Audiobooks in a particular person's voice | FR-1.1 to 1.5, 1.7, 1.9, 1.10; FR-2.1, 2.3 to 2.5; FR-3.1 to 3.8; FR-5.7; FR-7.1 to 7.9, 7.11 | In progress: subsystem 1 built 2026-12-04; the run of one sentence end to end designed 2026-12-05 |
+| 1 | Audiobooks in a particular person's voice | FR-1.1 to 1.5, 1.7, 1.9 to 1.11; FR-2.1, 2.3 to 2.5; FR-3.1 to 3.8; FR-5.7; FR-7.1 to 7.9, 7.11 | In progress: subsystem 1 built 2026-12-04; the trial of one sentence end to end designed 2026-12-05 |
 | 2 | AI images | FR-1.6, 1.8; FR-4 | Planned |
 | 3 | Videos | FR-2.2; FR-5.1 to 5.4, 5.6, 5.8 to 5.15 | Planned |
 | 4 | Character videos | FR-3.9; FR-6.1, 6.2, 6.4, 6.5 | Planned |
@@ -19,12 +19,21 @@ The stages are those of [03 Requirements](03-requirements.md); a stage is comple
 
 ## How each subsystem is done
 
+Each subsystem is designed in one pass before any of its code is written, so that its API, screens and tables are derived from its data model and checked against it. Links between subsystems are looked for first: a link found late changes the data model, and with it everything designed on it.
+
 1. Read the records it rests on, with their Follow-ups, and the parts of 04 and 05 it has to follow. Where the foundation does not suffice, propose a change to it rather than working around it.
-2. Explain the understanding of the subsystem and its open questions to the project owner and wait for confirmation.
+2. Work out how the subsystem links to the subsystems before and after it and to the flows of [02 User Flows](02-user-flows.md): which records it reads, writes or shares with them. Explain the understanding of the subsystem, these links and its open questions to the project owner and wait for confirmation.
 3. Propose any experiment and run it only with consent.
 4. Look up official documentation, authoritative guidance and similar projects for each choice of library or approach. A choice that affects the structure, a main quality requirement, or is hard to reverse becomes an ADR with its confidence and the conditions for revisiting it; the rest goes into the owning document.
-5. Write the design into its owning document, with a feature specification where there are screens, and ask for approval.
-6. Write the code and its tests; update this document and the handoff.
+5. Write the design in this order, each part resting on the one before, and ask for approval of the whole:
+   1. the data model: what the subsystem records and how it relates to the existing records, in 05;
+   2. its operations and the screen API, in `docs/06-api.md`;
+   3. wireframes of its screens, in a feature specification, placed in the organisation of screens of `docs/07-uiux.md`;
+   4. the database tables: columns, types, constraints and indexes, in 05.
+
+   A subsystem that has no screens or no API says so and writes the parts it has.
+6. When a subsystem needs the data model of an earlier one changed, change 05 first, then check and correct the documents and code that rest on it before going on.
+7. Write the code and its tests; update this document and the handoff.
 
 `docs/08-dev-setup.md`, `docs/09-testing.md`, `docs/10-security.md` and `docs/11-config.md` are created by the first subsystem that has content for them and extended by later ones. The installation instructions of FR-7.4 grow the same way: each subsystem adds what it needs installed and set, without paths of a particular computer.
 
@@ -33,9 +42,9 @@ The stages are those of [03 Requirements](03-requirements.md); a stage is comple
 | # | Subsystem | Design written in | Rests on | Open points settled here |
 |---|---|---|---|---|
 | 1 | Module protocol and management | `docs/15-module-protocol.md` | [ADR-0003](adr/0003-engine-module-execution.md), [ADR-0004](adr/0004-backend-language-and-server.md), [ADR-0010](adr/0010-speech-synthesis-engines.md), [ADR-0015](adr/0015-licence-recording-and-reporting.md), [ADR-0017](adr/0017-graphics-memory-sharing.md), [ADR-0021](adr/0021-video-generation-engines-feasibility.md); FR-7.1 | The messages and the declaration, including memory and storage needs; the protocol's own version number; whether a cancelled request is answered; whether a module warms up before its first request; which module serves a function and where that choice is held |
-| — | One sentence end to end | 04 section 8.1 | 04, 05, [ADR-0025](adr/0025-shared-structure-of-the-flows.md), [ADR-0027](adr/0027-assets-held-as-folders.md) | One sentence through a speech module into an asset played in the browser, each part only as far as it connects to the next; the provisional parts of 04 are confirmed or changed |
-| 2 | Projects and assets | Feature specification for asset management | [ADR-0006](adr/0006-project-and-asset-storage.md), ADR-0015; FR-1.1 to 1.5, 1.7, 1.10, 7.8 | Whether the backend calls the database from worker threads or through SQLAlchemy's asynchronous extension; undo and redo on the first operations that change data |
-| 3 | Screen API and the base of the interface | `docs/06-api.md`; the organisation of screens in `docs/07-uiux.md` | [ADR-0007](adr/0007-assistant-interface.md), [ADR-0008](adr/0008-frontend-framework.md), ADR-0004 | How the interface obtains the backend's types and fetches and caches server data; whether Vuetify has a split panel and drag-to-sort |
+| — | Trial of one sentence end to end | 04 section 8.1 | 15, ADR-0010, [ADR-0013](adr/0013-waveform-and-playback.md), [ADR-0027](adr/0027-assets-held-as-folders.md) | A trial, not product code: one sentence through the GPT-SoVITS module, played in the browser, checks that the chosen technologies connect before the designs below rely on them. It writes no database tables and no screen API; what it finds goes into the designs of subsystems 2 to 6. The GPT-SoVITS module is kept |
+| 2 | Screen API and the shared layout of the interface | The conventions of `docs/06-api.md`; the organisation of screens and the layout they share in `docs/07-uiux.md` | [ADR-0007](adr/0007-assistant-interface.md), [ADR-0008](adr/0008-frontend-framework.md), ADR-0004 | How the screen API names operations, reports an error and lets the interface follow a task; how the interface obtains the backend's types and fetches and caches server data; where the creator enters a module's settings; whether Vuetify has a split panel and drag-to-sort |
+| 3 | Projects and assets | Feature specification for asset management | [ADR-0006](adr/0006-project-and-asset-storage.md), ADR-0015, ADR-0027; FR-1.1 to 1.5, 1.7, 1.10, 1.11, 7.8 | Whether the backend calls the database from worker threads or through SQLAlchemy's asynchronous extension; undo and redo on the first operations that change data; groups of projects and assets |
 | 4 | Tasks and scheduling | 04 section 4; feature specification for tasks and system resources | [ADR-0005](adr/0005-job-scheduling.md), ADR-0017; FR-7.2, 7.6, 7.7 | The ordering algorithm and the memory margin; the content of progress events |
 | 5 | Manuscript import | Tables of the manuscript in 05; feature specification | [ADR-0009](adr/0009-manuscript-import.md), [ADR-0014](adr/0014-speaker-diarization.md) decision 8; FR-2.1, 2.3, 2.5 | The columns of the manuscript's table and of its CSV file |
 | 6 | Speech generation and review | Feature specification; additions to 05 and 06 | ADR-0010, [ADR-0013](adr/0013-waveform-and-playback.md); FR-3.1 to 3.3, FR-1.6 | The spelling of stored readings and the Zhuyin table; the source of reading suggestions; the inputs that enter the hash of a sentence; the format and density of waveform peaks and the audio sent for review; comparing and selecting candidates (FR-1.6, brought forward from stage 2) |
@@ -78,9 +87,10 @@ Taken up when needed:
 
 ## Ordering rationale
 
-- **The module protocol comes first** because the end-to-end run needs its smallest part (start, declaration, one request, progress, cancelling), and every generating subsystem depends on it.
-- **The end-to-end run comes before any subsystem is built in depth** because it exercises each part of the foundation once while changing it is still cheap.
-- **Assets, the screen API and scheduling come next** because every later subsystem stores assets, shows screens and runs tasks.
+- **The module protocol comes first** because the trial of one sentence needs its smallest part (start, declaration, one request, progress, cancelling), and every generating subsystem depends on it.
+- **The trial of one sentence comes next** because it shows, before the designs that rely on them, that a module running a real engine, progress reaching the browser and playback connect. It is a trial so that no table or API is written before the subsystem that owns it is designed.
+- **The conventions of the screen API and the shared layout come before projects and assets** because every subsystem's design writes its API and wireframes on them.
+- **Projects and assets, then scheduling, come next** because every later subsystem stores assets and runs tasks.
 - **Manuscripts, speech and output follow the order of Flow 1**, so that each can be tried on the output of the one before it.
 - **The assistant interface comes after the operations it exposes exist**, since its tools are designed by task over them (ADR-0007 decision 4).
 - **Should items come last in the stage**, since the stage's acceptance does not depend on them.

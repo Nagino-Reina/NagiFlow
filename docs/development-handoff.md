@@ -657,17 +657,24 @@ approved.
     sorted into groups the creator names, such as a series of MMD projects
     or anime-style assets shared by projects. It is FR-1.11 (Should, stage 1)
     in 03 and item 66 of PRD-NF, revised to v1.18; the priority was proposed
-    by the assistant because a book can be produced without it. Its design,
-    including whether a group can hold groups, is not decided.
+    by the assistant because a book can be produced without it; the user
+    kept it at Should. Its design, including whether a group can hold
+    groups, belongs to subsystem 3.
   - The user asked that each subsystem be designed in one pass of data
     model, API, wireframes and database tables before its code, to avoid
-    rework when links between subsystems change the data model. The change
-    to 13 was proposed and not yet ruled on.
-- Next bounded task: the user's approval of the design in 04 section 8.1,
-  ADR-0027 and the changes to 05, 11 and 15; then plan the code of the run
-  (roadmap step 6), with consent for downloading PyPI and npm packages,
-  building the GPT-SoVITS environment from uv's cache, and loading the model
-  on the graphics card.
+    rework when links between subsystems change the data model, and then
+    accepted the assistant's proposal for it. 13 now has that pass (with the
+    links to other subsystems and flows worked out first, and a rule for
+    changing an earlier data model); the screen API's conventions and the
+    shared layout of the interface became subsystem 2, before projects and
+    assets (now 3, with FR-1.11); and the run of one sentence became a
+    trial that writes no tables and no screen API, whose server and page are
+    discarded, while the GPT-SoVITS module is kept. 04 section 8.1 and the
+    Follow-up of ADR-0025 were revised to match.
+- Next bounded task: plan the trial of one sentence (04 section 8.1), with
+  consent for downloading PyPI and npm packages, building the GPT-SoVITS
+  environment from uv's cache, and loading the model on the graphics card;
+  or, if the user prefers, start the design pass of subsystem 2.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
