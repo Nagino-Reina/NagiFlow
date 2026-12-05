@@ -649,6 +649,20 @@ approved.
     05 section 6 and the Follow-up of ADR-0006; derived files such as
     waveform peaks are kept outside asset folders, where subsystem 6 puts
     them. Creating that many folders was not measured.
+  - Later still on 2026-12-05 the user ruled that an asset of one file gets
+    no folder: it is `assets/<year>-<month>/<id>.<extension>`, and only a
+    model of several files is a folder `<id>/`. ADR-0027, 05 section 6 and
+    the Follow-up of ADR-0006 were revised.
+  - The same day the user added a requirement: projects and assets can be
+    sorted into groups the creator names, such as a series of MMD projects
+    or anime-style assets shared by projects. It is FR-1.11 (Should, stage 1)
+    in 03 and item 66 of PRD-NF, revised to v1.18; the priority was proposed
+    by the assistant because a book can be produced without it. Its design,
+    including whether a group can hold groups, is not decided.
+  - The user asked that each subsystem be designed in one pass of data
+    model, API, wireframes and database tables before its code, to avoid
+    rework when links between subsystems change the data model. The change
+    to 13 was proposed and not yet ruled on.
 - Next bounded task: the user's approval of the design in 04 section 8.1,
   ADR-0027 and the changes to 05, 11 and 15; then plan the code of the run
   (roadmap step 6), with consent for downloading PyPI and npm packages,

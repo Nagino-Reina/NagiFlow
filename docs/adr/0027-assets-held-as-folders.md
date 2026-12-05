@@ -11,7 +11,7 @@ A voice model of GPT-SoVITS, the first speech synthesis module ([ADR-0010](0010-
 
 FR-1.2 in [03 Requirements](../03-requirements.md) requires that a generated asset records the model that produced it and can be generated again with the same settings, and [ADR-0026](0026-choosing-the-module-for-a-step.md) chooses the module by the format a model asset records. Both assume that one voice is one asset.
 
-The project owner ruled on 2026-12-05 that a model of several files is one asset, held as a folder; then, on the same day, that every asset has a folder of its own, in one level of folders named by year and month, and that the folder is named by the asset's identifier alone.
+The project owner ruled on 2026-12-05 that a model of several files is one asset, held as a folder; then, on the same day, that assets are kept in one level of folders named by year and month, and that a folder is named by the asset's identifier alone. A first revision gave every asset a folder of its own; the project owner then ruled, the same day, that an asset of one file gets no folder, since a folder holding one file adds nothing.
 
 What similar projects do with models of several files, as read on 2026-12-05:
 
@@ -36,7 +36,7 @@ An audiobook of about 5,000 sentences with a few candidates each makes tens of t
 2. **One asset per file, with `model` as an object of roles** — each weight file is an asset, and `model` names one asset for each role the format declares. It follows the engine's own interface. A voice becomes a set of assets: defaults, generating again and the choice of module of ADR-0026 would all deal with sets.
 3. **Files referred to where they are** — the record points at the files in the engine's own folders, as InvokeAI and ComfyUI do for files they did not install. Nothing is copied, but ADR-0006 decision 3 keeps asset files in the data folder so that moving the folder moves everything, and a file changed or removed outside the tool would break the record.
 
-**Where an asset's folder is**
+**Where an asset's file or folder is**
 
 1. **Directly under `assets/`** — the shortest paths and no level to choose. Every asset of every year is in one folder, which reaches the counts at which the sources above report slower creation and listing.
 2. **One level per year** — a year of heavy production can pass 100,000 entries.
@@ -50,23 +50,23 @@ An audiobook of about 5,000 sentences with a few candidates each makes tens of t
 2. **A date and time, then the identifier** — the time is readable at a glance, but repeats what the identifier holds, adds 16 characters, and may name a different day than the identifier's time in UTC.
 
 ## Decision
-We chose option 1 for models of several files, option 3 for where the folder is, and option 1 for its name, as the project owner ruled: one voice stays one asset and one path, which FR-1.2 and ADR-0026 assume, and a folder holds what one month makes.
+We chose option 1 for models of several files, option 3 for where the file or folder is, and option 1 for its name, as the project owner ruled: one voice stays one asset and one path, which FR-1.2 and ADR-0026 assume, and a folder of a month holds what one month makes.
 
-1. **Every asset held as content has a folder of its own**, at `assets/<year>-<month>/<id>/`, with the year and month of its creation in UTC. An asset held as a file has one file in it, `<id>.<extension>`, which keeps the file recognisable when taken out of its folder and keeps the extension that FFmpeg and browsers rely on. A model of several files is held as the folder itself, with the files its format names. This extends ADR-0006 decision 5: each output is one immutable record and one file or one folder of files.
-2. **The folder is named by the identifier alone.** The time of creation is read from the identifier where it is needed.
-3. **Nothing in the folder changes.** No file is added, changed or removed after the asset is recorded. Files derived from an asset, such as waveform peaks, are kept outside asset folders, where the subsystem that makes them places them. The rule that a path is never used again applies to the folder.
+1. **Assets are kept by month.** An asset held as content is kept in `assets/<year>-<month>/`, with the year and month of its creation in UTC. An asset held as a file is one file there, `<id>.<extension>`, keeping the extension that FFmpeg and browsers rely on. A model of several files is one folder there, `<id>/`, with the files its format names. This extends ADR-0006 decision 5: each output is one immutable record and one file or one folder of files.
+2. **The file or folder is named by the identifier alone.** The time of creation is read from the identifier where it is needed.
+3. **Nothing in an asset's folder changes.** No file is added, changed or removed after the asset is recorded. Files derived from an asset, such as waveform peaks, are kept outside asset folders, where the subsystem that makes them places them. The rule that a path is never used again applies to the folder.
 4. **The hash covers every file.** For an asset held as a file, the recorded SHA-256 is that of its file. For an asset held as a folder, it is the SHA-256 of a listing of its files: one line per file, sorted by path, with the file's SHA-256, two spaces, and its path relative to the folder with `/` between folders, as GNU `sha256sum` prints it. The size is the sum of the files.
 5. **The format names the files.** A model format that is a folder lists the files it holds, by name, in 15 section 11. A module loads them by those names, so the folder needs no index file of its own.
 6. **Entering the tool.** At import the creator picks the files the format lists, and the tool copies them into a new folder under the format's names. A module that produces a folder returns it as one output, and the backend checks it against the format before it records the asset.
 7. **Packages.** A package (ADR-0006 decision 8) holds the files of an asset's folder like any other file. BagIt's manifest already lists each file with its hash.
 
 ## Consequences
-- Positive: a voice is one asset that the creator names and chooses; the protocol, the choice of module and the record of a generation keep a single path; formats of several files, such as the diffusers layout, fit without further changes; every asset is laid out alike; one level of folders keeps each folder to what one month makes.
-- Negative / costs: importing a GPT-SoVITS voice copies two files, about 260 MB for the pretrained pair of version 2, and asks the creator to pair them; the hash of a folder is the project's own listing, not a hash any other program prints for a folder; a file kept twice, such as a GPT stage paired with two SoVITS stages, is stored twice; every asset costs a folder as well as a file; the path of a file inside the data folder is 89 characters plus its extension, against 55 for a WAV file before this record, still well within the 260 characters Windows allows by default.
+- Positive: a voice is one asset that the creator names and chooses; the protocol, the choice of module and the record of a generation keep a single path; formats of several files, such as the diffusers layout, fit without further changes; one level of folders keeps each folder to what one month makes.
+- Negative / costs: importing a GPT-SoVITS voice copies two files, about 260 MB for the pretrained pair of version 2, and asks the creator to pair them; the hash of a folder is the project's own listing, not a hash any other program prints for a folder; a file kept twice, such as a GPT stage paired with two SoVITS stages, is stored twice; code that reads an asset handles a file and a folder; the path of an asset's file inside the data folder is 52 characters plus its extension, well within the 260 characters Windows allows by default.
 - Follow-ups:
   - The data folder, the field `held_as` and the hash are written in [05 Data Model & Storage](../05-data-model.md); the format `gpt-sovits-v2` and its file names in [15 Module Protocol](../15-module-protocol.md) section 11.
   - How a fine-tuning module returns the saved stages of a training run as candidates (FR-3.6) is designed with that module; this record requires only that each candidate is one folder.
   - Whether storing a file twice matters is measured once fine-tuning produces candidates; sharing files between folders would change decision 3.
   - Where derived files such as waveform peaks are kept is set by subsystem 6 of [13 Roadmap & Milestones](../13-roadmap.md).
-  - Creating hundreds of thousands of folders on a volume that generates short names was not measured. The bound of one month was preferred to a flat layout on the sources above; it is revisited if a month's production approaches 100,000 assets, or if a measurement shows that a flat layout does not slow down.
+  - Creating hundreds of thousands of files on a volume that generates short names was not measured. The bound of one month was preferred to a flat layout on the sources above; it is revisited if a month's production approaches 100,000 assets, or if a measurement shows that a flat layout does not slow down.
   - Confidence is high for keeping one asset per model, which the project owner ruled; moderate for one level per month and for the listing of decision 4, which is revisited if a standard hash of a folder suits better.

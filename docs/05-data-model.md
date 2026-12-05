@@ -108,13 +108,13 @@ The module that runs a function where several modules can ([ADR-0026](adr/0026-c
 
 ### asset
 
-Every piece of content the tool holds (FR-1.2). An output is one row and, unless it is held as records, one folder of its own in the data folder; neither is changed afterwards (FR-1.4, ADR-0006 decision 5, [ADR-0027](adr/0027-assets-held-as-folders.md)).
+Every piece of content the tool holds (FR-1.2). An output is one row and, unless it is held as records, one file or, for a model of several files, one folder in the data folder; neither is changed afterwards (FR-1.4, ADR-0006 decision 5, [ADR-0027](adr/0027-assets-held-as-folders.md)).
 
 | Field | Type | Description | Constraints |
 |---|---|---|---|
-| id | Uuid | Also the name of the asset's folder in the data folder, and of its file when it is held as a file | Primary key |
+| id | Uuid | Also the name of the asset's file or folder in the data folder | Primary key |
 | kind | Enum | `text`, `audio`, `image`, `video`, `model`, `other` | Not null |
-| held_as | Enum | `file`: the one file in the asset's folder; `folder`: the asset's folder as a whole, whose files the asset's format names, for a model of several files (ADR-0027); `records`: rows of the tables of a kind of work, for content edited in place | Not null |
+| held_as | Enum | `file`: one file; `folder`: one folder, whose files the asset's format names, for a model of several files (ADR-0027); `records`: rows of the tables of a kind of work, for content edited in place | Not null |
 | scope | Enum | `global`, `project`, `character` (FR-1.5) | Not null |
 | project_id | Uuid | When the scope is `project` | Foreign key to `project`, nullable |
 | character_id | Uuid | When the scope is `character` | Foreign key to `character`, nullable |
@@ -284,11 +284,11 @@ For the audiobook, the manuscript is an asset held as records; its rows are sent
 | Path in the data folder | Holds | Basis |
 |---|---|---|
 | `nagiflow.db` | The database, with its write-ahead log beside it | ADR-0006 decision 1 |
-| `assets/<year>-<month>/<id>/` | One folder per asset, under the year and month of its creation in UTC, such as `assets/2026-12/<id>/`. It holds `<id>.<extension>` for an asset held as a file, or the files its format names for an asset held as a folder | ADR-0006 decision 3, ADR-0027 decisions 1 and 2 |
+| `assets/<year>-<month>/` | The assets created in that month in UTC, such as `assets/2026-12/`: `<id>.<extension>` for an asset held as a file, and a folder `<id>/` with the files its format names for an asset held as a folder | ADR-0006 decision 3, ADR-0027 decisions 1 and 2 |
 | `backups/` | Copies made by the tool's backup | ADR-0006 decision 7 |
 | `logs/` | The backend's log, kept in a few files of limited size that replace the oldest; and `logs/modules/`, one file per start of a module with what it wrote to standard error, of which the latest few per module are kept | [04](04-architecture.md) section 6 |
 
-Asset folders are grouped by the month they were created, in one level, so that a folder holds what one month makes: creating files slows down in a folder of 300,000 or more entries whose names begin alike on a volume that generates 8.3 short names, as the system volume does, and programs that list a folder slow down well before NTFS does (ADR-0027). A folder never moves when its asset changes scope or project. Nothing derived from an asset, such as waveform peaks, is put in its folder. The extension is kept because FFmpeg and the browser recognise files by it. With an identifier of 36 characters, the path of a file inside the data folder is 89 characters plus its extension, well within the 260 characters Windows allows by default (ADR-0006).
+Assets are grouped by the month they were created, in one level, so that a folder holds what one month makes: creating files slows down in a folder of 300,000 or more entries whose names begin alike on a volume that generates 8.3 short names, as the system volume does, and programs that list a folder slow down well before NTFS does (ADR-0027). An asset's file or folder never moves when its asset changes scope or project. Nothing derived from an asset, such as waveform peaks, is put in the folder of an asset held as a folder. The extension is kept because FFmpeg and the browser recognise files by it. With an identifier of 36 characters, the path of an asset's file inside the data folder is 52 characters plus its extension, well within the 260 characters Windows allows by default (ADR-0006).
 
 The data folder has to be on a local disk; the tool warns when it is inside a folder synchronised to a cloud service or on a network drive (ADR-0006 decision 7).
 

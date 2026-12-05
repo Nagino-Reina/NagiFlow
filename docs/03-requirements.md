@@ -38,6 +38,7 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-1.8 | Assets can carry a status, for example finished or discarded, and a content rating, general or adult, and can be filtered by both. | Should | 2 | Setting a status and a rating on an asset and filtering by either shows only the matching assets. |
 | FR-1.9 | For any asset the tool lists the modules, models and assets that went into it, each with its source and licence, and gathers the conditions of those licences into one statement. The tool does not judge whether a use is allowed and does not block an asset or its export on these grounds. | Should | 1 | The list of an asset names every module, model and asset used, including those behind the assets it was made from, with the source and licence recorded under FR-1.2. The statement says whether any item forbids commercial use, which items require attribution, and gives any other condition as recorded. An item with no recorded licence is listed as not known. The list can be exported. |
 | FR-1.10 | A file of a kind the tool handles (text, audio, image, video, model) is imported as an asset, with its source and licence recorded at import. Any asset is exported as a file, in a format chosen from the options for its kind, whether or not it is part of a larger piece of work. Import and export of a kind arrive with the stage that introduces that kind. | Must | 1 | A file imported from outside appears in the asset library with the source and licence entered at import. A single asset, for example one generated sentence of speech, one generated image or a manuscript produced from a recording, is exported as a file without assembling a section, a book or a video. |
+| FR-1.11 | Projects and assets can be sorted into groups the creator names, to arrange them the creator's own way, and browsed and filtered by group. For example, a series of MMD projects is kept in one group, and anime-style assets used by several projects are kept in another. A group only arranges: it does not change the scope of an asset (FR-1.5) or which assets a project can use. | Should | 1 | The creator makes a group with a name of their choosing and puts projects and assets in it. Browsing or filtering by that group shows only its projects or assets. |
 
 ## FR-2 Manuscripts and scripts
 
@@ -174,6 +175,7 @@ Should, checked separately:
 - [ ] The interface shows the host's CPU, graphics card and memory usage and the remaining storage space (FR-7.7).
 - [ ] At the creator's request the tool downloads an engine, a model or an asset from its original source, showing the licence first and recording the source and licence (FR-7.11).
 - [ ] An asset lists the modules, models and assets that went into it with their sources and licences, and states the conditions gathered from them; an item with no recorded licence is listed as not known (FR-1.9).
+- [ ] Projects and assets are put in groups the creator names, and browsing or filtering by a group shows only its projects or assets (FR-1.11).
 
 ### AI images (stage 2)
 
