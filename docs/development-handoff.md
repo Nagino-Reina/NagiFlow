@@ -631,9 +631,10 @@ approved.
     Follow-ups of ADR-0006 and ADR-0013; the index and 13.
   - Sources were read by helpers on 2026-12-05, each fact with its address;
     the main ones are cited in 04 section 8.1, 15 and ADR-0027.
-  - Only documents changed; no tests ran. The code still speaks protocol
-    `2026-12-04` (`src/nagiflow/modules/runtime/nagiflow_module.py`, the
-    module `tone`, a test); it changes with the code of the run.
+  - Only documents changed; no tests ran. On 2026-12-05 the code spoke
+    protocol `2026-12-04` (`src/nagiflow/modules/runtime/nagiflow_module.py`,
+    the module `tone`, a test) and its check command had no `--settings`
+    option; both change with the code of the run.
   - Not known yet: the licences of the Chinese RoBERTa and HuBERT models
     GPT-SoVITS loads (recorded as not known if not found); whether Chromium
     decodes the 32 kHz 16-bit WAV GPT-SoVITS writes; how long importing a
