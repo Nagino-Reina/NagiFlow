@@ -671,10 +671,30 @@ approved.
     trial that writes no tables and no screen API, whose server and page are
     discarded, while the GPT-SoVITS module is kept. 04 section 8.1 and the
     Follow-up of ADR-0025 were revised to match.
-- Next bounded task: plan the trial of one sentence (04 section 8.1), with
-  consent for downloading PyPI and npm packages, building the GPT-SoVITS
-  environment from uv's cache, and loading the model on the graphics card;
-  or, if the user prefers, start the design pass of subsystem 2.
+- Later on 2026-12-05 the trial of one sentence ran, with the user's
+  approval of its plan (downloads, the GPT-SoVITS environment, loading the
+  model on the graphics card). Its results are in 04 section 8.1.
+  - Commits: `2f07ba1` (subsystem 1 speaks protocol `2026-12-05`: `settings`
+    in the declaration and in `initialize`, `--settings` in the check
+    command); `efd5183` (an engine's prints in any character on Windows);
+    `c5ff769` (the module `modules/gpt-sovits/`). The trial's server and page
+    are in the ignored `.logs/ai-workspaces/2026-12-05-one-sentence-trial/`
+    and are discarded with it.
+  - Checks: `uv run pytest tests/modules` passed 47 tests; ruff check and
+    format were clean; the check command passed `modules/gpt-sovits` with the
+    real engine (`--offline`, settings and parameters from JSON files), every
+    step from `load` to `shutdown`. Stopping the trial server left no process
+    of the module.
+  - Copying the model folder of 249 MB took 0.2 s with the file cache warm;
+    a cold copy was not measured.
+  - Not known yet: why the same seed gives a different file for the second
+    request in one process (FR-1.2, subsystem 6); the licences of the Chinese
+    RoBERTa and HuBERT models GPT-SoVITS loads.
+  - Left to subsystem 4: settings changed while a module runs take effect
+    when the module is idle and has been stopped; the manager keeps the
+    running process.
+- Next bounded task: the design pass of subsystem 2, the screen API's
+  conventions and the shared layout of the interface (13).
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

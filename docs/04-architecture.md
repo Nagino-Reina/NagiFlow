@@ -238,4 +238,11 @@ What the trial uses, as input to the subsystems that decide:
 - **Found while designing, for subsystem 3.** SQLAlchemy describes its asynchronous SQLite driver as "useful for testing and prototyping purposes" ([SQLAlchemy 2.1: aiosqlite](https://docs.sqlalchemy.org/en/21/dialects/sqlite.html#module-sqlalchemy.dialects.sqlite.aiosqlite)), and on 2026-12-05 the driver's package on PyPI listed no support for Python 3.14; calling SQLAlchemy from FastAPI's worker threads avoids both.
 - **Found while designing, for subsystem 2.** RFC 9457 is a candidate format for errors of the screen API; FastAPI's default is an object with `detail`.
 
-What the trial finds, such as whether Chromium decodes the 32 kHz 16-bit WAV that GPT-SoVITS writes, is recorded here after it has run.
+The trial ran on 2026-12-05 on the development computer, in Microsoft Edge 158 with a clean profile:
+
+- **The parts connect.** The sentence went from the page through the module and back as a file the page played. The file matched the sample rate, channels and duration the module stated, and its SHA-256 matched the bytes the page downloaded.
+- **Audio.** Edge decoded the 32 kHz 16-bit mono WAV and played it through an audio context running at 48 kHz. The context, created in the click, was running.
+- **Progress.** Each fragment of the sentence arrived as one progress event. A request sent again with `Last-Event-ID: 2` received events 3 and 4.
+- **Time.** The first request after the server started took 27.3 s from the click to playback, 23.5 s of it loading the model and warming up. Once the model was loaded, a sentence of 5.8 s took 1.8 s. The first load with the system's file cache cold took 52 s.
+- **The same seed.** The same text with the same seed gave identical files as the first request of two processes. The second request in one process gave a different file. The cause was not looked into; it matters for FR-1.2, which subsystem 6 designs.
+- **Found in the code of subsystem 1.** The module side of the protocol sent an engine's prints to the null device in the system's code page, so GPT-SoVITS failed on Windows when it printed Chinese. The null device is now opened as UTF-8. The check command also showed that the GPT-SoVITS module did not answer missing parameters with `-32602`; it does now.
