@@ -639,6 +639,16 @@ approved.
     GPT-SoVITS loads (recorded as not known if not found); whether Chromium
     decodes the 32 kHz 16-bit WAV GPT-SoVITS writes; how long importing a
     folder asset of about 260 MB takes.
+  - Later on 2026-12-05 the user found two levels of year and month too
+    deep and ruled, after an evaluation, that every asset has a folder of
+    its own at `assets/<year>-<month>/<id>/`, named by the identifier alone.
+    The evaluation kept one level by month because the default data folder
+    is on the system volume, where 8.3 short names are generated and
+    Microsoft documents slower creation in folders of 300,000 or more
+    entries whose names begin alike. ADR-0027 was revised the same day, with
+    05 section 6 and the Follow-up of ADR-0006; derived files such as
+    waveform peaks are kept outside asset folders, where subsystem 6 puts
+    them. Creating that many folders was not measured.
 - Next bounded task: the user's approval of the design in 04 section 8.1,
   ADR-0027 and the changes to 05, 11 and 15; then plan the code of the run
   (roadmap step 6), with consent for downloading PyPI and npm packages,

@@ -108,22 +108,22 @@ The module that runs a function where several modules can ([ADR-0026](adr/0026-c
 
 ### asset
 
-Every piece of content the tool holds (FR-1.2). An output is one row and, when it is a file or a folder, one file or folder; neither is changed afterwards (FR-1.4, ADR-0006 decision 5, [ADR-0027](adr/0027-assets-held-as-folders.md)).
+Every piece of content the tool holds (FR-1.2). An output is one row and, unless it is held as records, one folder of its own in the data folder; neither is changed afterwards (FR-1.4, ADR-0006 decision 5, [ADR-0027](adr/0027-assets-held-as-folders.md)).
 
 | Field | Type | Description | Constraints |
 |---|---|---|---|
-| id | Uuid | Also the name of the file or folder in the data folder | Primary key |
+| id | Uuid | Also the name of the asset's folder in the data folder, and of its file when it is held as a file | Primary key |
 | kind | Enum | `text`, `audio`, `image`, `video`, `model`, `other` | Not null |
-| held_as | Enum | `file`: a file in the data folder; `folder`: a folder in the data folder whose files the asset's format names, for a model of several files (ADR-0027); `records`: rows of the tables of a kind of work, for content edited in place | Not null |
+| held_as | Enum | `file`: the one file in the asset's folder; `folder`: the asset's folder as a whole, whose files the asset's format names, for a model of several files (ADR-0027); `records`: rows of the tables of a kind of work, for content edited in place | Not null |
 | scope | Enum | `global`, `project`, `character` (FR-1.5) | Not null |
 | project_id | Uuid | When the scope is `project` | Foreign key to `project`, nullable |
 | character_id | Uuid | When the scope is `character` | Foreign key to `character`, nullable |
 | name | String | Shown to the creator | Not null |
 | description | Text | What an assistant receives for a protected asset (FR-1.3) | Nullable |
-| path | String | Relative to the data folder (section 4) | Null when `held_as` is `records` |
+| path | String | Of the file, or of the folder when `held_as` is `folder`, relative to the data folder (section 6) | Null when `held_as` is `records` |
 | extension | String | File name extension | Null when `held_as` is `folder` or `records` |
 | size | Integer | Bytes; for a folder, the sum of its files | Nullable |
-| sha256 | String | Hash of the file; for a folder, the hash of the listing of its files that ADR-0027 decision 3 defines | Null when `held_as` is `records` |
+| sha256 | String | Hash of the file; for an asset held as a folder, the hash of the listing of its files that ADR-0027 decision 4 defines | Null when `held_as` is `records` |
 | protected | Boolean | Never leaves the machine (FR-1.3) | Not null, default false |
 | removed | Boolean | Removing changes this; the path is never used again (ADR-0006 decision 5) | Not null, default false |
 | source | Text | Where it came from: an address, a person, a file name at import | Nullable |
@@ -284,12 +284,11 @@ For the audiobook, the manuscript is an asset held as records; its rows are sent
 | Path in the data folder | Holds | Basis |
 |---|---|---|
 | `nagiflow.db` | The database, with its write-ahead log beside it | ADR-0006 decision 1 |
-| `assets/<year>/<month>/<id>.<extension>` | Asset files, under the year and month the asset was created | ADR-0006 decision 3 |
-| `assets/<year>/<month>/<id>/` | Assets held as folders, with the files their format names | ADR-0027 |
+| `assets/<year>-<month>/<id>/` | One folder per asset, under the year and month of its creation in UTC, such as `assets/2026-12/<id>/`. It holds `<id>.<extension>` for an asset held as a file, or the files its format names for an asset held as a folder | ADR-0006 decision 3, ADR-0027 decisions 1 and 2 |
 | `backups/` | Copies made by the tool's backup | ADR-0006 decision 7 |
 | `logs/` | The backend's log, kept in a few files of limited size that replace the oldest; and `logs/modules/`, one file per start of a module with what it wrote to standard error, of which the latest few per module are kept | [04](04-architecture.md) section 6 |
 
-Files are grouped by the month they were created, so that no folder grows without limit and a file never moves when its asset changes scope or project. The extension is kept because FFmpeg and the browser recognise files by it. With an identifier of 36 characters, the path inside the data folder stays under 70 characters, well within the 260 characters Windows allows by default (ADR-0006).
+Asset folders are grouped by the month they were created, in one level, so that a folder holds what one month makes: creating files slows down in a folder of 300,000 or more entries whose names begin alike on a volume that generates 8.3 short names, as the system volume does, and programs that list a folder slow down well before NTFS does (ADR-0027). A folder never moves when its asset changes scope or project. Nothing derived from an asset, such as waveform peaks, is put in its folder. The extension is kept because FFmpeg and the browser recognise files by it. With an identifier of 36 characters, the path of a file inside the data folder is 89 characters plus its extension, well within the 260 characters Windows allows by default (ADR-0006).
 
 The data folder has to be on a local disk; the tool warns when it is inside a folder synchronised to a cloud service or on a network drive (ADR-0006 decision 7).
 
