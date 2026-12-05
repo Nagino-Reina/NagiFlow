@@ -40,4 +40,6 @@ The tests in `tests/modules/` exercise [15 Module Protocol](15-module-protocol.m
 
 On 2026-12-04 the 43 tests took about 15 seconds on the development computer and passed four runs in a row; afterwards no process of the test module was left.
 
-Not covered: Python 3.9 for the module side, a real engine, an environment built by Python's own `venv`, a module of kind `interpreter`, an engine with job objects of its own, Ctrl+C in a console, several modules running at once, and another host.
+A real engine is not part of the tests. On 2026-12-05 the check command passed the module in `modules/gpt-sovits/` with GPT-SoVITS on the development computer's graphics card, from `load` through a run and a cancellation.
+
+Not covered: Python 3.9 for the module side, an environment built by Python's own `venv`, a module of kind `interpreter`, an engine with job objects of its own, Ctrl+C in a console, several modules running at once, and another host.

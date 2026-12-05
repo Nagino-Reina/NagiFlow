@@ -1,0 +1,68 @@
+{
+  "protocol": "2026-12-05",
+  "name": "gpt-sovits",
+  "version": "0.1.0",
+  "licence": {"spdx": "MIT"},
+  "engine": {
+    "name": "GPT-SoVITS",
+    "source": "https://github.com/RVC-Boss/GPT-SoVITS",
+    "licence": {"spdx": "MIT"}
+  },
+  "settings": {
+    "type": "object",
+    "required": ["engine_folder"],
+    "additionalProperties": false,
+    "properties": {
+      "engine_folder": {
+        "type": "string",
+        "format": "directory",
+        "description": "Folder of a GPT-SoVITS installation, holding GPT_SoVITS/pretrained_models"
+      }
+    }
+  },
+  "environment": {"kind": "uv"},
+  "start": ["module.py"],
+  "functions": [
+    {
+      "name": "speech_synthesis",
+      "common_parameters": ["text", "language", "model", "reference", "speed", "seed"],
+      "parameters": {
+        "type": "object",
+        "required": ["text", "model", "reference"],
+        "additionalProperties": false,
+        "properties": {
+          "text": {"type": "string", "minLength": 1},
+          "language": {"type": "string", "pattern": "^(zh|en|ja)(-[A-Za-z0-9]+)*$"},
+          "model": {"type": "string", "minLength": 1},
+          "reference": {
+            "type": "object",
+            "required": ["path"],
+            "additionalProperties": false,
+            "properties": {
+              "path": {"type": "string", "minLength": 1},
+              "text": {"type": "string"},
+              "language": {"type": "string", "pattern": "^(zh|en|ja)(-[A-Za-z0-9]+)*$"}
+            }
+          },
+          "speed": {"type": "number", "minimum": 0.6, "maximum": 1.65},
+          "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+        }
+      },
+      "model_formats": ["gpt-sovits-v2"],
+      "file_properties": {
+        "type": "object",
+        "required": ["sampleRate", "channels", "duration"],
+        "properties": {
+          "sampleRate": {"type": "integer"},
+          "channels": {"type": "integer"},
+          "duration": {"type": "integer"}
+        }
+      }
+    }
+  ],
+  "modes": [
+    {"name": "cuda-half", "graphics_memory": 2600, "system_memory": 6144}
+  ],
+  "storage": {"environment": 5632, "models": 0},
+  "longest_step": 30
+}

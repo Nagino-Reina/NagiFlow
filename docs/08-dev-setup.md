@@ -40,6 +40,7 @@ The audiobook utilities in `tools/` and their tests run in environments of their
 | `tests/` | Tests of the backend ([09 Test Strategy](09-testing.md)) |
 | `tests/modules/tone/` | A module for tests, with no engine |
 | `modules/` | Module folders for production work (04 section 7) |
+| `modules/gpt-sovits/` | Speech synthesis with an existing GPT-SoVITS installation, named by the setting `engine_folder` |
 
 ## 4. Commands
 
@@ -56,6 +57,6 @@ ruff's default rules apply. Of the docstring rules, ruff 0.17.6 enables only the
 
 | Setting | Value | Reason |
 |---|---|---|
-| `per-file-target-version` | `py39` for `src/nagiflow/modules/runtime/`, `py310` for `tests/modules/tone/` | Those files run in a module's environment, not on Python 3.14; without the setting, rules and the formatter would write syntax that Python 3.9 or 3.10 cannot read |
+| `per-file-target-version` | `py39` for `src/nagiflow/modules/runtime/`, `py310` for `tests/modules/tone/` and `modules/gpt-sovits/` | Those files run in a module's environment, not on Python 3.14; without the setting, rules and the formatter would write syntax that Python 3.9 or 3.10 cannot read |
 
 Line length, quotes and indentation are ruff's defaults. The commands name `src` and `tests` because the audiobook utilities in `tools/` were written before these rules and do not pass them.

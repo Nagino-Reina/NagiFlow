@@ -1,0 +1,55 @@
+[project]
+name = "nagiflow-module-gpt-sovits"
+version = "0.0.0"
+description = "NagiFlow module: speech synthesis with GPT-SoVITS version 2"
+requires-python = "==3.10.*"
+# The inference subset of the engine's requirements.txt. Left out: tensorboard,
+# gradio, funasr, modelscope, fastapi (interface, recognition and training), and
+# pyopenjtalk, g2pk2, ko_pron (Japanese and Korean front ends).
+dependencies = [
+    "torch==2.5.1",
+    "torchaudio==2.5.1",
+    "numpy<2.0",
+    "scipy",
+    "librosa==0.10.2",
+    "numba",
+    "pytorch-lightning>=2.4",
+    "ffmpeg-python",
+    "onnxruntime-gpu",
+    "tqdm",
+    "cn2an",
+    "pypinyin",
+    "g2p_en",
+    "sentencepiece",
+    "transformers>=4.43,<=4.50",
+    "peft<0.18.0",
+    "PyYAML",
+    "psutil",
+    "jieba_fast",
+    "jieba",
+    "split-lang",
+    "fast_langdetect>=0.3.1",
+    "wordsegment",
+    "rotary_embedding_torch",
+    "ToJyutping",
+    "opencc",
+    "x_transformers",
+    "torchmetrics<=1.5",
+    "einops",
+    "matplotlib",
+    "huggingface_hub",
+    "ctranslate2>=4.0,<5",
+    "av>=11",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchaudio = { index = "pytorch-cu124" }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true

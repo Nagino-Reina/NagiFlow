@@ -28,4 +28,4 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
-per-file-target-version = { "src/nagiflow/modules/runtime/*.py" = "py39", "tests/modules/tone/*.py" = "py310" }
+per-file-target-version = { "src/nagiflow/modules/runtime/*.py" = "py39", "tests/modules/tone/*.py" = "py310", "modules/gpt-sovits/*.py" = "py310" }
