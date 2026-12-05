@@ -1,0 +1,26 @@
+# 11 Configuration
+
+> Doc ID: NF-11
+
+This document lets whoever runs the tool set, on their own computer, where it keeps its data and where it finds its modules and engines, so that no file shipped with the tool holds the path of a particular computer (FR-7.4 in [03 Requirements](03-requirements.md)). Each subsystem adds the settings it needs ([13 Roadmap & Milestones](13-roadmap.md)).
+
+## 1. Where settings are kept
+
+| Settings | Kept in | Set by |
+|---|---|---|
+| The backend's | Environment variables whose names begin with `NAGIFLOW_`, read once when the backend starts | Whoever starts the backend; a change takes effect at the next start |
+| A module's, on this computer, such as the folder of its engine | The database, with the module ([05](05-data-model.md) `module.settings`) | The creator, in the interface; the module declares which settings it has ([15 Module Protocol](15-module-protocol.md) section 2) |
+
+The backend reads its settings with pydantic-settings, as FastAPI's guide to [settings and environment variables](https://fastapi.tiangolo.com/advanced/settings/) shows. Keeping a deployment's settings in environment variables, apart from the code, follows [The Twelve-Factor App](https://12factor.net/config). A module's settings are kept in the database instead, because the creator enters them in the interface and they travel with the module's record ([15](15-module-protocol.md) section 2).
+
+## 2. Settings of the backend
+
+| Variable | Default | Content |
+|---|---|---|
+| `NAGIFLOW_DATA_FOLDER` | `%LOCALAPPDATA%\NagiFlow` | The data folder of [05](05-data-model.md) section 6: the database, the assets, the backups and the logs. It has to be on a local disk |
+| `NAGIFLOW_MODULE_FOLDERS` | The `modules` folder of the tool ([04](04-architecture.md) section 7) | Folders that hold module folders, separated by `;`. The backend looks for modules in each |
+| `NAGIFLOW_PORT` | `8000`, Uvicorn's default | The port the backend listens on |
+
+The default data folder is the one the library platformdirs gives for an application's data on Windows, without the level for a publisher that it adds by default ([platformdirs](https://github.com/tox-dev/platformdirs)).
+
+The address the backend listens on is not a setting: it is `127.0.0.1`, so that the tool cannot be reached from another computer by mistake (NFR-4, NFR-8; [ADR-0007](adr/0007-assistant-interface.md)).

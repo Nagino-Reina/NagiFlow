@@ -28,6 +28,7 @@ These three are the engineering form of the product requirements document, which
 |---|-------|
 | 08 | [Dev Environment & Onboarding](08-dev-setup.md) |
 | 09 | [Test Strategy](09-testing.md) |
+| 11 | [Configuration](11-config.md) |
 
 ## Planning & Reference
 | # | Title |
@@ -43,7 +44,6 @@ The documentation skeleton this project follows assigns the numbers below. Each 
 | 06 | API Spec |
 | 07 | UI/UX Design |
 | 10 | Security & Privacy |
-| 11 | Configuration |
 | 12 | Deployment & Operations |
 
 ## Feature Specs

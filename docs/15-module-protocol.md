@@ -4,7 +4,7 @@
 
 This document defines how the backend finds, starts, talks to and stops a module, so that a step of a flow can name a function and any module that provides it can run the step (FR-7.1 in [03 Requirements](03-requirements.md)). It is written for two readers: whoever builds the backend's module manager, and whoever writes a module, including a module kept outside this repository ([ADR-0003](adr/0003-engine-module-execution.md) decision 4).
 
-It rests on ADR-0003, [ADR-0004](adr/0004-backend-language-and-server.md), [ADR-0010](adr/0010-speech-synthesis-engines.md), [ADR-0015](adr/0015-licence-recording-and-reporting.md), [ADR-0017](adr/0017-graphics-memory-sharing.md), [ADR-0021](adr/0021-video-generation-engines-feasibility.md) and [ADR-0026](adr/0026-choosing-the-module-for-a-step.md), and on the two trials recorded in the Follow-ups of ADR-0003. It leaves out the ordering of tasks and the memory margin (subsystem 4 of [13 Roadmap & Milestones](13-roadmap.md)), how files move to another host (subsystem 9), and the spelling of readings (subsystem 6).
+It rests on ADR-0003, [ADR-0004](adr/0004-backend-language-and-server.md), [ADR-0010](adr/0010-speech-synthesis-engines.md), [ADR-0015](adr/0015-licence-recording-and-reporting.md), [ADR-0017](adr/0017-graphics-memory-sharing.md), [ADR-0021](adr/0021-video-generation-engines-feasibility.md), [ADR-0026](adr/0026-choosing-the-module-for-a-step.md) and [ADR-0027](adr/0027-assets-held-as-folders.md), and on the two trials recorded in the Follow-ups of ADR-0003. It leaves out the ordering of tasks and the memory margin (subsystem 4 of [13 Roadmap & Milestones](13-roadmap.md)), how files move to another host (subsystem 9), and the spelling of readings (subsystem 6).
 
 ## 1. Overview
 
@@ -15,7 +15,7 @@ sequenceDiagram
     participant B as Backend
     participant M as Module process
     B->>M: start suspended, assign to job object, resume
-    B->>M: initialize (protocol version)
+    B->>M: initialize (protocol version, settings)
     M-->>B: name, version, protocol version
     B->>M: load (memory budget)
     M-->>B: way of running chosen (after warming up)
@@ -53,6 +53,7 @@ The declaration is UTF-8 JSON, checked against the declaration schema that the b
 | `licence` | Licence of the module's code: an SPDX identifier, or a name and the path of its text | ADR-0015 decision 4 |
 | `engine` | Name, source address and licence of the engine the module runs | ADR-0015 decision 4 |
 | `models` | Models the module obtains itself, each with name, source, licence and size | ADR-0015 decisions 4 and 7; ADR-0021 decision 3 |
+| `settings` | The JSON Schema of what the creator sets for the module on each computer, such as the folder of its engine; left out when there is nothing to set | FR-7.4; below |
 | `environment` | `{"kind": "uv"}`, or `{"kind": "interpreter"}` where the creator names an existing interpreter when installing the module | ADR-0003 decision 1 |
 | `start` | Arguments after the interpreter, such as `["module.py"]` | — |
 | `functions` | For each function: its name, the common parameters it supports, the JSON Schema of all its parameters, the model formats it loads, and the JSON Schema of the properties it returns with each file | ADR-0010 decision 3; ADR-0021 decision 7; ADR-0026 decision 1 |
@@ -67,6 +68,7 @@ The backend's copy of the schema is `src/nagiflow/modules/declaration.schema.jso
 | A licence, in `licence`, `engine` and `models` | `{"spdx": "MIT"}`, or `{"name": …, "path": …}` with the path of the licence text inside the module folder |
 | `engine` | `name`, `source`, `licence`; left out when the module's own code does the work |
 | `models` | Each with `name`, `source`, `licence` and `size` in MiB; may be left out |
+| `settings` | An object schema whose `properties` are the settings, with `required` for those without which the module cannot start; a path is a string with `"format": "directory"` or `"format": "file"` |
 | Each entry of `functions` | `name`; `common_parameters`, the common parameters of section 11 it supports; `parameters`, the JSON Schema of all its parameters, listing each supported common parameter under `properties`; `model_formats`; `file_properties`, the JSON Schema of the properties returned with each file |
 | Each entry of `modes` | `name`, `graphics_memory`, `system_memory` |
 | `storage` | `environment` and `models` |
@@ -77,7 +79,9 @@ No similar tool read on 2026-12-04 declares memory or disk needs in its static f
 
 The backend records the licences of `licence`, `engine` and `models` as rows of `licence` with `entered_by` set to `module`, so that the report of an output can list them (FR-1.9; [05](05-data-model.md)).
 
-A path the creator sets on one computer, such as an existing interpreter, is kept in the database, not in the declaration, so that a module folder can be copied to another computer.
+A path the creator sets on one computer, such as an existing interpreter or the folder of an engine, is kept in the database, not in the declaration, so that a module folder can be copied to another computer and no file shipped with the tool holds the path of a particular computer (FR-7.4).
+
+The values of `settings` are such paths and other values of one computer. The declaration states which settings exist, as the `user_config` of an MCP Bundle does ("passed to the MCP server at runtime", [MCPB manifest](https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md)); the values belong to one computer, as a Visual Studio Code setting of the scope `machine` does ("an installation path which shouldn't be shared across machines", [contribution points](https://code.visualstudio.com/api/references/contribution-points#contributes.configuration)). The creator enters them in the interface, and the backend keeps them with the module in the database, checks them against the schema and sends them in `initialize` (section 6). A module whose required settings have no valid value is not started, and the step shows what is missing.
 
 ## 3. Environment and start
 
@@ -127,14 +131,14 @@ Each step answers a fault seen in a trial (ADR-0003 Follow-ups):
 
 The module reads messages on a thread of its own, so that it can answer `ping` and receive a cancellation while it runs a request.
 
-The backend ships a file that does all of the above for a module: `nagiflow_module.py`, in `src/nagiflow/modules/runtime/`, standard library only, for Python 3.9 and later. The backend puts that folder first on `PYTHONPATH` when it starts a module, so a module imports the file without a copy of its own. A module subclasses its `Module`, imports its engine inside `load`, and calls `serve()`. The file answers `ping`, `Busy` and lines that are not JSON, passes a cancellation to the request in progress, and turns `MemoryError` into `OutOfMemory` and any other exception into `EngineFailed`; any other error the module raises as a `ModuleError` with its code. A module may also speak the protocol without the file. The file was run on Python 3.10.20; Python 3.9 was not tried.
+The backend ships a file that does all of the above for a module: `nagiflow_module.py`, in `src/nagiflow/modules/runtime/`, standard library only, for Python 3.9 and later. The backend puts that folder first on `PYTHONPATH` when it starts a module, so a module imports the file without a copy of its own. A module subclasses its `Module`, imports its engine inside `load`, and calls `serve()`. The file gives the module the values of `settings` from `initialize` before `load`, answers `ping`, `Busy` and lines that are not JSON, passes a cancellation to the request in progress, and turns `MemoryError` into `OutOfMemory` and any other exception into `EngineFailed`; any other error the module raises as a `ModuleError` with its code. A module may also speak the protocol without the file. The file was run on Python 3.10.20; Python 3.9 was not tried.
 
 ## 5. Life of a module process
 
 | Phase | What happens |
 |---|---|
 | Start | Section 3. The backend sends `initialize` at once. |
-| Initialize | The module answers with its name, version and protocol version. A mismatch with the declaration ends the module and marks it as not usable, with the reason. |
+| Initialize | The backend sends the protocol version and the values of `settings`. The module answers with its name, version and protocol version. A mismatch with the declaration ends the module and marks it as not usable, with the reason. |
 | Load | The backend sends the memory budget. The module chooses the fastest of its `modes` that fits (ADR-0017 decision 2), loads its engine and models, runs one short generation of its own to warm up, and answers. |
 | Serve | `run` requests, one at a time. |
 | End | The backend sends `shutdown`; the module answers and exits. If the process has not ended within a time limit set by the backend, or the backend has to free memory at once, the backend closes the job's handle, which ends the whole tree (ADR-0004 decision 3; ADR-0017 decision 4). |
@@ -147,7 +151,7 @@ The backend ships a file that does all of the above for a module: `nagiflow_modu
 
 | Method | Direction | Parameters | Result |
 |---|---|---|---|
-| `initialize` | Backend → module | `protocolVersion` | `protocolVersion`, `name`, `version` |
+| `initialize` | Backend → module | `protocolVersion`; `settings`, valid against the declaration's schema, an empty object when it has none | `protocolVersion`, `name`, `version` |
 | `load` | Backend → module | `budget`: `graphicsMemory` and `systemMemory` in MiB | `mode`: the name of the way of running chosen; `seconds`: time taken |
 | `run` | Backend → module | `function`; `parameters`, valid against the function's schema; `outputFolder`; `_meta.progressToken` | `files`: each with `path` relative to `outputFolder` and `properties` valid against the function's schema; `settings`: the parameters as actually used, including the seed (FR-1.2) |
 | `ping` | Backend → module | none | empty object |
@@ -156,6 +160,8 @@ The backend ships a file that does all of the above for a module: `nagiflow_modu
 | `notifications/cancelled` | Backend → module | `requestId`; `reason`, optional | — |
 
 `initialize` follows the handshake of MCP's 2025-11-25 revision and of the Language Server Protocol. MCP's current revision, 2026-07-28, has removed it ("There is no negotiation handshake", [MCP versioning](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning)) and also `ping`; a module process that lives through many requests is closer to the earlier form, so this protocol keeps both.
+
+Settings travel in `initialize`, as `initializationOptions` do in the Language Server Protocol ([3.17](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/)), and not in environment variables as in Jupyter's `kernel.json`: they are JSON checked against the declaration's schema, and they reach the module before `load`, where it imports its engine (section 4.2). A module that needs an environment variable for its engine sets it from a setting. When the creator changes a setting, a module that is running is ended once it is idle, and the next task starts it with the new values.
 
 Paths are absolute, as Windows writes them, except `files[].path`. Input files, such as a reference recording, are read and never changed. The backend creates `outputFolder` empty for each request and moves the files into the data folder after checking them (section 10).
 
@@ -209,7 +215,9 @@ The module writes its files into `outputFolder` and returns their names and prop
 
 A function is named by a lowercase identifier with underscores. Its common parameters are listed here; each module declares which of them it supports and adds parameters of its own in its declaration (ADR-0010 decision 3; [04](04-architecture.md) section 3.2). Functions are added to this section by the subsystem that first needs them.
 
-A model format is named by the engine and the version of its weights, in lowercase ASCII with hyphens, such as `gpt-sovits-v2`. Two modules that load the same files use the same name (ADR-0026 decision 1). Each format is listed under its function when the first module that loads it is written.
+A model format is named by the engine and the version of its weights, in lowercase ASCII with hyphens, such as `gpt-sovits-v2`. Two modules that load the same files use the same name (ADR-0026 decision 1). Each format is listed under its function when the first module that loads it is written. A model of several files is one asset held as a folder; its format lists the files by name, and a module loads them by those names ([ADR-0027](adr/0027-assets-held-as-folders.md)).
+
+A module checks the limits its engine sets on an input, such as the length of a reference recording, before it starts the engine, and answers a value outside them with `-32602` and the limit in `data`, so that the creator sees the reason instead of the engine's own message.
 
 ### 11.1 `speech_synthesis`
 
@@ -217,17 +225,23 @@ A model format is named by the engine and the version of its weights, in lowerca
 |---|---|
 | `text` | The text to speak, as sent to the engine; any conversion the engine needs is the module's (ADR-0010 decision 5) |
 | `language` | BCP 47 tag, such as `zh-TW`, `ja` or `en` |
-| `model` | Path of the voice model file, whose format the module declares (ADR-0026) |
-| `reference` | Path of the reference recording and its transcript |
+| `model` | Path of the voice model, a file or a folder as its format defines, whose format the module declares (ADR-0026, ADR-0027) |
+| `reference` | The reference recording: `path` of the recording; `text`, its transcript, which an engine may do without; `language` of the transcript, a BCP 47 tag |
 | `speed` | Factor, 1.0 for unchanged |
 | `seed` | Integer; the module returns the seed it used |
 | `readings` | Readings of individual characters, by position in `text`; their spelling is set with subsystem 6 |
 
 Each file returned is a WAV file; `properties` holds `sampleRate`, `channels` and `duration` in flicks ([05](05-data-model.md) section 2).
 
+GPT-SoVITS takes the transcript as optional (`prompt_text` in its [api_v2.py](https://github.com/RVC-Boss/GPT-SoVITS/blob/main/api_v2.py)) and requires a reference recording of 3 to 10 seconds, which its own code enforces when it reads the recording.
+
+| Model format | Held as | Files |
+|---|---|---|
+| `gpt-sovits-v2` | A folder | `gpt.ckpt`: the weights of the GPT stage; `sovits.pth`: the weights of the SoVITS stage, of GPT-SoVITS version 2. The shared models the engine loads with every voice (a Chinese RoBERTa and a Chinese HuBERT) belong to the engine, not to the voice |
+
 ## 12. Version of the protocol
 
-The version is a date, `YYYY-MM-DD`: the date of the last change that a module or backend written for the earlier version cannot follow. A change both can follow keeps the version. This is MCP's rule ([MCP versioning](https://modelcontextprotocol.io/specification/versioning)). The protocol described here is version `2026-12-04`.
+The version is a date, `YYYY-MM-DD`: the date of the last change that a module or backend written for the earlier version cannot follow. A change both can follow keeps the version. This is MCP's rule ([MCP versioning](https://modelcontextprotocol.io/specification/versioning)). The protocol described here is version `2026-12-05`. It replaced `2026-12-04`, which nothing outside this repository used, when the declaration gained `settings`, `initialize` carried them, and `reference` became an object: a backend written for the earlier version rejects a declaration with a field it does not know.
 
 The backend lists the versions it speaks. A declaration whose `protocol` is not among them is shown as not usable before anything is built, as Visual Studio Code does with an extension's `engines` field; `initialize` checks the running module again. The Language Server Protocol has no version at all and relies on optional capabilities; Jupyter's message protocol carries a version of its own, independent of the programs that use it.
 
@@ -238,4 +252,4 @@ The backend lists the versions it speaks. A declaration whose `protocol` is not 
 ## 14. Checking a module
 
 - **When the backend finds a module**, it checks the declaration against its schema and the protocol version; that `name` is not declared by another folder, in which case every folder declaring it is set aside; that each function is one of section 11, with common parameters among those listed there and present in its parameter schema; and that each schema and each example is valid. A module that fails is listed with the reason and is not offered.
-- **Before a module is used for production work**, its author runs `python -m nagiflow.modules.check <folder>` with the backend installed (`--offline` builds from uv's cache only; `--parameters` names a JSON file of parameters when the schema has no example). It builds the environment, starts the module as section 3 describes, and sends each method, an unknown protocol version, an unknown method, a line that is not JSON, `run` before `load`, parameters that do not validate, a run and a cancellation, comparing every answer with this document. It uses the backend's own code, so that starting the module, the job object and the transport are those of production work; a script of its own would need a JSON Schema library and a second copy of that code.
+- **Before a module is used for production work**, its author runs `python -m nagiflow.modules.check <folder>` with the backend installed (`--offline` builds from uv's cache only; `--parameters` names a JSON file of parameters when the schema has no example; `--settings` names a JSON file with the values of `settings`). It builds the environment, starts the module as section 3 describes, and sends each method, an unknown protocol version, an unknown method, a line that is not JSON, `run` before `load`, parameters that do not validate, a run and a cancellation, comparing every answer with this document. It uses the backend's own code, so that starting the module, the job object and the transport are those of production work; a script of its own would need a JSON Schema library and a second copy of that code.

@@ -172,14 +172,17 @@ The rules decided for every kind of long work ([ADR-0005](adr/0005-job-schedulin
 
 ## 6. Cross-cutting concerns
 
-- **No outward connection on its own (NFR-4).** The interface ships its fonts and icons (ADR-0008 decision 4); the backend's documentation pages are served locally or switched off (ADR-0004 decision 2); a visual written as a web page runs sandboxed with no connection outside the tool (ADR-0020 decision 4). Downloads happen only at the creator's request (FR-7.11, ADR-0015 decision 7).
+- **No outward connection on its own (NFR-4).** The interface uses the fonts of the operating system and ships its icons (ADR-0008 decision 4); the backend listens on `127.0.0.1` only ([11 Configuration](11-config.md)); the backend's documentation pages are served locally or switched off (ADR-0004 decision 2); a visual written as a web page runs sandboxed with no connection outside the tool (ADR-0020 decision 4). Downloads happen only at the creator's request (FR-7.11, ADR-0015 decision 7).
 - **Protected assets (FR-1.3, NFR-5).** Filtered in the operations for the assistant interface, and checked before work is sent to another host.
 - **Origin of actions (FR-7.3).** Recorded from the entry point, never from what an assistant reports about itself.
 - **Licences (NFR-7).** Every module, engine, model and asset records its source and licence; the tool reports the conditions for an output and does not judge them (ADR-0015).
 - **Interface language (NFR-9).** Messages are held by Vue I18n; Traditional Chinese first (ADR-0008 decision 3).
 - **Single user (NFR-8).** No accounts or permissions; the assistant interface is protected by being local, switched off by default and token-guarded.
 
-How errors are reported and what is logged is decided with the first subsystems that produce them (section 8).
+- **Failures of long work.** A subtask that fails records the error's code and message as the module or the backend gave them, and a progress event carries them to the browser, so that the creator sees which item failed and why ([05](05-data-model.md) `subtask`).
+- **Logs.** The backend writes its log in the data folder's `logs/`, in a few files of limited size, configured once with Python's `logging.config.dictConfig`, which the [logging HOWTO](https://docs.python.org/3.14/howto/logging.html) recommends for applications. What a module writes to standard error goes to a file of its own for each start of the module, because Python's logging does not support several processes writing one file ([logging cookbook](https://docs.python.org/3.14/howto/logging-cookbook.html)); the latest few are kept (05 section 6).
+
+How the screen API reports an error to the interface is set with the API in subsystem 3 (section 8).
 
 ## 7. Repository layout
 
@@ -197,7 +200,7 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 
 **Provisional parts of the foundation.**
 
-- The shared structure of section 3.1 fits Flows 1, 2 and 4 on paper. It is first exercised by running one sentence through a speech module into an asset played in the browser, before any subsystem is built in depth; this section records what that run confirms or changes.
+- The shared structure of section 3.1 fits Flows 1, 2 and 4 on paper. It is first exercised by running one sentence through a speech module into an asset played in the browser, before any subsystem is built in depth; section 8.1 designs that run, and this section records what it confirms or changes.
 - The rules for extending the data model ([05](05-data-model.md)) are confirmed only when the first kind of work after audiobooks is added.
 
 **Left to subsystems.** Each is listed with its subsystem, order and the records it rests on in [13 Roadmap & Milestones](13-roadmap.md):
@@ -209,4 +212,31 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 - The inputs that enter the hash of each step (ADR-0025).
 - The list of assistant tools and the confirmation flow (ADR-0007).
 - How files move to another host (ADR-0003).
-- How errors are reported to the creator and what is logged.
+- How the screen API reports an error to the interface (ADR-0008).
+
+### 8.1 The first run of one sentence
+
+The run checks that the parts of sections 2 to 4 connect in code, each built only as far as the next part needs, with the first speech synthesis module, GPT-SoVITS ([ADR-0010](adr/0010-speech-synthesis-engines.md) decision 1). The design was written on 2026-12-05.
+
+| # | Part | What happens |
+|---|---|---|
+| 1 | Interface | The creator types a sentence on a page and starts generation |
+| 2 | Operations | An operation records its action, creates the sentence's segment, a task and one subtask, and returns at once (section 2.1, rule 7) |
+| 3 | Module manager | The voice model's format chooses the module (ADR-0026); the module is started, given its settings in `initialize`, loaded and asked to `run` ([15](15-module-protocol.md)) |
+| 4 | Progress | Each progress notification becomes a row of `progress_event` and an event the page receives |
+| 5 | Store | The returned WAV file is checked against what the module stated, hashed and moved into the data folder; then the asset, its generation record, its sources (model and reference recording), the candidate and the selection are written ([05](05-data-model.md)) |
+| 6 | Interface | The page plays the selected candidate through Web Audio (ADR-0013) |
+
+The voice is the pretrained voice of GPT-SoVITS version 2, imported as a model asset of the format `gpt-sovits-v2` ([ADR-0027](adr/0027-assets-held-as-folders.md)); the reference recording is synthetic. Automated tests use the test module of [09](09-testing.md) instead of an engine.
+
+How the run is built, with what later subsystems confirm or replace:
+
+- **Progress.** The browser creates the task with a POST and then follows it with an `EventSource`, which reconnects by itself and sends back the identifier of the last event it received; the identifiers are those of `progress_event`, so the backend continues from there ([WHATWG: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)). The backend uses the Server-Sent Events support built into FastAPI since 0.135.0 ([FastAPI: Server-Sent Events](https://fastapi.tiangolo.com/tutorial/server-sent-events/)). A last event marks the end of the task, after which the page closes the connection. The content of progress events is set by subsystem 4.
+- **Audio.** An asset file is sent with `Cache-Control: max-age=31536000, immutable` ([RFC 8246](https://www.rfc-editor.org/rfc/rfc8246.html)), which suits files that never change (ADR-0006 decision 5). The page creates or resumes its audio context in the click that starts generation, since browsers start one created without a user gesture as suspended ([MDN: Autoplay guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay)).
+- **Module settings.** The page has a small section where the creator enters a module's settings, such as the folder of the engine, through the screen API; the entry points of section 2.1 are the screen API and the assistant interface, so there is no command line for it.
+- **Database access, provisional.** The run calls SQLAlchemy without its asynchronous extension, from FastAPI's worker threads, with the transaction handling that Python 3.12 and later offer for SQLite. SQLAlchemy describes the asynchronous SQLite driver as "useful for testing and prototyping purposes" ([SQLAlchemy 2.1: aiosqlite](https://docs.sqlalchemy.org/en/21/dialects/sqlite.html#module-sqlalchemy.dialects.sqlite.aiosqlite)), and on 2026-12-05 its package on PyPI listed no support for Python 3.14. Subsystem 2 decides.
+- **Errors of the screen API, provisional.** FastAPI's default answer, an object with `detail`; subsystem 3 decides, with RFC 9457 among the candidates.
+- **The page, provisional.** One page built with the tools of ADR-0008, without Vue Router and Pinia, which serve several screens; it has no feature specification, because the organisation of screens belongs to subsystem 3, which replaces the page. TypeScript stays on the 6.0 line, because the type checker for Vue files did not yet run on TypeScript 7 ([TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)). During development Vite forwards the API to the backend; the built files are served by FastAPI ([FastAPI: Frontend](https://fastapi.tiangolo.com/tutorial/frontend/)).
+- **Scheduling.** The task runs as soon as it is created; ordering and memory budgets come with subsystem 4.
+
+What the run confirms or changes in the shared structure is recorded here after it has run.

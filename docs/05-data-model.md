@@ -4,7 +4,7 @@
 
 This document defines the records every subsystem builds on: projects, assets and their provenance, segments with their candidates and selections, tasks, and the record of actions. It also sets the rules for how a kind of work adds its own tables, so that each subsystem designs its data on the same core. The structure follows [ADR-0025](adr/0025-shared-structure-of-the-flows.md); [04 System Architecture](04-architecture.md) shows how the flows use it.
 
-The tables of each kind of work (the rows of a manuscript, the clips of a timeline, presets) are designed with their subsystem and added here then. This version, of 2026-12-04, holds the core.
+The tables of each kind of work (the rows of a manuscript, the clips of a timeline, presets) are designed with their subsystem and added here then. This version, of 2026-12-05, holds the core.
 
 ## 1. Storage choice
 
@@ -78,8 +78,10 @@ A module the tool has found (FR-1.9 lists modules among what went into an asset)
 | protocol_version | String | The protocol version its declaration states | Not null |
 | declaration_sha256 | String | Hash of `module.json` when it was read | Not null |
 | interpreter_path | String | An existing interpreter the creator named, for a module whose environment is not built by uv | Nullable |
+| settings | JSON | The values the creator set on this computer for the declaration's `settings`, such as the folder of the engine ([15](15-module-protocol.md) section 2) | Nullable |
+| environment_built_at | DateTime | When `uv sync --locked` last succeeded for this version; an environment without it is not used (15 section 3) | Nullable |
 
-One row per `name` and `version`, unique together, so that a generation keeps the version that made it (FR-1.2); a new version of a module adds a row. The functions a module provides, its parameters and its needs are read from its declaration, `module.json`, as [15 Module Protocol](15-module-protocol.md) defines.
+One row per `name` and `version`, unique together, so that a generation keeps the version that made it (FR-1.2); a new version of a module adds a row. The new row takes the settings and the interpreter of the previous version where they are still valid against the new declaration, so that the creator does not enter them again. The functions a module provides, its parameters and its needs are read from its declaration, `module.json`, as [15 Module Protocol](15-module-protocol.md) defines.
 
 ### module_memory
 
@@ -106,22 +108,22 @@ The module that runs a function where several modules can ([ADR-0026](adr/0026-c
 
 ### asset
 
-Every piece of content the tool holds (FR-1.2). An output is one row and, when it is a file, one file; neither is changed afterwards (FR-1.4, ADR-0006 decision 5).
+Every piece of content the tool holds (FR-1.2). An output is one row and, when it is a file or a folder, one file or folder; neither is changed afterwards (FR-1.4, ADR-0006 decision 5, [ADR-0027](adr/0027-assets-held-as-folders.md)).
 
 | Field | Type | Description | Constraints |
 |---|---|---|---|
-| id | Uuid | Also the file name in the data folder | Primary key |
+| id | Uuid | Also the name of the file or folder in the data folder | Primary key |
 | kind | Enum | `text`, `audio`, `image`, `video`, `model`, `other` | Not null |
-| held_as | Enum | `file`: a file in the data folder; `records`: rows of the tables of a kind of work, for content edited in place | Not null |
+| held_as | Enum | `file`: a file in the data folder; `folder`: a folder in the data folder whose files the asset's format names, for a model of several files (ADR-0027); `records`: rows of the tables of a kind of work, for content edited in place | Not null |
 | scope | Enum | `global`, `project`, `character` (FR-1.5) | Not null |
 | project_id | Uuid | When the scope is `project` | Foreign key to `project`, nullable |
 | character_id | Uuid | When the scope is `character` | Foreign key to `character`, nullable |
 | name | String | Shown to the creator | Not null |
 | description | Text | What an assistant receives for a protected asset (FR-1.3) | Nullable |
 | path | String | Relative to the data folder (section 4) | Null when `held_as` is `records` |
-| extension | String | File name extension | Nullable |
-| size | Integer | Bytes | Nullable |
-| sha256 | String | Hash of the file | Null when `held_as` is `records` |
+| extension | String | File name extension | Null when `held_as` is `folder` or `records` |
+| size | Integer | Bytes; for a folder, the sum of its files | Nullable |
+| sha256 | String | Hash of the file; for a folder, the hash of the listing of its files that ADR-0027 decision 3 defines | Null when `held_as` is `records` |
 | protected | Boolean | Never leaves the machine (FR-1.3) | Not null, default false |
 | removed | Boolean | Removing changes this; the path is never used again (ADR-0006 decision 5) | Not null, default false |
 | source | Text | Where it came from: an address, a person, a file name at import | Nullable |
@@ -222,7 +224,7 @@ From [ADR-0005](adr/0005-job-scheduling.md) and [ADR-0017](adr/0017-graphics-mem
 | Table | Fields |
 |---|---|
 | task | `id`; `project_id` (nullable: the task list spans projects, FR-7.6); `operation` that created it; `state`: `waiting`, `running`, `finished`, `cancelled`, `failed`; `position` set by the creator (nullable); `created_at`, `started_at`, `ended_at` |
-| subtask | `id`; `task_id`; `ordinal`; `segment_id` (nullable); `state` as for a task; `asset_id` of its result once the file is written (nullable) |
+| subtask | `id`; `task_id`; `ordinal`; `segment_id` (nullable); `state` as for a task; `asset_id` of its result once the file is written (nullable); `error` of a failed subtask, with the error's `code` and `message` as the module or the backend gave them (JSON, nullable) |
 | progress_event | `id`, an increasing integer that a reconnecting browser sends back; `task_id`; `subtask_id` (nullable); `payload` (JSON); `created_at` |
 
 ### action
@@ -283,7 +285,9 @@ For the audiobook, the manuscript is an asset held as records; its rows are sent
 |---|---|---|
 | `nagiflow.db` | The database, with its write-ahead log beside it | ADR-0006 decision 1 |
 | `assets/<year>/<month>/<id>.<extension>` | Asset files, under the year and month the asset was created | ADR-0006 decision 3 |
+| `assets/<year>/<month>/<id>/` | Assets held as folders, with the files their format names | ADR-0027 |
 | `backups/` | Copies made by the tool's backup | ADR-0006 decision 7 |
+| `logs/` | The backend's log, kept in a few files of limited size that replace the oldest; and `logs/modules/`, one file per start of a module with what it wrote to standard error, of which the latest few per module are kept | [04](04-architecture.md) section 6 |
 
 Files are grouped by the month they were created, so that no folder grows without limit and a file never moves when its asset changes scope or project. The extension is kept because FFmpeg and the browser recognise files by it. With an identifier of 36 characters, the path inside the data folder stays under 70 characters, well within the 260 characters Windows allows by default (ADR-0006).
 

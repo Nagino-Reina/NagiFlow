@@ -8,10 +8,10 @@ This document lists the order in which the tool is built, so that each subsystem
 
 The stages are those of [03 Requirements](03-requirements.md); a stage is complete when its kind of work passes its acceptance conditions.
 
-| Stage | Content | Requirements covered | Status (as of 2026-12-04) |
+| Stage | Content | Requirements covered | Status (as of 2026-12-05) |
 |---|---|---|---|
 | Foundation | Architecture and data model, ADR-0024 and ADR-0025 | FR-1, FR-7 as structure | Approved 2026-12-04 |
-| 1 | Audiobooks in a particular person's voice | FR-1.1 to 1.5, 1.7, 1.9, 1.10; FR-2.1, 2.3 to 2.5; FR-3.1 to 3.8; FR-5.7; FR-7.1 to 7.9, 7.11 | In progress: subsystem 1 built 2026-12-04 |
+| 1 | Audiobooks in a particular person's voice | FR-1.1 to 1.5, 1.7, 1.9, 1.10; FR-2.1, 2.3 to 2.5; FR-3.1 to 3.8; FR-5.7; FR-7.1 to 7.9, 7.11 | In progress: subsystem 1 built 2026-12-04; the run of one sentence end to end designed 2026-12-05 |
 | 2 | AI images | FR-1.6, 1.8; FR-4 | Planned |
 | 3 | Videos | FR-2.2; FR-5.1 to 5.4, 5.6, 5.8 to 5.15 | Planned |
 | 4 | Character videos | FR-3.9; FR-6.1, 6.2, 6.4, 6.5 | Planned |
@@ -33,7 +33,7 @@ The stages are those of [03 Requirements](03-requirements.md); a stage is comple
 | # | Subsystem | Design written in | Rests on | Open points settled here |
 |---|---|---|---|---|
 | 1 | Module protocol and management | `docs/15-module-protocol.md` | [ADR-0003](adr/0003-engine-module-execution.md), [ADR-0004](adr/0004-backend-language-and-server.md), [ADR-0010](adr/0010-speech-synthesis-engines.md), [ADR-0015](adr/0015-licence-recording-and-reporting.md), [ADR-0017](adr/0017-graphics-memory-sharing.md), [ADR-0021](adr/0021-video-generation-engines-feasibility.md); FR-7.1 | The messages and the declaration, including memory and storage needs; the protocol's own version number; whether a cancelled request is answered; whether a module warms up before its first request; which module serves a function and where that choice is held |
-| — | One sentence end to end | 04 section 8 | 04, 05, [ADR-0025](adr/0025-shared-structure-of-the-flows.md) | One sentence through a speech module into an asset played in the browser, each part only as far as it connects to the next; the provisional parts of 04 are confirmed or changed |
+| — | One sentence end to end | 04 section 8.1 | 04, 05, [ADR-0025](adr/0025-shared-structure-of-the-flows.md), [ADR-0027](adr/0027-assets-held-as-folders.md) | One sentence through a speech module into an asset played in the browser, each part only as far as it connects to the next; the provisional parts of 04 are confirmed or changed |
 | 2 | Projects and assets | Feature specification for asset management | [ADR-0006](adr/0006-project-and-asset-storage.md), ADR-0015; FR-1.1 to 1.5, 1.7, 1.10, 7.8 | Whether the backend calls the database from worker threads or through SQLAlchemy's asynchronous extension; undo and redo on the first operations that change data |
 | 3 | Screen API and the base of the interface | `docs/06-api.md`; the organisation of screens in `docs/07-uiux.md` | [ADR-0007](adr/0007-assistant-interface.md), [ADR-0008](adr/0008-frontend-framework.md), ADR-0004 | How the interface obtains the backend's types and fetches and caches server data; whether Vuetify has a split panel and drag-to-sort |
 | 4 | Tasks and scheduling | 04 section 4; feature specification for tasks and system resources | [ADR-0005](adr/0005-job-scheduling.md), ADR-0017; FR-7.2, 7.6, 7.7 | The ordering algorithm and the memory margin; the content of progress events |

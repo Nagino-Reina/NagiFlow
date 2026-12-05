@@ -1,6 +1,6 @@
 # Development handoff
 
-Updated: 2026-12-04. This records implementation evidence and the next task;
+Updated: 2026-12-05. This records implementation evidence and the next task;
 it does not replace target specifications or authorize new scope.
 
 ## Restart from requirements (2026-11-23)
@@ -612,6 +612,37 @@ approved.
   in the data folder (05 section 6); storing modules, defaults, model formats,
   licences and successful builds in the database; and a GPT-SoVITS module
   built from the trial's wrapper.
+- 2026-12-05: the run of one sentence end to end started. The user confirmed
+  its scope and ruled that the sentence goes through a GPT-SoVITS module
+  (automated tests keep the module `tone`), and that a model of several files
+  is one asset held as a folder. The user then approved the plan for its
+  design, with the names it proposed (`settings`, `held_as` value `folder`,
+  `gpt.ckpt` and `sovits.pth`, the prefix `NAGIFLOW_`, `modules/gpt-sovits/`).
+  - Written: [ADR-0027](adr/0027-assets-held-as-folders.md), committed on its
+    own; [04](04-architecture.md) section 6 (fonts as ADR-0008 decision 4
+    states, failures of long work, logs) and section 8.1 (the design of the
+    run, with what is provisional: database access, API errors, the page);
+    [05](05-data-model.md) (`held_as` `folder`, `module.settings`,
+    `module.environment_built_at`, `subtask.error`, `logs/` and folders in
+    the data folder); [15](15-module-protocol.md) (`settings` in the
+    declaration and in `initialize`, `reference` as an object, model formats
+    held as folders with `gpt-sovits-v2`, limits of an engine checked by the
+    module, protocol version `2026-12-05`); [11](11-config.md), created;
+    Follow-ups of ADR-0006 and ADR-0013; the index and 13.
+  - Sources were read by helpers on 2026-12-05, each fact with its address;
+    the main ones are cited in 04 section 8.1, 15 and ADR-0027.
+  - Only documents changed; no tests ran. The code still speaks protocol
+    `2026-12-04` (`src/nagiflow/modules/runtime/nagiflow_module.py`, the
+    module `tone`, a test); it changes with the code of the run.
+  - Not known yet: the licences of the Chinese RoBERTa and HuBERT models
+    GPT-SoVITS loads (recorded as not known if not found); whether Chromium
+    decodes the 32 kHz 16-bit WAV GPT-SoVITS writes; how long importing a
+    folder asset of about 260 MB takes.
+- Next bounded task: the user's approval of the design in 04 section 8.1,
+  ADR-0027 and the changes to 05, 11 and 15; then plan the code of the run
+  (roadmap step 6), with consent for downloading PyPI and npm packages,
+  building the GPT-SoVITS environment from uv's cache, and loading the model
+  on the graphics card.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
