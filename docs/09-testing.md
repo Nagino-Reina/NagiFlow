@@ -35,7 +35,7 @@ The tests in `tests/modules/` exercise [15 Module Protocol](15-module-protocol.m
 | Cancelling | A cancelled run is answered with `Cancelled` within two seconds and writes no file, and the next run succeeds; a run that finishes before the module acts returns its result; a module that ignores the cancellation is ended after `longest_step` plus the margin |
 | Errors | `Busy`, `NotLoaded`, `UnsupportedProtocolVersion` with its data, `OutOfMemory` with the module still serving, a handshake that differs from the declaration |
 | Failures | A crash fails the request in progress and leaves no process; a line over 1 MiB or not JSON ends the module; a module that does not exit after `shutdown` is ended |
-| Standard output | Prints through `print`, `sys.__stdout__` and descriptor 1 do not reach the messages |
+| Standard output | Prints through `print`, `sys.__stdout__` and descriptor 1 do not reach the messages; a print of a character outside the Windows code page does not fail |
 | Check command | `python -m nagiflow.modules.check` passes the test module |
 
 On 2026-12-04 the 43 tests took about 15 seconds on the development computer and passed four runs in a row; afterwards no process of the test module was left.

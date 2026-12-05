@@ -63,7 +63,8 @@ class Tone(nm.Module):
         if behaviour == "crash":
             os._exit(3)
         if behaviour == "print":
-            print("LEAK print")
+            # U+5F00 has no code in Windows code page 950.
+            print("LEAK print 开")
             sys.__stdout__.write("LEAK sys.__stdout__\n")
             sys.__stdout__.flush()
             os.write(1, b"LEAK os.write(1)\n")

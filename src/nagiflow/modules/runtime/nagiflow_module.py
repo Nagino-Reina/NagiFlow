@@ -174,8 +174,8 @@ def take_standard_streams() -> _Connection:
     os.dup2(null, 0)
     os.dup2(null, 1)
     os.close(null)
-    sys.stdin = open(os.devnull)  # noqa: SIM115
-    sys.stdout = open(os.devnull, "w")  # noqa: SIM115
+    sys.stdin = open(os.devnull, encoding="utf-8")  # noqa: SIM115
+    sys.stdout = open(os.devnull, "w", encoding="utf-8", errors="replace")  # noqa: SIM115
     return _Connection(os.fdopen(fd_in, "rb"), os.fdopen(fd_out, "wb"))
 
 
