@@ -1,7 +1,7 @@
 """Check a module folder against the module protocol.
 
 Usage: python -m nagiflow.modules.check FOLDER [--offline] [--interpreter PATH]
-       [--function NAME] [--parameters FILE]
+       [--function NAME] [--parameters FILE] [--settings FILE]
 
 It builds the module's environment, starts the module as the backend does, sends
 each method, a line that is not JSON, parameters that do not validate and a
@@ -63,10 +63,11 @@ async def _exchange(
     declaration: Declaration,
     function: str,
     parameters: dict[str, Any] | None,
+    settings: dict[str, Any] | None,
     scratch: Path,
     report: _Report,
 ) -> None:
-    answer = await module.initialize()
+    answer = await module.initialize(settings=settings)
     report.record(True, "initialize", json.dumps(answer, ensure_ascii=False))
     await module.ping(timeout=_ANSWER_LIMIT)
     report.record(True, "ping")
@@ -76,7 +77,9 @@ async def _exchange(
         "initialize with an unknown protocol version",
         ErrorCode.UNSUPPORTED_PROTOCOL_VERSION,
         module.request(
-            "initialize", {"protocolVersion": "0000-00-00"}, timeout=_ANSWER_LIMIT
+            "initialize",
+            {"protocolVersion": "0000-00-00", "settings": settings or {}},
+            timeout=_ANSWER_LIMIT,
         ),
     )
     if error is not None and not (
@@ -216,6 +219,7 @@ async def check(
     interpreter: Path | None = None,
     function: str | None = None,
     parameters: dict[str, Any] | None = None,
+    settings: dict[str, Any] | None = None,
     out: TextIO = sys.stdout,
 ) -> int:
     report = _Report(out)
@@ -225,6 +229,9 @@ async def check(
         report.record(False, "declaration", str(exc))
         return 1
     report.record(True, "declaration", f"{declaration.name} {declaration.version}")
+    if problem := declaration.settings_errors(settings):
+        report.record(False, "settings", problem)
+        return 1
     function = function or next(iter(declaration.functions))
     if function not in declaration.functions:
         report.record(False, "function", f"the declaration has no function {function}")
@@ -250,7 +257,9 @@ async def check(
         log = scratch / "module.log"
         module = await ModuleProcess.start(declaration, python, log)
         try:
-            await _exchange(module, declaration, function, parameters, scratch, report)
+            await _exchange(
+                module, declaration, function, parameters, settings, scratch, report
+            )
         except (ModuleEnded, HandshakeMismatch, ModuleError) as exc:
             report.record(False, "exchange stopped", str(exc))
         finally:
@@ -278,11 +287,13 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="JSON file of run parameters; the schema's first example by default",
     )
+    parser.add_argument(
+        "--settings", type=Path, help="JSON file of the values of the module's settings"
+    )
     args = parser.parse_args(argv)
-    parameters = (
-        json.loads(args.parameters.read_text(encoding="utf-8"))
-        if args.parameters
-        else None
+    parameters, settings = (
+        json.loads(path.read_text(encoding="utf-8")) if path else None
+        for path in (args.parameters, args.settings)
     )
     return asyncio.run(
         check(
@@ -291,6 +302,7 @@ def main(argv: list[str] | None = None) -> int:
             interpreter=args.interpreter,
             function=args.function,
             parameters=parameters,
+            settings=settings,
         )
     )
 

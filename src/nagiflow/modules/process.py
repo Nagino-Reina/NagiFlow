@@ -173,12 +173,18 @@ class ModuleProcess:
         await self.shutdown()
 
     async def initialize(
-        self, *, timeout: float = DEFAULT_START_LIMIT
+        self,
+        *,
+        settings: Mapping[str, Any] | None = None,
+        timeout: float = DEFAULT_START_LIMIT,
     ) -> dict[str, Any]:
         try:
             result = await self.request(
                 "initialize",
-                {"protocolVersion": self.declaration.protocol},
+                {
+                    "protocolVersion": self.declaration.protocol,
+                    "settings": dict(settings or {}),
+                },
                 timeout=timeout,
             )
         except ModuleError:

@@ -28,7 +28,7 @@ for line in reader:
     if method == "initialize":
         respond(
             request_id,
-            {"protocolVersion": "2026-12-04", "name": "tone", "version": "1.0.0"},
+            {"protocolVersion": "2026-12-05", "name": "tone", "version": "1.0.0"},
         )
     elif method == "load":
         respond(request_id, {"mode": "small", "seconds": 0})

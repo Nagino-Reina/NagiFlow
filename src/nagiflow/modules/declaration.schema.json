@@ -55,6 +55,14 @@
         }
       }
     },
+    "settings": {
+      "type": "object",
+      "required": ["type", "properties"],
+      "properties": {
+        "type": {"const": "object"},
+        "properties": {"type": "object"}
+      }
+    },
     "environment": {
       "type": "object",
       "required": ["kind"],

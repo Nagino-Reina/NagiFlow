@@ -218,7 +218,7 @@ async def test_an_unknown_protocol_version_is_refused(start_module):
     with pytest.raises(ModuleError) as caught:
         await module.request("initialize", {"protocolVersion": "1999-01-01"})
     assert caught.value.code == ErrorCode.UNSUPPORTED_PROTOCOL_VERSION
-    assert caught.value.data == {"supported": ["2026-12-04"], "requested": "1999-01-01"}
+    assert caught.value.data == {"supported": ["2026-12-05"], "requested": "1999-01-01"}
 
 
 async def test_an_answer_that_differs_from_the_declaration_ends_the_module(

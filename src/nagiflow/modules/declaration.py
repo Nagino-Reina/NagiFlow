@@ -7,7 +7,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError, ValidationError
 
 from nagiflow.modules.protocol import COMMON_PARAMETERS, SUPPORTED_VERSIONS
@@ -19,6 +19,14 @@ _SCHEMA = json.loads(
 )
 _VALIDATOR = Draft202012Validator(_SCHEMA)
 _MAX_REPORTED_ERRORS = 5
+
+_SETTINGS_FORMATS = FormatChecker()
+_SETTINGS_FORMATS.checks("directory")(
+    lambda value: not isinstance(value, str) or Path(value).is_dir()
+)
+_SETTINGS_FORMATS.checks("file")(
+    lambda value: not isinstance(value, str) or Path(value).is_file()
+)
 
 
 class DeclarationError(ValueError):
@@ -93,6 +101,16 @@ class Declaration:
     storage_environment: int
     storage_models: int
     longest_step: float
+    settings: dict[str, Any] | None = None
+
+    def settings_errors(self, values: object) -> str | None:
+        if self.settings is None:
+            return None if values in (None, {}) else "the module declares no settings"
+        validator = Draft202012Validator(
+            self.settings, format_checker=_SETTINGS_FORMATS
+        )
+        errors = list(validator.iter_errors({} if values is None else values))
+        return _describe(errors) if errors else None
 
 
 def read_declaration(folder: Path) -> Declaration:
@@ -132,6 +150,14 @@ def parse_declaration(content: object, folder: Path, sha256: str = "") -> Declar
     )
     if len({mode.name for mode in modes}) != len(modes):
         raise DeclarationError("two modes have the same name")
+    settings = content.get("settings")
+    if settings is not None:
+        try:
+            Draft202012Validator.check_schema(settings)
+        except SchemaError as exc:
+            raise DeclarationError(
+                f"settings is not a valid JSON Schema: {exc.message}"
+            ) from exc
     return Declaration(
         folder=folder,
         sha256=sha256,
@@ -148,6 +174,7 @@ def parse_declaration(content: object, folder: Path, sha256: str = "") -> Declar
         storage_environment=content["storage"]["environment"],
         storage_models=content["storage"]["models"],
         longest_step=float(content["longest_step"]),
+        settings=settings,
     )
 
 

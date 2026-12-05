@@ -48,7 +48,7 @@ The audiobook utilities in `tools/` and their tests run in environments of their
 | Run the tests of the module protocol | `uv run pytest tests/modules` |
 | Lint | `uv run ruff check src tests` |
 | Check formatting | `uv run ruff format --check src tests` |
-| Check a module folder against the protocol | `uv run python -m nagiflow.modules.check <folder>`; add `--offline` to build its environment from uv's cache only |
+| Check a module folder against the protocol | `uv run python -m nagiflow.modules.check <folder>`; add `--offline` to build its environment from uv's cache only, `--settings <file>` for the values of its settings and `--parameters <file>` for the parameters of its run |
 
 ## 5. Lint and formatting settings
 

@@ -16,6 +16,10 @@ from nagiflow.modules.declaration import (
 from nagiflow.modules.process import ModuleProcess
 
 
+class SettingsError(ValueError):
+    pass
+
+
 @dataclass(frozen=True)
 class UnusableModule:
     folder: Path
@@ -148,12 +152,17 @@ class ModuleManager:
         log_folder: Path,
         *,
         interpreter: Path | None = None,
+        settings: dict[str, Any] | None = None,
         **options: Any,
     ) -> ModuleProcess:
-        """Start and initialize a module, or return it if it is already running."""
+        """Start and initialize a module, or return it if it is already running.
+
+        A module whose settings do not match its declaration is not started."""
         running = self.running.get(name)
         if running is not None and running.ended is None:
             return running
+        if problem := self.modules[name].settings_errors(settings):
+            raise SettingsError(f"module {name}: settings: {problem}")
         process = await ModuleProcess.start(
             self.modules[name],
             self.interpreter(name, interpreter),
@@ -161,7 +170,7 @@ class ModuleManager:
             **options,
         )
         self.running[name] = process
-        await process.initialize()
+        await process.initialize(settings=settings)
         return process
 
     async def stop(self, name: str) -> None:

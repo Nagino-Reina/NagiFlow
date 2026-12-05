@@ -15,9 +15,11 @@ import sys
 import threading
 import time
 import traceback
+from collections.abc import Mapping
+from types import MappingProxyType
 from typing import Any, BinaryIO
 
-PROTOCOL_VERSION = "2026-12-04"
+PROTOCOL_VERSION = "2026-12-05"
 MAX_LINE = 1024 * 1024
 
 
@@ -140,10 +142,12 @@ class Request:
 
 
 class Module:
-    """Base class of a module. Import the engine in load(), not before serve()."""
+    """Base class of a module. Import the engine in load(), not before serve().
+    The settings sent with initialize are in self.settings before load()."""
 
     name = ""
     version = ""
+    settings: Mapping[str, Any] = MappingProxyType({})
 
     def load(self, budget: dict) -> str:
         """Load within budget["graphicsMemory"] and budget["systemMemory"] (MiB),
@@ -318,6 +322,10 @@ class _Server:
                 "Unsupported protocol version",
                 {"supported": [PROTOCOL_VERSION], "requested": requested},
             )
+        settings = params.get("settings", {})
+        if not isinstance(settings, dict):
+            raise ModuleError(ErrorCode.INVALID_PARAMS, "settings must be an object")
+        self._module.settings = settings
         return {
             "protocolVersion": PROTOCOL_VERSION,
             "name": self._module.name,

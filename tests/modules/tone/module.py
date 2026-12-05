@@ -92,6 +92,8 @@ class Tone(nm.Module):
             audio.setframerate(SAMPLE_RATE)
             audio.writeframes(samples)
         settings = dict(parameters, seed=seed, speed=speed)
+        if self.settings:
+            settings["module_settings"] = self.settings
         return {
             "files": [
                 {

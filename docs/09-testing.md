@@ -26,6 +26,7 @@ The tests in `tests/modules/` exercise [15 Module Protocol](15-module-protocol.m
 | Area | What the tests show |
 |---|---|
 | Declaration | The test module's declaration is read; a missing field, an unknown protocol version, a name that breaks the pattern, a function not defined in 15, an unknown common parameter, an invalid parameter schema, a common parameter missing from the schema, an example that does not match and two modes of one name are each refused with their reason; so is a file with a byte order mark |
+| Settings | A setting given to the manager reaches the module before `load`; a module whose required setting is missing, or whose folder setting names no folder, is not started; an invalid settings schema refuses the declaration |
 | Finding modules | Faulty declarations and every folder of a duplicated name are listed as unusable; a folder without a declaration is ignored |
 | Choosing a module | Each rule of [ADR-0026](adr/0026-choosing-the-module-for-a-step.md): one candidate, the project's default, the tool's default when the project's is not a candidate, asking the creator, no candidate, a recorded module, a recorded module that is missing with the modules of the same format offered |
 | Environment | A lock file that no longer matches stops the build |

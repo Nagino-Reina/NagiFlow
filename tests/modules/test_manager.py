@@ -1,6 +1,6 @@
 import pytest
 
-from nagiflow.modules.manager import ChoiceReason, ModuleManager
+from nagiflow.modules.manager import ChoiceReason, ModuleManager, SettingsError
 
 
 def speech_module(write_declaration, name, formats):
@@ -91,6 +91,46 @@ def test_the_model_format_and_the_defaults_choose_the_module(
 def test_a_missing_recorded_module_offers_the_modules_of_the_same_format(manager):
     choice = manager.choose("speech_synthesis", "gpt-sovits-v2", recorded="delta")
     assert [candidate.name for candidate in choice.candidates] == ["alpha", "beta"]
+
+
+async def test_the_module_receives_its_settings_before_load(tone_folder, tmp_path):
+    manager = ModuleManager([tone_folder.parent])
+    manager.scan()
+    module = await manager.start("tone", tmp_path / "logs", settings={"label": "x"})
+    try:
+        await module.load(1024, 1024)
+        output = tmp_path / "out"
+        output.mkdir()
+        result = await module.run("speech_synthesis", {"text": "hi"}, output)
+        assert result.settings["module_settings"] == {"label": "x"}
+    finally:
+        await manager.stop_all()
+
+
+@pytest.mark.parametrize(
+    ("settings", "expected"),
+    [
+        (None, "'engine_folder' is a required property"),
+        ({"engine_folder": "Z:/no/such/folder"}, "is not a 'directory'"),
+    ],
+)
+async def test_a_module_without_valid_required_settings_is_not_started(
+    write_declaration, tmp_path, settings, expected
+):
+    write_declaration(
+        "modules/needs-engine",
+        name="needs-engine",
+        settings={
+            "type": "object",
+            "required": ["engine_folder"],
+            "properties": {"engine_folder": {"type": "string", "format": "directory"}},
+        },
+    )
+    manager = ModuleManager([tmp_path / "modules"])
+    manager.scan()
+    with pytest.raises(SettingsError, match=expected):
+        await manager.start("needs-engine", tmp_path / "logs", settings=settings)
+    assert manager.running == {}
 
 
 async def test_start_reuses_a_running_module_and_stop_ends_it(tone_folder, tmp_path):

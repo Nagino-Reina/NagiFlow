@@ -66,6 +66,15 @@ def test_the_test_module_declaration_is_read(tone_folder):
             },
             "same name",
         ),
+        (
+            {
+                "settings": {
+                    "type": "object",
+                    "properties": {"engine_folder": {"type": "nope"}},
+                }
+            },
+            "settings is not a valid JSON Schema",
+        ),
     ],
 )
 def test_a_faulty_declaration_is_refused_with_its_reason(

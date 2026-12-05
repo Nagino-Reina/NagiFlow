@@ -1,8 +1,13 @@
 {
-  "protocol": "2026-12-04",
+  "protocol": "2026-12-05",
   "name": "tone",
   "version": "1.0.0",
   "licence": {"spdx": "MIT"},
+  "settings": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"label": {"type": "string"}}
+  },
   "environment": {"kind": "uv"},
   "start": ["module.py"],
   "functions": [
