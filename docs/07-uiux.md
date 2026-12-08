@@ -12,7 +12,7 @@ Every screen has an address, so that reloading the page, the browser's back butt
 
 | Address | Screen | Layout |
 |---|---|---|
-| `/` | The list of projects, from which one is opened or created (FR-1.1) | Section 2, with the list in the work area |
+| `/` | Leads on to the project that was open last. With no project at all, the screen says so and offers to create one (FR-1.1) | Section 2 |
 | `/projects/{id}` | Leads on to the step of the project where the creator last was | — |
 | `/projects/{id}/{step}` | One step of a project | Section 2 |
 | `/assets` | Assets looked at without a project, so that an asset can be the goal by itself (design principle 12 of [01 Vision & Scope](01-vision.md)) | Section 2, with the chosen asset in the work area |
@@ -49,7 +49,7 @@ The layout puts what the creator works on in the centre and keeps what they pick
 
 | Region | Purpose | Holds | Designed by |
 |---|---|---|---|
-| Main menu (top) | Moving between projects and between the steps of the open project, and reaching what applies everywhere | Left: the project's name, which opens the list of projects. Centre: the steps of the project as tabs. Right: undo and redo (FR-7.8), the operations waiting for the creator's confirmation ([ADR-0007](adr/0007-assistant-interface.md) decision 3), settings | This document sets the places; each kind of work names its steps; undo and redo with projects and assets; pending operations with the interface for assistants |
+| Main menu (top) | Moving between projects and between the steps of the open project, and reaching what applies everywhere | Left: the project's name, which opens the list of projects as a menu, from which a project is opened or created ([F01](features/01-projects-and-assets.md) section 2.1). Centre: the steps of the project as tabs. Right: undo and redo (FR-7.8), the operations waiting for the creator's confirmation ([ADR-0007](adr/0007-assistant-interface.md) decision 3), settings | This document sets the places; each kind of work names its steps; undo and redo with projects and assets; pending operations with the interface for assistants |
 | Asset panel (left) | Finding an asset to look at or to use in the step | The assets, with a switch between the scopes of FR-1.5: this project, global, a character. Present when no project is open | Projects and assets |
 | Work area (centre) | Doing the step's work | The preview of the step's content and the editing done most often | Each subsystem |
 | Detail panel (right) | Reading and setting the values of one thing without leaving the work area | The values and settings of what is highlighted (section 4) | Each subsystem, by the rule of section 4 |

@@ -250,7 +250,7 @@ A removed record is answered by its `get` operation and refused by every operati
 |---|---|---|---|---|
 | `list_projects` | `GET /api/projects` | Query: `q`, part of a name; `group_id`; `order_by` of `name` or `created_at` (default `created_at desc`) | The projects that are not removed. Not paged | Reads |
 | `get_project` | `GET /api/projects/{id}` | — | The project | Reads |
-| `create_project` | `POST /api/projects` | `name`, `kind`; optional `group_ids` | 201 with the project | Changes, no undo |
+| `create_project` | `POST /api/projects` | `name`; optional `kind`, which is `audiobook` when left out, and `group_ids` | 201 with the project | Changes, no undo |
 | `update_project` | `PATCH /api/projects/{id}` | Any of `name`, `group_ids` | The project | Changes |
 | `delete_project` | `DELETE /api/projects/{id}` | — | 204 | Changes |
 | `restore_project` | `POST /api/projects/{id}/restore` | — | The project. 409 `project_not_removed` when it is not removed | Changes |

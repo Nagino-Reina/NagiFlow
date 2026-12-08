@@ -837,6 +837,26 @@ approved.
     layout of subsystem 2, not fixed: at 900 px the toggle of the collapsed
     detail panel reaches 6 px past the right edge of the window, which gives
     the page a horizontal scroll bar on every screen that uses the panels.
+  - The user rejected the screens of that design on 2026-12-08: the list of
+    projects took the work area and opened a project in three clicks, a field
+    for the kind of work had nothing to choose, and the screens gave each
+    operation a control instead of following what the creator does. The
+    cause was that the references read for the first plan covered data and
+    storage and no comparable tool's screens. Section 2 of F01 was rewritten
+    from a second approved plan, after reading how comparable tools switch
+    projects and keep a library (F01 section 2.9); 05, 06 and the two ADRs
+    kept their content.
+  - Rulings by the user with the second plan: projects are switched from a
+    menu under the project's name in the main menu, and `/` leads to the
+    project opened last (07 section 1 changed); the kind of work is on no
+    screen while there is one, and `create_project` fills it in; dropped
+    files become assets at once, and their source and licence are asked for
+    in the detail panel directly afterwards, not in a form before the
+    import; the group filter of the menu of projects shows once a project is
+    in a group.
+  - The demo page was rebuilt to the second design and checked in Edge at
+    the same three widths. For the code: the text of the page for an unknown
+    address in `frontend/src/locales/` still speaks of a list of projects.
 - Next bounded task: after the user approves the design of subsystem 3, a
   plan for its code ([13](13-roadmap.md)).
 

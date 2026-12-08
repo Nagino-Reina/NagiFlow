@@ -36,7 +36,7 @@ Types are those of SQLAlchemy. "Enum" means a short text column limited to the v
 |---|---|---|---|
 | id | Uuid | | Primary key |
 | name | String | Shown to the creator | Not null |
-| kind | Enum | The kind of work the project serves, which decides its steps ([07](07-uiux.md) section 1): `audiobook`. Set when the project is created and not changed; a later stage adds its kind | Not null |
+| kind | Enum | The kind of work the project serves, which decides its steps ([07](07-uiux.md) section 1): `audiobook`. Set when the project is created and not changed. While there is one kind the backend fills it in and no screen shows it; a later stage adds its kind and the way to choose it | Not null |
 | created_at | DateTime | | Not null |
 | removed_at | DateTime | | Nullable |
 
