@@ -16,3 +16,6 @@ workspace/
 .logs
 # Development proof caches (generated media belongs under .logs/).
 tools/**/__pycache__/
+
+# Built interface files (frontend/ writes them)
+src/nagiflow/interface/
