@@ -59,5 +59,8 @@ router = APIRouter()
     "/api/events", response_class=EventSourceResponse, responses=DEFAULT_RESPONSE
 )
 async def follow_events(events: Events) -> AsyncIterator[Any]:
+    # A proxy on the way may hold the answer back until its first bytes, and
+    # the browser takes the connection as open only then.
+    yield ServerSentEvent(comment="open")
     async for event in events.follow():
         yield event

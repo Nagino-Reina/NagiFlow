@@ -1,12 +1,16 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+import { PiniaColada } from '@pinia/colada'
 
 import App from './App.vue'
+import { followEvents } from './data/cache'
+import { i18n } from './plugins/i18n'
+import { vuetify } from './plugins/vuetify'
 import router from './router'
+import './styles/main.css'
 
-const app = createApp(App)
+const pinia = createPinia()
 
-app.use(createPinia())
-app.use(router)
+createApp(App).use(pinia).use(PiniaColada).use(i18n).use(vuetify).use(router).mount('#app')
 
-app.mount('#app')
+followEvents(pinia)

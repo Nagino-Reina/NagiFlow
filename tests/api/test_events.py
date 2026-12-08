@@ -64,6 +64,9 @@ async def test_changed_notice_reaches_connections_and_a_closed_one_is_dropped() 
         assert start["status"] == 200
         headers = dict(start["headers"])
         assert headers[b"content-type"].startswith(b"text/event-stream")
+        # Sent at once, so that a proxy that waits for the first bytes passes
+        # the answer on and the browser sees the connection open.
+        assert (await connection.next_message())["body"] == b": open\n\n"
     await until(lambda: sender.connection_count == 2)
 
     sender.send_changed("create_project", "projects", "abc")

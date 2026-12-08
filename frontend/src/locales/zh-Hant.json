@@ -1,0 +1,54 @@
+{
+  "app": {
+    "name": "NagiFlow"
+  },
+  "regions": {
+    "mainMenu": "主選單",
+    "assetPanel": "素材管理",
+    "workArea": "主要操作區",
+    "detailPanel": "詳細數值與設定",
+    "lowerPanel": "任務與操作資訊",
+    "statusBar": "狀態列"
+  },
+  "mainMenu": {
+    "projects": "專案",
+    "settings": "設定"
+  },
+  "divider": {
+    "collapse": "收合{panel}",
+    "open": "展開{panel}"
+  },
+  "connection": {
+    "lost": "連不上後端，正在重新連線。畫面上的資料可能不是最新的。"
+  },
+  "settings": {
+    "title": "設定",
+    "back": "返回",
+    "sections": {
+      "tool": "工具",
+      "appearance": "外觀"
+    },
+    "tool": {
+      "name": "名稱",
+      "version": "後端版本"
+    },
+    "appearance": {
+      "label": "外觀",
+      "system": "跟隨系統",
+      "light": "亮色",
+      "dark": "暗色"
+    }
+  },
+  "notFound": {
+    "title": "找不到這個頁面",
+    "body": "這個位址沒有對應的畫面。",
+    "home": "回到專案清單"
+  },
+  "errors": {
+    "unreachable": "連不上後端。",
+    "untranslated": "{title}：{detail}",
+    "http_error": "請求失敗（{status}）。",
+    "invalid_request": "送出的內容不符合要求。",
+    "internal_error": "後端發生錯誤，詳細內容記錄在後端的 log。"
+  }
+}

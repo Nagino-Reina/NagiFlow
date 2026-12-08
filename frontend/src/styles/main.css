@@ -1,0 +1,9 @@
+:root {
+  --v-font-body:
+    system-ui, -apple-system, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC',
+    sans-serif;
+}
+
+html {
+  overflow: hidden;
+}

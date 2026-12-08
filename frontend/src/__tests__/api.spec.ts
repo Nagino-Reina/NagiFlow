@@ -16,7 +16,10 @@ function filesOf(folder: string): Map<string, string> {
   for (const entry of readdirSync(folder, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue
     const path = join(entry.parentPath, entry.name)
-    const name = path.slice(folder.length + 1).split('\\').join('/')
+    const name = path
+      .slice(folder.length + 1)
+      .split('\\')
+      .join('/')
     files.set(name, readFileSync(path, 'utf8').split('\r\n').join('\n'))
   }
   return files

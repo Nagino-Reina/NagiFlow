@@ -162,6 +162,7 @@ The stream lets every open page show progress and changes it did not cause, with
 | Operation name | `follow_events` |
 | Events | `progress` and `changed` |
 | Keeping the connection open | The server sends a comment line at intervals, as FastAPI's support for Server-Sent Events does |
+| Opening | The server sends a comment line as soon as a connection opens. A proxy on the way, such as the development server's, can hold an answer back until its first bytes, and the browser reports the connection as open only when they arrive: without the line the interface showed the connection as lost for up to the interval above after every reconnection |
 
 **`progress`** reports on long work.
 
