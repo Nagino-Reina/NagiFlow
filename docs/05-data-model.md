@@ -4,11 +4,11 @@
 
 This document defines the records every subsystem builds on: projects, assets and their provenance, segments with their candidates and selections, tasks, and the record of actions. It also sets the rules for how a kind of work adds its own tables, so that each subsystem designs its data on the same core. The structure follows [ADR-0025](adr/0025-shared-structure-of-the-flows.md); [04 System Architecture](04-architecture.md) shows how the flows use it.
 
-The tables of each kind of work (the rows of a manuscript, the clips of a timeline, presets) are designed with their subsystem and added here then. This version, of 2026-12-05, holds the core.
+The tables of each kind of work (the rows of a manuscript, the clips of a timeline, presets) are designed with their subsystem and added here then. The core was written on 2026-12-05. The subsystem of projects and assets, designed on 2026-12-08, added removing and deleting for good, groups, the settings table and the record of changes that undo uses, and set the columns of its tables in [section 11](#11-tables-of-projects-and-assets).
 
 ## 1. Storage choice
 
-One SQLite database holds the records of the whole installation, in write-ahead log mode with foreign keys switched on; asset files are kept in a data folder separate from the program ([ADR-0006](adr/0006-project-and-asset-storage.md)). The backend reads and writes through SQLAlchemy and changes the schema with Alembic. At startup the tool refuses a SQLite library older than 3.51.3 unless it is 3.44.6 or 3.50.7 or a later release of those lines (ADR-0006 decision 1, [ADR-0024](adr/0024-python-version-of-the-backend.md)).
+One SQLite database holds the records of the whole installation, in write-ahead log mode with foreign keys switched on; asset files are kept in a data folder separate from the program ([ADR-0006](adr/0006-project-and-asset-storage.md)). The backend reads and writes through SQLAlchemy from its worker threads, one writer at a time, and changes the schema with Alembic ([ADR-0031](adr/0031-how-the-backend-uses-the-database.md)). At startup the tool refuses a SQLite library older than 3.51.3 unless it is 3.44.6 or 3.50.7 or a later release of those lines (ADR-0006 decision 1, [ADR-0024](adr/0024-python-version-of-the-backend.md)).
 
 ## 2. Rules shared by every table
 
@@ -21,6 +21,8 @@ One SQLite database holds the records of the whole installation, in write-ahead 
 | Licences | An SPDX licence identifier where one exists | [ADR-0015](adr/0015-licence-recording-and-reporting.md) decision 4 |
 | Generated content | Marked with the IPTC Digital Source Type term for media created by a generative model | ADR-0006 decision 9 |
 | Hashes | SHA-256, written as lowercase hexadecimal | ADR-0006 decision 3 |
+| Removal | A nullable time `removed_at` on every table whose rows the creator can remove: null while the row is in use, the time of the removal otherwise. Lists leave removed rows out unless they ask for them | [ADR-0030](adr/0030-when-an-operation-asks-for-confirmation.md) decisions 1 and 3; [section 9](#9-removing-restoring-and-deleting-for-good) |
+| Names of constraints | Every constraint and index has a name, given by one naming convention on the metadata | ADR-0031 decision 9; [section 11](#11-tables-of-projects-and-assets) |
 
 The flick is a unit, not a dependency: no code of the project that defined it is used.
 
@@ -34,17 +36,22 @@ Types are those of SQLAlchemy. "Enum" means a short text column limited to the v
 |---|---|---|---|
 | id | Uuid | | Primary key |
 | name | String | Shown to the creator | Not null |
+| kind | Enum | The kind of work the project serves, which decides its steps ([07](07-uiux.md) section 1): `audiobook`. Set when the project is created and not changed; a later stage adds its kind | Not null |
 | created_at | DateTime | | Not null |
+| removed_at | DateTime | | Nullable |
+
+Removing a project marks the project alone. Its assets and other content are not marked: they are out of reach while the project is removed and return with it.
 
 ### character
 
-A figure used in several projects, with assets of its own (FR-1.5).
+A figure used in several projects, with assets of its own (FR-1.5). A character is not tied to projects by a record: its assets are offered to every project.
 
 | Field | Type | Description | Constraints |
 |---|---|---|---|
 | id | Uuid | | Primary key |
 | name | String | | Not null |
 | created_at | DateTime | | Not null |
+| removed_at | DateTime | | Nullable |
 
 ### licence
 
@@ -125,7 +132,8 @@ Every piece of content the tool holds (FR-1.2). An output is one row and, unless
 | size | Integer | Bytes; for a folder, the sum of its files | Nullable |
 | sha256 | String | Hash of the file; for an asset held as a folder, the hash of the listing of its files that ADR-0027 decision 4 defines | Null when `held_as` is `records` |
 | protected | Boolean | Never leaves the machine (FR-1.3) | Not null, default false |
-| removed | Boolean | Removing changes this; the path is never used again (ADR-0006 decision 5) | Not null, default false |
+| removed_at | DateTime | Removing sets this; the path is never used again (ADR-0006 decision 5) | Nullable |
+| purged_at | DateTime | When the asset's file or folder was deleted for good while its row was kept, because another asset was made from it (section 9) | Nullable |
 | source | Text | Where it came from: an address, a person, a file name at import | Nullable |
 | licence_id | Uuid | | Foreign key to `licence`, nullable |
 | digital_source_type | String | IPTC term, for generated content | Nullable |
@@ -170,7 +178,38 @@ The models and other assets used are rows of `asset_source_link`.
 
 ### tag and asset_tag
 
-Tags for searching (FR-1.7). `tag` has `id` and a unique `name`; `asset_tag` pairs `asset_id` with `tag_id`. Where an asset is used is found from `asset_source_link`, `candidate` and the tables of each kind of work that refer to assets; it is not stored separately.
+Tags for searching (FR-1.7). `tag` has `id` and a unique `name`; `asset_tag` pairs `asset_id` with `tag_id`. A tag exists while an asset carries it: it is created when first used and its row is deleted with its last use.
+
+Where an asset is used (FR-1.7) is not stored separately. It is found from three places, and the works that use an asset are the projects these lead to:
+
+- `asset_source_link`: the assets made from it, and through each of them its project;
+- `candidate`: the segments it is a candidate of, with whether it is selected, and through each segment its project;
+- the tables of a kind of work that refer to assets, such as the clips of a timeline. Each kind of work lists those columns in its design, so that this lookup and the check before deleting for good (section 9) cover them.
+
+### group, group_project and group_asset
+
+Groups the creator names, to arrange projects and assets their own way (FR-1.11). A group only arranges: it changes neither the scope of an asset nor which assets a project can use.
+
+| Table | Fields |
+|---|---|
+| group | `id`; `name`, unique; `created_at` |
+| group_project | `group_id` and `project_id`, together the primary key |
+| group_asset | `group_id` and `asset_id`, together the primary key |
+
+- One group holds projects and assets alike, and a project or an asset can be in several groups. Groups are not nested.
+- Deleting a group deletes its rows here and leaves its projects and assets as they are. Since nothing but the arrangement is lost, a group is not marked as removed: the deletion takes effect at once and is reversed with undo (section 10).
+- A tag is a word on an asset to search by; a group is a named set that is browsed, and the only one of the two that holds projects.
+
+### setting
+
+The settings the creator changes in the interface, apart from those of a module, which are kept with the module ([11 Configuration](11-config.md) section 1).
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| key | String | Name of the setting, in snake case | Primary key |
+| value | JSON | | Not null |
+
+A setting with no row has its default, which 11 lists. The first is `removal_period_days`.
 
 ### segment
 
@@ -229,17 +268,19 @@ From [ADR-0005](adr/0005-job-scheduling.md) and [ADR-0017](adr/0017-graphics-mem
 
 ### action
 
-The record of every operation that makes a change: its origin (FR-7.3) and, for an edit, its undo record (FR-7.8).
+The record of every operation that makes a change: its origin (FR-7.3) and, for an edit, what undo and redo need (FR-7.8). How the rows are used is in [section 10](#10-undo-and-redo).
 
 | Field | Type | Description | Constraints |
 |---|---|---|---|
 | id | Integer | Increasing; also the content revision that `asset_source_link` refers to | Primary key |
-| project_id | Uuid | | Foreign key to `project`, nullable |
+| project_id | Uuid | The project whose content the action changed. Null for an action on anything outside a project: a project's own record, a global asset, a character and its assets, a group, a licence, a setting | Foreign key to `project`, nullable |
 | operation | String | Name of the operation | Not null |
-| origin | Enum | `screen`, `assistant` | Not null |
+| origin | Enum | `screen`, `assistant`, and `backend` for what the tool does by itself, such as deleting removed content when its period ends | Not null |
 | assistant_note | String | The name an assistant reports, kept unverified ([ADR-0007](adr/0007-assistant-interface.md) decision 5) | Nullable |
-| undo | JSON | What reverses the edit | Nullable |
+| summary | JSON | What the action was about, for showing it in a list: the resource, and the identifiers and names of up to a few of the records it changed with their count | Not null |
+| changes | JSON | For an edit: the values it replaced and the values it set, by record (section 10). Null for an action that undo does not cover | Nullable |
 | undone | Boolean | | Not null, default false |
+| applies_to | Integer | For the action of undoing or redoing: the action that was undone or redone | Foreign key to `action`, nullable |
 | created_at | DateTime | | Not null |
 
 ## 4. Relationships
@@ -267,6 +308,12 @@ erDiagram
     subtask ||--o| candidate : "produces"
     task ||--o{ progress_event : ""
     project ||--o{ action : ""
+    asset ||--o{ asset_tag : ""
+    tag ||--o{ asset_tag : ""
+    group ||--o{ group_project : ""
+    project ||--o{ group_project : ""
+    group ||--o{ group_asset : ""
+    asset ||--o{ group_asset : ""
 ```
 
 ## 5. How a kind of work adds its tables
@@ -275,7 +322,7 @@ erDiagram
 2. **Edited content belongs to an asset.** Content edited in place, such as a manuscript, has one `asset` row with `held_as` set to `records`, and its rows refer to that asset. An output of it records the asset and the action after which it was written (`asset_source_link.content_revision`).
 3. **What a step works on refers to a segment.** A row that has candidates, such as a sentence, refers to its own segment. The step lists, in its subsystem's design, which inputs enter the hash of its candidates.
 4. **Dependencies are rows of `segment_dependency`**, so that the same comparison finds what needs redoing downstream.
-5. **Every change goes through an operation**, which writes the `action` row and, for an edit, its undo record.
+5. **Every change goes through an operation**, which writes the `action` row and, for an edit, the `changes` that undo uses (section 10).
 
 For the audiobook, the manuscript is an asset held as records; its rows are sentences, each with a segment for its speech; a section to be output is a segment that depends on the segments of its sentences. The columns of these tables are designed with the subsystems of manuscript import and speech generation.
 
@@ -285,12 +332,14 @@ For the audiobook, the manuscript is an asset held as records; its rows are sent
 |---|---|---|
 | `nagiflow.db` | The database, with its write-ahead log beside it | ADR-0006 decision 1 |
 | `assets/<year>-<month>/` | The assets created in that month in UTC, such as `assets/2026-12/`: `<id>.<extension>` for an asset held as a file, and a folder `<id>/` with the files its format names for an asset held as a folder | ADR-0006 decision 3, ADR-0027 decisions 1 and 2 |
-| `backups/` | Copies made by the tool's backup | ADR-0006 decision 7 |
+| `uploads/` | Files received from the browser that no asset has taken yet, each named by an identifier; emptied of what is left over when the backend starts | [ADR-0032](adr/0032-how-files-enter-and-leave-the-data-folder.md) decisions 1 and 2 |
+| `unclaimed/` | Files found under `assets/` at a start that no row refers to, kept for the period of removed content and then deleted | ADR-0032 decision 4 |
+| `backups/` | Copies made by the tool's backup, and the copy of the database made before a migration | ADR-0006 decisions 2 and 7 |
 | `logs/` | The backend's log, kept in a few files of limited size that replace the oldest; and `logs/modules/`, one file per start of a module with what it wrote to standard error, of which the latest few per module are kept | [04](04-architecture.md) section 6 |
 
 Assets are grouped by the month they were created, in one level, so that a folder holds what one month makes: creating files slows down in a folder of 300,000 or more entries whose names begin alike on a volume that generates 8.3 short names, as the system volume does, and programs that list a folder slow down well before NTFS does (ADR-0027). An asset's file or folder never moves when its asset changes scope or project. Nothing derived from an asset, such as waveform peaks, is put in the folder of an asset held as a folder. The extension is kept because FFmpeg and the browser recognise files by it. With an identifier of 36 characters, the path of an asset's file inside the data folder is 52 characters plus its extension, well within the 260 characters Windows allows by default (ADR-0006).
 
-The data folder has to be on a local disk; the tool warns when it is inside a folder synchronised to a cloud service or on a network drive (ADR-0006 decision 7).
+The data folder has to be on a local disk; the tool warns when it is inside a folder synchronised to a cloud service or on a network drive (ADR-0006 decision 7). At a start the backend asks Windows for the type of the folder's drive ([GetDriveTypeW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getdrivetypew), which reports a network drive as `DRIVE_REMOTE`) and whether the folder is under a sync root registered with the Cloud Files API ([CfGetSyncRootInfoByPath](https://learn.microsoft.com/en-us/windows/win32/api/cfapi/nf-cfapi-cfgetsyncrootinfobypath)). The warning is written to the log and shown in the settings of the tool. A synchronising program that registers no sync root is not recognised; which programs register one was not found in their documentation on 2026-12-08.
 
 ## 7. Migrations
 
@@ -305,3 +354,81 @@ Every change of schema is an Alembic migration, applied at startup after the dat
 | A project package | ZIP laid out as BagIt (ADR-0006 decision 8); details when FR-7.10 is scheduled |
 | Subtitle files | SRT and WebVTT ([ADR-0019](adr/0019-subtitles-format-splitting-and-timing.md)) |
 | Timeline export | OpenTimelineIO (ADR-0018 decision 4) |
+
+## 9. Removing, restoring and deleting for good
+
+Removing is kept reversible, and what was removed is deleted for good after a period, so that almost nothing the creator or an assistant does loses work ([ADR-0030](adr/0030-when-an-operation-asks-for-confirmation.md)). Which deletions ask for confirmation is in [06 API Spec](06-api.md) section 2.1; this section states what happens to the records.
+
+| Step | What changes |
+|---|---|
+| Removing a project, a character or an asset | Its `removed_at` is set to the time. Its files and every other record stay. A candidate is removed by removing its asset |
+| Restoring | `removed_at` is cleared |
+| The end of the period | An item whose `removed_at` is older than the setting `removal_period_days` is deleted for good by the backend. The setting is 30 unless the creator changes it, and null switches this off ([11 Configuration](11-config.md)) |
+| Deleting for good before the period ends | The same deletion, started by the creator or an assistant for chosen removed items |
+
+Only what is removed can be deleted for good; nothing goes from use to gone in one step.
+
+**An asset deleted for good** loses its file or folder. What happens to its row depends on whether a kept record refers to it:
+
+- When no kept record refers to it, the row goes, with its tags, its places in groups, and its rows in `model`, `generation` and `asset_source_link`. An asset held as records also loses its rows in the tables of its kind of work.
+- When a kept asset was made from it, or a kept row of a kind of work refers to it, the row stays with `purged_at` set, together with its `licence`, `source`, `model`, `generation` and its own rows of `asset_source_link`, so that what the kept asset was made from can still be listed with its source and licence (FR-1.9). Its tags and its places in groups go.
+- A row with `purged_at` appears in no list and cannot be restored. It is shown only where a kept record refers to it, marked as deleted, and it goes when the last such record goes.
+
+**A project or a character deleted for good** loses everything that belongs to it: its assets by the rule above, its segments with their candidates, selections, reviews, marks and dependencies, its tasks, its rows of `function_default`, its places in groups and its `action` rows. One case is treated differently, as the project owner ruled on 2026-12-08: an asset of it that was not itself removed, and that a record outside it refers to, is kept whole and becomes a global asset, so that another project that uses it does not lose it.
+
+The order in which records and files are deleted, and what a start of the backend does with a deletion that was interrupted, are in [ADR-0032](adr/0032-how-files-enter-and-leave-the-data-folder.md).
+
+## 10. Undo and redo
+
+Each edit is recorded with the values it replaced, so that the creator can take back several steps in a row, including after a restart (FR-7.8, [ADR-0006](adr/0006-project-and-asset-storage.md) decision 6).
+
+| Rule | Value |
+|---|---|
+| Lines of undo | One for each project, holding the actions with that `project_id`; and one for everything outside a project, holding the actions whose `project_id` is null. The undo control of the interface acts on the line of the screen it is on |
+| What a line covers | Operations that edit: changing a name, a description, tags, a scope, a source, a licence, the mark of not leaving the machine, the groups of a project or an asset; creating, renaming and deleting a group; removing and restoring. A later subsystem adds its editing operations |
+| What it does not cover | Creating a project or a character and importing an asset, which are taken back by removing; deleting for good; generation (FR-7.8); a change of a setting. Their `action` rows have no `changes` |
+| Whose actions | An action that came through the assistant interface is on the same line as the creator's and is undone the same way |
+
+**`changes`** is a list with one entry for each record the action changed: its `resource`, the plural noun of [06](06-api.md) section 2; its `id`; `before`, the members it replaced with their earlier values; and `after`, the same members with the values it set. A set of tags or groups is written as the whole list. For a record the action created, `before` is null and `after` holds the whole record; for one it deleted, the reverse. One action can change several records, such as tags added to many assets at once, and is undone as one step.
+
+**Undoing** takes the newest action of the line that has `changes` and is not undone, sets the `before` values, and marks it as undone. **Redoing** takes the oldest undone action that is newer than the newest action with `changes` that is not undone, sets the `after` values and clears the mark. A new edit therefore ends the redoing of what was undone before it, without anything being stored: "if they choose a new command after undoing some, everything in the list after the current command is discarded" ([Game Programming Patterns: Command](https://gameprogrammingpatterns.com/command.html)).
+
+- Undoing and redoing are operations themselves. Each writes an `action` row with its origin and with `applies_to`, and without `changes`, so that it is recorded who took a step back and the lines are not affected.
+- A member is set back only when its present value is the one the action set. A member that was changed since, for instance through the other line after an asset moved to another scope, is left as it is, and the answer names it. The step still counts as undone.
+- When content is deleted for good, the entries of `changes` that refer to it are taken out, and an action left with none loses its `changes`.
+- The rows are kept without a limit. The number was not measured; it is revisited when the table's size shows in the time of a backup or a query.
+
+## 11. Tables of projects and assets
+
+The tables this subsystem creates, with the constraints and indexes beyond those in section 3. The other tables of the core are created by the subsystem that first writes them: `module`, `module_memory`, `function_default`, `task`, `subtask` and `progress_event` with tasks and scheduling, and `generation`, `segment` and the tables around it with speech generation and review.
+
+Names of constraints and indexes follow the convention Alembic's guide gives, set on the metadata ([The Importance of Naming Constraints](https://alembic.sqlalchemy.org/en/latest/naming.html)):
+
+| Kind | Name |
+|---|---|
+| Primary key | `pk_<table>` |
+| Foreign key | `fk_<table>_<column>_<referred table>` |
+| Unique | `uq_<table>_<column>` |
+| Check | `ck_<table>_<name of the rule>` |
+| Index | `ix_<table>_<column>` |
+
+A foreign key refuses the deletion of the row it refers to, except where the table below says the row goes with it.
+
+| Table | Constraints | Indexes |
+|---|---|---|
+| project | `name` is not empty | `removed_at`, for rows where it is set |
+| character | `name` is not empty | `removed_at`, for rows where it is set |
+| licence | At least one of `spdx_id` and `name` is set | `spdx_id` |
+| asset | `name` is not empty. `project_id` is set exactly when `scope` is `project`, and `character_id` exactly when it is `character`. `path` and `sha256` are null exactly when `held_as` is `records`; `extension` is set exactly when `held_as` is `file`. `path` is unique. `purged_at` is set only when `removed_at` is | `project_id`; `character_id`; `licence_id`; `removed_at`, for rows where it is set; `name` |
+| asset_source_link | An asset is not its own source. The rows go with the asset made | `source_asset_id` |
+| model | The row goes with its asset | — |
+| tag | `name` is unique and not empty | — |
+| asset_tag | The rows go with the asset and with the tag | `tag_id` |
+| group | `name` is unique and not empty | — |
+| group_project, group_asset | The rows go with the group and with the project or asset | `project_id`; `asset_id` |
+| setting | — | — |
+| action | `applies_to` refers to an earlier action | `project_id` with `id` |
+
+- A list in order of creation reads the rows by `id`: an identifier of UUID version 7 begins with its time, and its stored form of 32 hexadecimal characters sorts the same way, so the primary key serves as the index and as the position a page continues from ([06](06-api.md) section 4).
+- A search by part of a name is a `LIKE` with the text between wildcards, which SQLite matches without regard to case for ASCII letters only. Full-text search was not used: the tokenizer of SQLite's FTS5 that matches parts of words finds nothing for a query "of fewer than 3 unicode characters" ([FTS5](https://sqlite.org/fts5.html#the_trigram_tokenizer)), and a search for a Chinese name is often two characters. Immich, InvokeAI and ComfyUI search names the same way, as read on 2026-12-08. The index on `name` serves sorting, not this search; the time of the search is measured with the code on a table of several hundred thousand rows.
+- `group` is a reserved word of SQL, which SQLAlchemy quotes; a statement written by hand in a migration has to quote it too.

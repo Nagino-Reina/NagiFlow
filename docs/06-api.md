@@ -42,6 +42,7 @@ Every path begins with `/api` and has no version number (ADR-0028 decision 1). A
 | `update_<noun>` | `PATCH /api/<nouns>/{id}` | 200 with the changed record |
 | `delete_<noun>` | `DELETE /api/<nouns>/{id}` | 204 with no body. The record is marked as removed and can be restored (section 2.1) |
 | Any other, `<verb>_<noun>` | `POST /api/<nouns>/{id}/<verb>` | 200 with the changed record, or 204 |
+| One on several records at once, `<verb>_<nouns>` | `PATCH /api/<nouns>` for `update`, otherwise `POST /api/<nouns>/<verb>`; the body names the records in `ids` | 200 with the changed records in `items`, or 204. It is recorded as one action and undone as one step |
 | One that starts long work | `POST`, as its kind above | 202 with the task that was created |
 
 - A resource that exists only inside another is nested one level, such as the sentences of a manuscript; a resource with an identifier of its own is addressed at the top level even when it belongs to a project, and the project is given as a query parameter of its list.
@@ -72,6 +73,9 @@ Removing is kept reversible so that almost nothing the creator or an assistant d
 - No operation takes the destination of what it sends from its own inputs; content goes only to destinations kept in the settings.
 - The backend checks the items an operation is about to delete against this table; nothing in a request grants the confirmation. When some of the items need it, the operation asks once and names those items.
 - A subsystem that adds a kind of content places it in this table when it is designed. An operation does not ask for a reason of its own.
+- Projects and assets added no kind of content to the table on 2026-12-08: an imported file is content that came from outside, and a project or a character is asked about as a whole. What the answer of an operation calls `asks` is the backend's finding by this table for one item.
+- A record that holds no content of its own, such as a group or a tag, is not marked as removed: its `delete` operation takes effect at once and is reversed with undo ([05](05-data-model.md) section 10).
+- The HTTP API is reached only from the tool's own screen, which shows the dialog before it sends the request; a request for deleting for good that arrives through it is the creator's confirmation.
 - On the screen the question is the dialog of [07 UI/UX Design](07-uiux.md) section 6, shown before the request is sent. How an assistant's request waits for the creator is designed with the interface for assistants.
 
 ## 3. Requests and answers
@@ -96,9 +100,11 @@ A change sent with `PATCH` holds only the members to change. A member left out k
 
 - The content of an asset has a path of its own under the asset's, ending in `/content`, so that the browser can use it as the address of audio, video or an image.
 - A file that never changes is answered with `Cache-Control: max-age=31536000, immutable`, as the trial of one sentence used ([04](04-architecture.md) section 8.1).
-- A file sent by the browser is a `multipart/form-data` request.
+- A file sent by the browser is the body of one request to `POST /api/uploads`, with the media type `application/octet-stream`: the backend writes it to disk as it arrives and answers with the upload's identifier, size and SHA-256. The operation that creates a record from the file names the upload ([ADR-0032](adr/0032-how-files-enter-and-leave-the-data-folder.md) decisions 1 and 2). A form of several parts was measured and not used, because it writes a large file twice.
+- A request for content that adds the query parameter `download` is answered with a `Content-Disposition` header that names the file after the record, so that the browser saves it. An asset held as a folder is answered as a ZIP archive.
+- A request for a range of bytes is answered with that range, which Starlette's file response does, so that audio and video can be played from any position.
 
-Which resources have content, and whether a large file is uploaded or read from a folder of the computer, is designed with projects and assets.
+Assets are the only resource with content as of 2026-12-08.
 
 ## 4. Lists
 
@@ -145,6 +151,7 @@ An answer to a request for a project that does not exist:
 | 409 | The record exists but its state does not allow the operation, such as cancelling a task that has ended | One per case, named by the operation's subsystem |
 | 422 | The request does not match what the operation declares | `invalid_request`, with `errors` |
 | 500 | The backend failed | `internal_error`; `module_error` when a module reported the failure |
+| 507 | The disk of the data folder has no room for what the request brings | `insufficient_storage` |
 
 - A subsystem adds a code when the interface has to tell the case apart from others; each code is listed with its operation in section 9.
 - The interface shows the translated message for `code`. When it has none it shows `title` and `detail`.
@@ -222,3 +229,123 @@ Each subsystem lists its operations here when it is designed: name, method and p
 |---|---|---|---|
 | `follow_events` | `GET /api/events` | The event stream of section 6 | The conventions |
 | `get_about` | `GET /api/about` | The tool's `name` and `version`, for the interface to show which backend it talks to. Reads only; no error codes of its own | The conventions |
+
+### 9.1 Projects and assets
+
+Designed on 2026-12-08; the records are in [05](05-data-model.md), the screens in the [feature specification](features/01-projects-and-assets.md). In the tables below, "Changes" means the operation makes a change that undo covers, "Changes, no undo" one that undo does not cover (05 section 10), and "Cannot be undone" one that deletes for good. An operation with an identifier in its path answers 404 with `<noun>_not_found` when the record does not exist; that code is not repeated in the tables.
+
+A record is answered with the fields of its table in 05 and these members besides:
+
+| Record | Added members |
+|---|---|
+| A project | `group_ids`; `deletes_at`, the time it will be deleted for good, null unless it is removed and the period is on |
+| A character | `deletes_at` |
+| An asset | `tags`, the names of its tags; `group_ids`; `format`, for a model; `licence`, the licence record in full; `missing`, true when its file was not found; `deletes_at`. `path` is left out: content is read at the asset's address |
+
+A removed record is answered by its `get` operation and refused by every operation that changes it except `restore`, with 409 and `<noun>_removed`.
+
+**Projects**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_projects` | `GET /api/projects` | Query: `q`, part of a name; `group_id`; `order_by` of `name` or `created_at` (default `created_at desc`) | The projects that are not removed. Not paged | Reads |
+| `get_project` | `GET /api/projects/{id}` | — | The project | Reads |
+| `create_project` | `POST /api/projects` | `name`, `kind`; optional `group_ids` | 201 with the project | Changes, no undo |
+| `update_project` | `PATCH /api/projects/{id}` | Any of `name`, `group_ids` | The project | Changes |
+| `delete_project` | `DELETE /api/projects/{id}` | — | 204 | Changes |
+| `restore_project` | `POST /api/projects/{id}/restore` | — | The project. 409 `project_not_removed` when it is not removed | Changes |
+
+**Characters**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_characters` | `GET /api/characters` | Query: `q`; `order_by` of `name` or `created_at` (default `name`) | The characters that are not removed. Not paged | Reads |
+| `get_character` | `GET /api/characters/{id}` | — | The character | Reads |
+| `create_character` | `POST /api/characters` | `name` | 201 with the character | Changes, no undo |
+| `update_character` | `PATCH /api/characters/{id}` | `name` | The character | Changes |
+| `delete_character` | `DELETE /api/characters/{id}` | — | 204 | Changes |
+| `restore_character` | `POST /api/characters/{id}/restore` | — | The character. 409 `character_not_removed` | Changes |
+
+**Uploads**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `create_upload` | `POST /api/uploads` | The file as the body (section 3.2) | 201 with `id`, `size`, `sha256`. 507 `insufficient_storage` when the stated size exceeds the free space of the data folder's disk | Changes, no undo |
+| `delete_upload` | `DELETE /api/uploads/{id}` | — | 204. Deletes the file at once; used when an import is given up | Changes, no undo |
+
+An upload is not content of the tool until an asset takes it, so creating and deleting one writes no `action` row and sends no notice.
+
+**Assets**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_assets` | `GET /api/assets` | Query: `scope`, with `project_id` or `character_id` where the scope needs it; `kind`; `tag`, which may be given several times, for assets that carry all of them; `group_id`; `q`, part of a name; `order_by` of `created_at` or `name` (default `created_at desc`); `page_size`, `page_token` | A page of the assets that are not removed and whose project or character is not removed (section 4) | Reads |
+| `get_asset` | `GET /api/assets/{id}` | — | The asset | Reads |
+| `get_asset_content` | `GET /api/assets/{id}/content` | Query: `download` (section 3.2) | The file. 404 `asset_content_missing` when the asset is held as records, was deleted for good, or its file was not found | Reads |
+| `list_asset_sources` | `GET /api/assets/{id}/sources` | — | What the asset was made from: for each row of `asset_source_link` its `role` and the source asset, with `purged` true for one that was deleted for good | Reads |
+| `list_asset_uses` | `GET /api/assets/{id}/uses` | — | Where the asset is used (05, `tag and asset_tag`): each item has `project`, null for a use outside a project, and `as`, one of `source`, `candidate`, `selected` or the name a kind of work gives | Reads |
+| `create_asset` | `POST /api/assets` | `name`, `kind`, `scope` with `project_id` or `character_id`; one of `upload`, an object with `id` and `file_name`, for an asset held as a file, or `format` with `files`, a list of objects with `name` and `upload_id`, for a model held as a folder; optional `description`, `source`, `licence_id`, `protected`, `tags`, `group_ids` | 201 with the asset. 404 `upload_not_found`; 422 `model_files_mismatch` when `files` are not the files the format lists | Changes, no undo |
+| `update_asset` | `PATCH /api/assets/{id}` | Any of `name`, `description`, `source`, `licence_id`, `protected`, `scope` with `project_id` or `character_id`, `tags`, `group_ids`. `tags` and `group_ids` replace the whole set | The asset | Changes |
+| `update_assets` | `PATCH /api/assets` | `ids`, and any of `source`, `licence_id`, `protected`, `scope` with its identifier, `add_tags`, `remove_tags`, `add_group_ids`, `remove_group_ids` | The assets in `items` | Changes |
+| `delete_asset` | `DELETE /api/assets/{id}` | — | 204 | Changes |
+| `delete_assets` | `POST /api/assets/delete` | `ids` | 204 | Changes |
+| `restore_asset` | `POST /api/assets/{id}/restore` | — | The asset. 409 `asset_not_removed` | Changes |
+| `list_model_formats` | `GET /api/model-formats` | — | The model formats of [15 Module Protocol](15-module-protocol.md) section 11: `name`, `function`, and `files` with the name and description of each | Reads |
+
+- `kind` and `held_as` are set when an asset is created and do not change, and no operation changes an asset's file.
+- The extension of an asset held as a file is taken from `file_name`.
+- Changing `scope` moves no file (05 section 6).
+- The mark `protected` does not limit the HTTP API, which serves the creator's own screen; it limits the interface for assistants and the sending of work to another host (FR-1.3).
+
+**Tags, groups and licences**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_tags` | `GET /api/tags` | Query: `q`, the start of a name | The tags with `name` and `asset_count`, by name. Not paged | Reads |
+| `list_groups` | `GET /api/groups` | — | The groups with `project_count` and `asset_count`, by name. Not paged | Reads |
+| `create_group` | `POST /api/groups` | `name` | 201 with the group. 409 `group_name_taken` | Changes |
+| `update_group` | `PATCH /api/groups/{id}` | `name` | The group. 409 `group_name_taken` | Changes |
+| `delete_group` | `DELETE /api/groups/{id}` | — | 204. The group and its memberships are deleted at once (section 2.1) | Changes |
+| `list_licences` | `GET /api/licences` | Query: `q`, part of an identifier or a name | The licence records. Not paged | Reads |
+| `create_licence` | `POST /api/licences` | The fields of `licence` in 05 except `entered_by`, which is `creator` | 201 with the licence | Changes, no undo |
+| `update_licence` | `PATCH /api/licences/{id}` | Any of those fields | The licence. 409 `licence_not_editable` for a record a module or a download entered | Changes |
+
+A tag has no operations of its own beyond the list: it is created and deleted by the `tags` of the assets (05). Membership of a group is changed through `group_ids` of the project or asset.
+
+**Removed content**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_removed_items` | `GET /api/removed-items` | — | `items`, each with `resource`, `id`, `name`, `kind` for an asset, `removed_at`, `deletes_at`, `size` in bytes (for a project or a character, the sum of its assets) and `asks`, true when deleting it for good ahead of its period needs the confirmation of section 2.1; and `total_size`. An asset of a removed project is not listed by itself | Reads |
+| `purge_removed_items` | `POST /api/removed-items/purge` | `items`, a list of objects with `resource` and `id`; or `all` set to true | 200 with `kept_as_global`, the assets that were kept and became global because something outside their project or character uses them (ADR-0032 decision 7). 409 `item_not_removed` when an item is in use | Cannot be undone |
+
+The backend's own deletion at the end of the period is not an operation. It writes an `action` row with the origin `backend` and sends the same notices.
+
+**Undo and redo**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `get_undo_state` | `GET /api/undo-state` | Query: `project_id`; left out for the line outside projects | `undo` and `redo`: the action each would apply, or null | Reads |
+| `list_actions` | `GET /api/actions` | Query: `project_id`, or `outside_projects` set to true; `page_size`, `page_token` | A page of actions, newest first, each with `id`, `operation`, `origin`, `summary`, `undone`, `can_undo`, `created_at` | Reads |
+| `undo_action` | `POST /api/actions/{id}/undo` | — | The action, with `skipped`, the members that were left as they are because they changed since (05 section 10). 409 `action_not_next` when the action is not the one `get_undo_state` names, so that a page showing an older state cannot undo something else | Changes, no undo |
+| `redo_action` | `POST /api/actions/{id}/redo` | — | As `undo_action` | Changes, no undo |
+
+`get_undo_state` is one record chosen by a query parameter, not a record with an identifier; its query key in the interface begins with `actions`, so that every change refreshes it.
+
+**Settings**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `get_settings` | `GET /api/settings` | — | Every setting of [11 Configuration](11-config.md) section 4 with its value, and `warnings` about the data folder (05 section 6) | Reads |
+| `update_settings` | `PATCH /api/settings` | Any of the settings | The settings | Changes, no undo |
+
+**Notices.** Each operation that changes data sends a `changed` notice for every resource it changed (section 6): one that changes the tags or groups of assets also sends `tags` or `groups`, since their counts change; removing, restoring and deleting for good also send `removed-items`; and every operation that writes an `action` row sends `actions`.
+
+**Codes added**, each with a message in the interface:
+
+| Status | Codes |
+|---|---|
+| 404 | `project_not_found`, `character_not_found`, `asset_not_found`, `asset_content_missing`, `upload_not_found`, `group_not_found`, `licence_not_found`, `action_not_found` |
+| 409 | `project_removed`, `character_removed`, `asset_removed`, `project_not_removed`, `character_not_removed`, `asset_not_removed`, `item_not_removed`, `group_name_taken`, `licence_not_editable`, `action_not_next` |
+| 422 | `model_files_mismatch` |
+| 507 | `insufficient_storage` |

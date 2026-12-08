@@ -16,6 +16,8 @@ Every screen has an address, so that reloading the page, the browser's back butt
 | `/projects/{id}` | Leads on to the step of the project where the creator last was | — |
 | `/projects/{id}/{step}` | One step of a project | Section 2 |
 | `/assets` | Assets looked at without a project, so that an asset can be the goal by itself (design principle 12 of [01 Vision & Scope](01-vision.md)) | Section 2, with the chosen asset in the work area |
+| `/assets/{id}` | The same screen with one asset chosen | Section 2 |
+| `/removed` | Removed content: what was removed, when it is deleted for good, restoring and deleting ([F01](features/01-projects-and-assets.md) section 2.6) | Full page |
 | `/tasks` | The task overview: every long-running task of every project (FR-7.6) | Full page |
 | `/settings/{section}` | Settings: the tool, modules, the interface for AI assistants, language and appearance, licences | Full page |
 
@@ -170,7 +172,7 @@ The interface's own preferences are kept in the browser's local storage and not 
 | Size and collapsed state of each panel | The browser |
 | The step where the creator last was | Each project |
 
-A preference is lost when the browser's data is cleared or another browser is used; the interface then starts from the values of sections 3 and 7. The working state that FR-1.1 requires a project to keep, such as selections and markers, is not a preference and is designed with projects and assets.
+A preference is lost when the browser's data is cleared or another browser is used; the interface then starts from the values of sections 3 and 7. The working state that FR-1.1 requires a project to keep, such as selections and markers, is not a preference: it is held in the database with the project ([05](05-data-model.md)), so switching projects cannot lose it.
 
 ## 11. Functions beyond the baseline hardware
 

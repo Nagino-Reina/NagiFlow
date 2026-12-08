@@ -206,7 +206,6 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 
 **Left to subsystems.** Each is listed with its subsystem, order and the records it rests on in [13 Roadmap & Milestones](13-roadmap.md):
 
-- Whether the backend calls the database from worker threads or through SQLAlchemy's asynchronous extension (ADR-0006).
 - The ordering algorithm and the memory margin of the scheduler (ADR-0017).
 - The columns of the manuscript's table, the spelling of stored readings and the Zhuyin table, the source of reading suggestions (ADR-0009, ADR-0010).
 - The inputs that enter the hash of each step (ADR-0025).
@@ -215,6 +214,8 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 - The page that lists the modules, and how the modules found in the module folders are kept in the database and their environments built ([07](07-uiux.md) section 9).
 
 Settled with the conventions of the HTTP API and the shared layout: how the HTTP API names operations, reports an error and lets the interface follow long work ([ADR-0028](adr/0028-conventions-of-the-http-api.md), [06](06-api.md)); how the interface obtains the backend's types and fetches server data ([ADR-0029](adr/0029-types-and-server-data-in-the-interface.md)); and where the creator enters a module's settings (07 section 9).
+
+Settled with projects and assets, in a design proposed on 2026-12-08: the backend calls the database from worker threads, one writer at a time ([ADR-0031](adr/0031-how-the-backend-uses-the-database.md)); a file is uploaded as the body of a request and is in its place before its record is written ([ADR-0032](adr/0032-how-files-enter-and-leave-the-data-folder.md)); removing, deleting for good and undo are recorded as 05 sections 9 and 10 state.
 
 ### 8.1 The trial of one sentence
 

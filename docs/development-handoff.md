@@ -803,8 +803,36 @@ approved.
   - Known: `npm audit` reports advisories in development tools only (08
     section 6). The folder of the conventions trial under
     `.logs/ai-workspaces/` remains.
-- Next bounded task: the design pass of subsystem 3, projects and assets
-  ([13](13-roadmap.md)).
+- 2026-12-08: the design of subsystem 3, projects and assets, was written
+  from an approved plan and awaits the user's approval; no product code
+  changed.
+  - Rulings by the user with the plan: an asset deleted for good keeps its
+    record where a kept record refers to it; undo has one line for each
+    project and one for everything outside projects, covers edits and
+    removals, and does not cover importing, creating or deleting for good;
+    files are imported by upload from the page only; deleting a project for
+    good keeps the assets other projects use and makes them global.
+  - Written: [ADR-0031](adr/0031-how-the-backend-uses-the-database.md)
+    (worker threads, one session for a request, one writer at a time by a
+    lock, the checks at a start) and
+    [ADR-0032](adr/0032-how-files-enter-and-leave-the-data-folder.md) (upload
+    as the body of a request, file first when adding and record first when
+    deleting, what a start clears), both Proposed; 05 (removal by time,
+    groups, `setting`, `action.changes`, sections 9 to 11); 06 (uploads in
+    section 3.2, operations on several records, section 9.1); the feature
+    specification [F01](features/01-projects-and-assets.md); 07 section 1; 11
+    section 4.
+  - Trials, in `.logs/ai-workspaces/2026-12-08-projects-assets-trial/`:
+    eight threads writing one SQLite database (`writers.py`; five writes in
+    six failed without a lock, none with it) and a synthetic file of 4 GiB
+    sent with curl (`upload_app.py`; 27.4 s as a form part, 11.4 s as the
+    body). The figures are in the two records.
+  - Not verified: an upload of several gigabytes from a browser; the time of
+    a name search and of the check at a start on a large library; which
+    cloud synchronising programs register a sync root with Windows. Only
+    documents changed, so no tests were run.
+- Next bounded task: after the user approves the design of subsystem 3, a
+  plan for its code ([13](13-roadmap.md)).
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
