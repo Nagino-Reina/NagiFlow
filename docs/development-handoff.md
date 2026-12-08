@@ -804,8 +804,9 @@ approved.
     section 6). The folder of the conventions trial under
     `.logs/ai-workspaces/` remains.
 - 2026-12-08: the design of subsystem 3, projects and assets, was written
-  from an approved plan and awaits the user's approval; no product code
-  changed.
+  from an approved plan; no product code changed. The user accepted it on
+  2026-12-08 as the base to build on, with the screens open to change (last
+  item below).
   - Rulings by the user with the plan: an asset deleted for good keeps its
     record where a kept record refers to it; undo has one line for each
     project and one for everything outside projects, covers edits and
@@ -857,8 +858,14 @@ approved.
   - The demo page was rebuilt to the second design and checked in Edge at
     the same three widths. For the code: the text of the page for an unknown
     address in `frontend/src/locales/` still speaks of a list of projects.
-- Next bounded task: after the user approves the design of subsystem 3, a
-  plan for its code ([13](13-roadmap.md)).
+  - On seeing the second design the user said that it still has many
+    problems, did not name them, and chose to leave them to be corrected
+    from real use. The screens of F01 section 2 are therefore a first
+    version to build and then revise, not a settled design; ADR-0031 and
+    ADR-0032 were set to Accepted. The demo page was deleted.
+- Next bounded task: a plan for the code of subsystem 3
+  ([13](13-roadmap.md)), which builds the screens so that they are cheap to
+  change.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

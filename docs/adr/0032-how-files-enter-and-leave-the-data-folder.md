@@ -1,6 +1,6 @@
 # ADR-0032: How Files Enter and Leave the Data Folder
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-08
 - Deciders: project owner
 

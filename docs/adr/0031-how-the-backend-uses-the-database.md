@@ -1,6 +1,6 @@
 # ADR-0031: How the Backend Uses the Database
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-08
 - Deciders: project owner
 

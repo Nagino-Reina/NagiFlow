@@ -10,7 +10,7 @@ Not part of it: comparing and selecting candidates, tasks, the content of a manu
 
 ## 2. Behavior
 
-Each part below starts from what the creator is doing and counts the clicks it takes. The screens follow what comparable tools do, named with each part and listed in [section 2.9](#29-where-these-screens-come-from); a first design that gave every operation a control of its own was rejected by the project owner on 2026-12-08. The regions are those of [07 UI/UX Design](../07-uiux.md) section 2.
+Each part below starts from what the creator is doing and counts the clicks it takes. The screens follow what comparable tools do, named with each part and listed in [section 2.9](#29-where-these-screens-come-from); a first design that gave every operation a control of its own was rejected by the project owner on 2026-12-08. The project owner accepted the screens below on the same day as a first version, to be revised from real use. The regions are those of [07 UI/UX Design](../07-uiux.md) section 2.
 
 Three rules hold for every part:
 
