@@ -30,7 +30,8 @@
               }
             }
           }
-        }
+        },
+        "x-nagiflow-nature": "reads"
       }
     },
     "/api/events": {
@@ -80,7 +81,8 @@
               }
             }
           }
-        }
+        },
+        "x-nagiflow-nature": "reads"
       }
     }
   },

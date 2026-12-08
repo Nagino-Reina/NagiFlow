@@ -85,3 +85,21 @@ async def test_changed_notice_reaches_connections_and_a_closed_one_is_dropped() 
     await until(lambda: sender.connection_count == 1)
     await second.close()
     await until(lambda: sender.connection_count == 0)
+
+
+async def test_notice_sent_from_a_worker_thread_reaches_a_connection() -> None:
+    app = create_app(interface_folder=None)
+    sender: EventSender = app.state.event_sender
+    sender.bind(asyncio.get_running_loop())
+
+    connection = Connection(app)
+    await connection.next_message()
+    await connection.next_message()
+    await until(lambda: sender.connection_count == 1)
+
+    await asyncio.to_thread(sender.send_changed, "update_project", "projects", "abc")
+    assert parse(await connection.next_message()) == (
+        "changed",
+        {"operation": "update_project", "resource": "projects", "id": "abc"},
+    )
+    await connection.close()

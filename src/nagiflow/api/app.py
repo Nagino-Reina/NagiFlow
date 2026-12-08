@@ -1,6 +1,9 @@
 """The application of the HTTP API."""
 
-from collections.abc import Sequence
+import asyncio
+import logging
+from collections.abc import AsyncIterator, Sequence
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import APIRouter, FastAPI
@@ -11,6 +14,9 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from nagiflow.api import about, events
 from nagiflow.api.events import EventSender
 from nagiflow.api.problems import DEFAULT_RESPONSE, install_problems
+from nagiflow.store.startup import open_store
+
+logger = logging.getLogger(__name__)
 
 INTERFACE_FOLDER = Path(__file__).resolve().parent.parent / "interface"
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
@@ -27,9 +33,30 @@ async def unknown_api_path(path: str) -> None:
 def create_app(
     interface_folder: Path | None = INTERFACE_FOLDER,
     more_routers: Sequence[APIRouter] = (),
+    data_folder: Path | None = None,
 ) -> FastAPI:
+    """Without a data folder the application opens no database, which is
+    enough to describe the operations."""
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        app.state.event_sender.bind(asyncio.get_running_loop())
+        if data_folder is not None:
+            try:
+                app.state.store = open_store(data_folder)
+            except Exception:
+                logger.exception("The backend could not start")
+                raise
+        try:
+            yield
+        finally:
+            if app.state.store is not None:
+                app.state.store.close()
+                app.state.store = None
+
     app = FastAPI(
         title="NagiFlow",
+        lifespan=lifespan,
         openapi_url="/api/openapi.json",
         docs_url=None,
         redoc_url=None,
@@ -38,6 +65,7 @@ def create_app(
         telemetry={"auto_configure": False},
     )
     app.state.event_sender = EventSender()
+    app.state.store = None
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS, www_redirect=False
     )
