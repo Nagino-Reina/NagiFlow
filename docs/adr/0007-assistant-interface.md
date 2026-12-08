@@ -46,5 +46,5 @@ We chose option 1, because it is the one interface that the assistants in use al
   - When the protocol gains standard fields for an operation that cannot be undone and for where data is sent, the annotations use them.
   - An assistant that can only start a server as a child process needs a small bridging program; it is added when such an assistant is to be supported.
   - The form in which an assistant produces visuals (FR-5.4) is a separate decision.
-  - The list of tools is designed in the architecture and API documents.
+  - The list of tools is designed in the architecture and API documents. The names the tools share with the HTTP API were set on 2026-12-08 in [ADR-0028](0028-conventions-of-the-http-api.md) decision 3.
   - Confidence is high for the protocol and moderate for how the two natures without a standard field are expressed. The decision is revisited if the assistants in use stop connecting to a local HTTP server.

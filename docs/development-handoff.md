@@ -693,14 +693,58 @@ approved.
   - Left to subsystem 4: settings changed while a module runs take effect
     when the module is idle and has been stopped; the manager keeps the
     running process.
-- Next bounded task: the design pass of subsystem 2, the HTTP API's
-  conventions and the shared layout of the interface (13).
+- The next bounded task then was the design pass of subsystem 2, the HTTP
+  API's conventions and the shared layout of the interface (13); see the
+  entry of 2026-12-08 below.
 - 2026-12-08: at the user's request the name used for the API the browser
   interface calls was replaced, since it was not a common term. It is the HTTP
   API, the term ADR-0007 already used in its options; 04, 13, ADR-0007
   decisions 1 and 5 and this handoff were reworded, and
   [14](14-glossary.md) has an entry for it. Only documents changed, so no
   tests were run.
+- 2026-12-08: the design pass of subsystem 2 was written and waits for the
+  user's approval. No product code was written.
+  - Written: [ADR-0028](adr/0028-conventions-of-the-http-api.md) (paths under
+    `/api`, one name per operation, errors as RFC 9457 problem details, one
+    event stream shared by tabs) and
+    [ADR-0029](adr/0029-types-and-server-data-in-the-interface.md) (types
+    generated with `@hey-api/openapi-ts`, server data through Pinia Colada);
+    [06 API Spec](06-api.md) and [07 UI/UX Design](07-uiux.md). 04 section 8,
+    11, 13, 14, the index and the follow-ups of ADR-0004, 0007 and 0008 point
+    to them.
+  - Rulings of the user on 2026-12-08: Pinia Colada rather than TanStack
+    Query; the shared layout of 07 section 2 (main menu on top, asset panel
+    left, work area in the centre, detail panel right, a lower panel for the
+    task or operation at hand, a status bar with system resources and a
+    summary of tasks).
+  - Proposed in the plan the user approved, without a separate answer: the
+    management of modules (keeping the modules found in the database, building
+    their environments, the page that lists them) is designed with subsystem
+    4; 13 says so. Subsystem 2 has no tables: the interface's preferences are
+    kept in the browser (07 section 10).
+  - Trial on 2026-12-08 in
+    `.logs/ai-workspaces/2026-12-08-api-conventions-trial/` (ignored), with
+    FastAPI 0.165.2, `@hey-api/openapi-ts` 0.99.0, TypeScript 6.0.3, Pinia
+    4.1.0, `@pinia/colada` 2.0.1 and Edge 158: function names became operation
+    ids and camel-case client functions, and `vue-tsc --build` exited 0; a
+    missing record, an invalid request and an unknown path were answered as
+    `application/problem+json`, and the error type reached the generated
+    functions once the description stated that media type; eight tabs shared
+    one event stream through a shared worker, one connection per browser
+    context; a record created with curl appeared in the page after a notice
+    of the change.
+  - A page with made-up data shows the layout of 07 in the same folder
+    (`web/src/Shell.vue`, `PaneDivider.vue`). Checked in Edge at 1600, 1280
+    and 900 px: the regions are where 07 places them, dragging and the arrow
+    keys resize a panel and the size is kept, side panels lie over the work
+    area in a narrow window, and the confirmation dialog opens with the focus
+    on Cancel. `vue-tsc --build` exited 0. It is discarded after the review.
+  - Not tested: reconnection of the event stream through the shared worker,
+    and what a tab that closes without notice leaves in the worker. Only
+    documents changed in the repository, so no tests were run.
+- Next bounded task: after the user approves the design of subsystem 2, plan
+  its code (the skeleton of `frontend/`, the error handlers, the event stream,
+  the generation of types, the dividers); then the design pass of subsystem 3.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

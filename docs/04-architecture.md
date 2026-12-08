@@ -182,7 +182,7 @@ The rules decided for every kind of long work ([ADR-0005](adr/0005-job-schedulin
 - **Failures of long work.** A subtask that fails records the error's code and message as the module or the backend gave them, and a progress event carries them to the browser, so that the creator sees which item failed and why ([05](05-data-model.md) `subtask`).
 - **Logs.** The backend writes its log in the data folder's `logs/`, in a few files of limited size, configured once with Python's `logging.config.dictConfig`, which the [logging HOWTO](https://docs.python.org/3.14/howto/logging.html) recommends for applications. What a module writes to standard error goes to a file of its own for each start of the module, because Python's logging does not support several processes writing one file ([logging cookbook](https://docs.python.org/3.14/howto/logging-cookbook.html)); the latest few are kept (05 section 6).
 
-How the HTTP API reports an error to the interface is set with the conventions of the API in subsystem 2 (section 8).
+The HTTP API reports an error to the interface in the format of [06 API Spec](06-api.md) section 5, and the interface shows it by the rules of [07 UI/UX Design](07-uiux.md) section 5.
 
 ## 7. Repository layout
 
@@ -206,14 +206,14 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 **Left to subsystems.** Each is listed with its subsystem, order and the records it rests on in [13 Roadmap & Milestones](13-roadmap.md):
 
 - Whether the backend calls the database from worker threads or through SQLAlchemy's asynchronous extension (ADR-0006).
-- How the interface obtains the backend's types and fetches server data (ADR-0008).
 - The ordering algorithm and the memory margin of the scheduler (ADR-0017).
 - The columns of the manuscript's table, the spelling of stored readings and the Zhuyin table, the source of reading suggestions (ADR-0009, ADR-0010).
 - The inputs that enter the hash of each step (ADR-0025).
 - The list of assistant tools and the confirmation flow (ADR-0007).
 - How files move to another host (ADR-0003).
-- How the HTTP API reports an error to the interface (ADR-0008).
-- Where the creator enters a module's settings on screen ([11](11-config.md)).
+- The page that lists the modules, and how the modules found in the module folders are kept in the database and their environments built ([07](07-uiux.md) section 9).
+
+Settled with the conventions of the HTTP API and the shared layout: how the HTTP API names operations, reports an error and lets the interface follow long work ([ADR-0028](adr/0028-conventions-of-the-http-api.md), [06](06-api.md)); how the interface obtains the backend's types and fetches server data ([ADR-0029](adr/0029-types-and-server-data-in-the-interface.md)); and where the creator enters a module's settings (07 section 9).
 
 ### 8.1 The trial of one sentence
 

@@ -9,7 +9,7 @@ This document lets whoever runs the tool set, on their own computer, where it ke
 | Settings | Kept in | Set by |
 |---|---|---|
 | The backend's | Environment variables whose names begin with `NAGIFLOW_`, read once when the backend starts | Whoever starts the backend; a change takes effect at the next start |
-| A module's, on this computer, such as the folder of its engine | The database, with the module ([05](05-data-model.md) `module.settings`) | The creator, in the interface; the module declares which settings it has ([15 Module Protocol](15-module-protocol.md) section 2) |
+| A module's, on this computer, such as the folder of its engine | The database, with the module ([05](05-data-model.md) `module.settings`) | The creator, in the interface, at Settings → Modules ([07 UI/UX Design](07-uiux.md) section 9); the module declares which settings it has ([15 Module Protocol](15-module-protocol.md) section 2) |
 
 The backend reads its settings with pydantic-settings, as FastAPI's guide to [settings and environment variables](https://fastapi.tiangolo.com/advanced/settings/) shows. Keeping a deployment's settings in environment variables, apart from the code, follows [The Twelve-Factor App](https://12factor.net/config). A module's settings are kept in the database instead, because the creator enters them in the interface and they travel with the module's record ([15](15-module-protocol.md) section 2).
 

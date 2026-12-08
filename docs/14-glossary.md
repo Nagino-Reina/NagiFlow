@@ -55,13 +55,17 @@ This is the source of truth for project terminology. A proper term is defined on
 | MMD | MikuMikuDance: a 3D character animation program, and the model and motion formats associated with it. |
 | Morph target | A second shape stored for the same mesh, blended in by a weight from 0 to 1, for example an open mouth. Also called a shape key or blend shape. |
 | NVML | NVIDIA Management Library: the interface of the NVIDIA graphics driver that reports a graphics card's memory and utilisation. Read through the Python package nvidia-ml-py; see [ADR-0005](adr/0005-job-scheduling.md). |
+| OpenAPI | A standard format for describing an HTTP API: its paths, inputs and answers. FastAPI writes the description of the HTTP API in it, and the types of the interface are generated from that description; see [ADR-0029](adr/0029-types-and-server-data-in-the-interface.md). |
 | OpenCC | A library that converts Chinese text between Simplified and Traditional characters, with regional standards such as Taiwan's. |
 | OpenTimelineIO (OTIO) | An open format, maintained under the Academy Software Foundation, for exchanging the cut of a timeline between editing programs: tracks, clips, gaps, transitions and markers. The tool exports to it; see [ADR-0018](adr/0018-timeline-format-preview-and-output.md). |
 | Pinia | The state management library maintained by the Vue core team. |
+| Pinia Colada | A library built on Pinia that fetches data from a server, caches it and refreshes it. The interface reads and changes server data through it; see [ADR-0029](adr/0029-types-and-server-data-in-the-interface.md). |
+| Problem details | The JSON format for reporting an error of an HTTP API that RFC 9457 defines, sent as `application/problem+json`. The HTTP API reports errors in it; see [06 API Spec](06-api.md) section 5. |
 | psutil | A Python library that reports CPU, memory and storage usage of the host. |
 | RVC | Retrieval-based Voice Conversion: an open-source voice conversion program in which a voice is trained before use. |
 | Ruby | A small annotation placed beside a character to give its reading, such as Zhuyin beside a Chinese character or furigana beside a kanji. |
 | Server-Sent Events | A web standard in which a server pushes a stream of events to the browser over one HTTP connection. Used to push task progress. |
+| Shared worker | A script of a web page that runs once for all the tabs of a browser that open the same site, and that every tab can exchange messages with. The interface holds its one connection to the event stream in it; see [ADR-0028](adr/0028-conventions-of-the-http-api.md). |
 | SHA-256 | A standard hash function that turns a file's content into a 256-bit value; a changed file gives a different value. Recorded for every asset file. |
 | sherpa-onnx | A library that runs speech models in the ONNX format, among them models for speaker diarization. |
 | Skeletal animation | Animating a character by moving a hierarchy of bones to which its artwork or mesh is attached. |

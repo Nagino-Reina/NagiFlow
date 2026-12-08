@@ -51,4 +51,5 @@ We chose the first option under each heading, because the modules are Python pro
 - Follow-ups:
   - How releases are built and published is written in the operations document when there is something to release.
   - The exact Python version is recorded when the first-stage libraries are chosen. Recorded on 2026-12-04 in [ADR-0024](0024-python-version-of-the-backend.md): Python 3.14.
+  - The paths, names and error format of the HTTP API the server offers were set on 2026-12-08 in [ADR-0028](0028-conventions-of-the-http-api.md).
   - Confidence is moderate to high. The decision is revisited if, in implementation, job objects fail to end an engine's descendant processes reliably and that prevents engines from taking turns on the graphics card (FR-7.2); C# on .NET is then compared again.
