@@ -66,3 +66,5 @@ The status of a record is stated in the record itself.
 | 0025 | [The Structure Shared by the Production Flows and How It Is Stored](0025-shared-structure-of-the-flows.md) |
 | 0026 | [Choosing the Module That Runs a Step](0026-choosing-the-module-for-a-step.md) |
 | 0027 | [Assets Held as Folders](0027-assets-held-as-folders.md) |
+| 0028 | [Conventions of the HTTP API](0028-conventions-of-the-http-api.md) |
+| 0029 | [Types and Server Data in the Interface](0029-types-and-server-data-in-the-interface.md) |
