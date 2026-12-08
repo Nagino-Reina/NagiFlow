@@ -11,7 +11,7 @@ from fastapi.routing import APIRoute
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from nagiflow.api import about, events
+from nagiflow.api import about, actions, characters, events, groups, projects
 from nagiflow.api.events import EventSender
 from nagiflow.api.problems import DEFAULT_RESPONSE, install_problems
 from nagiflow.store.startup import open_store
@@ -71,7 +71,15 @@ def create_app(
     )
     install_problems(app)
 
-    for router in (about.router, events.router, *more_routers):
+    for router in (
+        about.router,
+        events.router,
+        projects.router,
+        characters.router,
+        groups.router,
+        actions.router,
+        *more_routers,
+    ):
         app.include_router(router)
 
     # Registered after every operation, so that it answers only what none

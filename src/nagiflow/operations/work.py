@@ -51,12 +51,13 @@ class Change:
         project_id: UUID | None = None,
         changes: list[dict[str, Any]] | None = None,
         applies_to: int | None = None,
+        summary: dict[str, Any] | None = None,
     ) -> Action:
         action = Action(
             project_id=project_id,
             operation=self.operation,
             origin=self.origin,
-            summary=summarise(resource, records),
+            summary=summary or summarise(resource, records),
             changes=changes,
             applies_to=applies_to,
         )

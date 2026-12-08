@@ -2,7 +2,7 @@
 
 import logging
 import sqlite3
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from nagiflow.store.database import DATABASE_FILE, Database
@@ -23,6 +23,7 @@ def sqlite_is_supported(version: tuple[int, int, int]) -> bool:
 class Store:
     data_folder: Path
     database: Database
+    warnings: list[str] = field(default_factory=list)
 
     @property
     def assets(self) -> Path:

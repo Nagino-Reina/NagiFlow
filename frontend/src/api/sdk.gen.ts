@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, ServerSentEventsResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { FollowEventsData, FollowEventsErrors, FollowEventsResponses, GetAboutData, GetAboutErrors, GetAboutResponses } from './types.gen';
+import type { CreateCharacterData, CreateCharacterErrors, CreateCharacterResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, CreateProjectData, CreateProjectErrors, CreateProjectResponses, DeleteCharacterData, DeleteCharacterErrors, DeleteCharacterResponses, DeleteGroupData, DeleteGroupErrors, DeleteGroupResponses, DeleteProjectData, DeleteProjectErrors, DeleteProjectResponses, FollowEventsData, FollowEventsErrors, FollowEventsResponses, GetAboutData, GetAboutErrors, GetAboutResponses, GetCharacterData, GetCharacterErrors, GetCharacterResponses, GetProjectData, GetProjectErrors, GetProjectResponses, GetSettingsData, GetSettingsErrors, GetSettingsResponses, GetUndoStateData, GetUndoStateErrors, GetUndoStateResponses, ListActionsData, ListActionsErrors, ListActionsResponses, ListCharactersData, ListCharactersErrors, ListCharactersResponses, ListGroupsData, ListGroupsErrors, ListGroupsResponses, ListProjectsData, ListProjectsErrors, ListProjectsResponses, ListRemovedItemsData, ListRemovedItemsErrors, ListRemovedItemsResponses, RedoActionData, RedoActionErrors, RedoActionResponses, RestoreCharacterData, RestoreCharacterErrors, RestoreCharacterResponses, RestoreProjectData, RestoreProjectErrors, RestoreProjectResponses, UndoActionData, UndoActionErrors, UndoActionResponses, UpdateCharacterData, UpdateCharacterErrors, UpdateCharacterResponses, UpdateGroupData, UpdateGroupErrors, UpdateGroupResponses, UpdateProjectData, UpdateProjectErrors, UpdateProjectResponses, UpdateSettingsData, UpdateSettingsErrors, UpdateSettingsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -27,3 +27,167 @@ export const getAbout = <ThrowOnError extends boolean = true>(options?: Options<
  * Follow Events
  */
 export const followEvents = <ThrowOnError extends boolean = true>(options?: Options<FollowEventsData, ThrowOnError, unknown>): Promise<ServerSentEventsResult<FollowEventsResponses>> => (options?.client ?? client).sse.get<FollowEventsResponses, FollowEventsErrors, ThrowOnError>({ url: '/api/events', ...options });
+
+/**
+ * List Projects
+ */
+export const listProjects = <ThrowOnError extends boolean = true>(options?: Options<ListProjectsData, ThrowOnError>): RequestResult<ListProjectsResponses, ListProjectsErrors, ThrowOnError> => (options?.client ?? client).get<ListProjectsResponses, ListProjectsErrors, ThrowOnError>({ url: '/api/projects', ...options });
+
+/**
+ * Create Project
+ */
+export const createProject = <ThrowOnError extends boolean = true>(options: Options<CreateProjectData, ThrowOnError>): RequestResult<CreateProjectResponses, CreateProjectErrors, ThrowOnError> => (options.client ?? client).post<CreateProjectResponses, CreateProjectErrors, ThrowOnError>({
+    url: '/api/projects',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Project
+ */
+export const deleteProject = <ThrowOnError extends boolean = true>(options: Options<DeleteProjectData, ThrowOnError>): RequestResult<DeleteProjectResponses, DeleteProjectErrors, ThrowOnError> => (options.client ?? client).delete<DeleteProjectResponses, DeleteProjectErrors, ThrowOnError>({ url: '/api/projects/{id}', ...options });
+
+/**
+ * Get Project
+ */
+export const getProject = <ThrowOnError extends boolean = true>(options: Options<GetProjectData, ThrowOnError>): RequestResult<GetProjectResponses, GetProjectErrors, ThrowOnError> => (options.client ?? client).get<GetProjectResponses, GetProjectErrors, ThrowOnError>({ url: '/api/projects/{id}', ...options });
+
+/**
+ * Update Project
+ */
+export const updateProject = <ThrowOnError extends boolean = true>(options: Options<UpdateProjectData, ThrowOnError>): RequestResult<UpdateProjectResponses, UpdateProjectErrors, ThrowOnError> => (options.client ?? client).patch<UpdateProjectResponses, UpdateProjectErrors, ThrowOnError>({
+    url: '/api/projects/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Restore Project
+ */
+export const restoreProject = <ThrowOnError extends boolean = true>(options: Options<RestoreProjectData, ThrowOnError>): RequestResult<RestoreProjectResponses, RestoreProjectErrors, ThrowOnError> => (options.client ?? client).post<RestoreProjectResponses, RestoreProjectErrors, ThrowOnError>({ url: '/api/projects/{id}/restore', ...options });
+
+/**
+ * List Characters
+ */
+export const listCharacters = <ThrowOnError extends boolean = true>(options?: Options<ListCharactersData, ThrowOnError>): RequestResult<ListCharactersResponses, ListCharactersErrors, ThrowOnError> => (options?.client ?? client).get<ListCharactersResponses, ListCharactersErrors, ThrowOnError>({ url: '/api/characters', ...options });
+
+/**
+ * Create Character
+ */
+export const createCharacter = <ThrowOnError extends boolean = true>(options: Options<CreateCharacterData, ThrowOnError>): RequestResult<CreateCharacterResponses, CreateCharacterErrors, ThrowOnError> => (options.client ?? client).post<CreateCharacterResponses, CreateCharacterErrors, ThrowOnError>({
+    url: '/api/characters',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Character
+ */
+export const deleteCharacter = <ThrowOnError extends boolean = true>(options: Options<DeleteCharacterData, ThrowOnError>): RequestResult<DeleteCharacterResponses, DeleteCharacterErrors, ThrowOnError> => (options.client ?? client).delete<DeleteCharacterResponses, DeleteCharacterErrors, ThrowOnError>({ url: '/api/characters/{id}', ...options });
+
+/**
+ * Get Character
+ */
+export const getCharacter = <ThrowOnError extends boolean = true>(options: Options<GetCharacterData, ThrowOnError>): RequestResult<GetCharacterResponses, GetCharacterErrors, ThrowOnError> => (options.client ?? client).get<GetCharacterResponses, GetCharacterErrors, ThrowOnError>({ url: '/api/characters/{id}', ...options });
+
+/**
+ * Update Character
+ */
+export const updateCharacter = <ThrowOnError extends boolean = true>(options: Options<UpdateCharacterData, ThrowOnError>): RequestResult<UpdateCharacterResponses, UpdateCharacterErrors, ThrowOnError> => (options.client ?? client).patch<UpdateCharacterResponses, UpdateCharacterErrors, ThrowOnError>({
+    url: '/api/characters/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Restore Character
+ */
+export const restoreCharacter = <ThrowOnError extends boolean = true>(options: Options<RestoreCharacterData, ThrowOnError>): RequestResult<RestoreCharacterResponses, RestoreCharacterErrors, ThrowOnError> => (options.client ?? client).post<RestoreCharacterResponses, RestoreCharacterErrors, ThrowOnError>({ url: '/api/characters/{id}/restore', ...options });
+
+/**
+ * List Groups
+ */
+export const listGroups = <ThrowOnError extends boolean = true>(options?: Options<ListGroupsData, ThrowOnError>): RequestResult<ListGroupsResponses, ListGroupsErrors, ThrowOnError> => (options?.client ?? client).get<ListGroupsResponses, ListGroupsErrors, ThrowOnError>({ url: '/api/groups', ...options });
+
+/**
+ * Create Group
+ */
+export const createGroup = <ThrowOnError extends boolean = true>(options: Options<CreateGroupData, ThrowOnError>): RequestResult<CreateGroupResponses, CreateGroupErrors, ThrowOnError> => (options.client ?? client).post<CreateGroupResponses, CreateGroupErrors, ThrowOnError>({
+    url: '/api/groups',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Group
+ */
+export const deleteGroup = <ThrowOnError extends boolean = true>(options: Options<DeleteGroupData, ThrowOnError>): RequestResult<DeleteGroupResponses, DeleteGroupErrors, ThrowOnError> => (options.client ?? client).delete<DeleteGroupResponses, DeleteGroupErrors, ThrowOnError>({ url: '/api/groups/{id}', ...options });
+
+/**
+ * Update Group
+ */
+export const updateGroup = <ThrowOnError extends boolean = true>(options: Options<UpdateGroupData, ThrowOnError>): RequestResult<UpdateGroupResponses, UpdateGroupErrors, ThrowOnError> => (options.client ?? client).patch<UpdateGroupResponses, UpdateGroupErrors, ThrowOnError>({
+    url: '/api/groups/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Undo State
+ */
+export const getUndoState = <ThrowOnError extends boolean = true>(options?: Options<GetUndoStateData, ThrowOnError>): RequestResult<GetUndoStateResponses, GetUndoStateErrors, ThrowOnError> => (options?.client ?? client).get<GetUndoStateResponses, GetUndoStateErrors, ThrowOnError>({ url: '/api/undo-state', ...options });
+
+/**
+ * List Actions
+ */
+export const listActions = <ThrowOnError extends boolean = true>(options?: Options<ListActionsData, ThrowOnError>): RequestResult<ListActionsResponses, ListActionsErrors, ThrowOnError> => (options?.client ?? client).get<ListActionsResponses, ListActionsErrors, ThrowOnError>({ url: '/api/actions', ...options });
+
+/**
+ * Undo Action
+ */
+export const undoAction = <ThrowOnError extends boolean = true>(options: Options<UndoActionData, ThrowOnError>): RequestResult<UndoActionResponses, UndoActionErrors, ThrowOnError> => (options.client ?? client).post<UndoActionResponses, UndoActionErrors, ThrowOnError>({ url: '/api/actions/{id}/undo', ...options });
+
+/**
+ * Redo Action
+ */
+export const redoAction = <ThrowOnError extends boolean = true>(options: Options<RedoActionData, ThrowOnError>): RequestResult<RedoActionResponses, RedoActionErrors, ThrowOnError> => (options.client ?? client).post<RedoActionResponses, RedoActionErrors, ThrowOnError>({ url: '/api/actions/{id}/redo', ...options });
+
+/**
+ * List Removed Items
+ */
+export const listRemovedItems = <ThrowOnError extends boolean = true>(options?: Options<ListRemovedItemsData, ThrowOnError>): RequestResult<ListRemovedItemsResponses, ListRemovedItemsErrors, ThrowOnError> => (options?.client ?? client).get<ListRemovedItemsResponses, ListRemovedItemsErrors, ThrowOnError>({ url: '/api/removed-items', ...options });
+
+/**
+ * Get Settings
+ */
+export const getSettings = <ThrowOnError extends boolean = true>(options?: Options<GetSettingsData, ThrowOnError>): RequestResult<GetSettingsResponses, GetSettingsErrors, ThrowOnError> => (options?.client ?? client).get<GetSettingsResponses, GetSettingsErrors, ThrowOnError>({ url: '/api/settings', ...options });
+
+/**
+ * Update Settings
+ */
+export const updateSettings = <ThrowOnError extends boolean = true>(options: Options<UpdateSettingsData, ThrowOnError>): RequestResult<UpdateSettingsResponses, UpdateSettingsErrors, ThrowOnError> => (options.client ?? client).patch<UpdateSettingsResponses, UpdateSettingsErrors, ThrowOnError>({
+    url: '/api/settings',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});

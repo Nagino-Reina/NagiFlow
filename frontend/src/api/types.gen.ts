@@ -19,6 +19,118 @@ export type About = {
 };
 
 /**
+ * Action
+ */
+export type Action = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Operation
+     */
+    operation: string;
+    /**
+     * Origin
+     */
+    origin: string;
+    /**
+     * Summary
+     */
+    summary: {
+        [key: string]: unknown;
+    };
+    /**
+     * Undone
+     */
+    undone: boolean;
+    /**
+     * Can Undo
+     */
+    can_undo: boolean;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * AppliedAction
+ */
+export type AppliedAction = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Operation
+     */
+    operation: string;
+    /**
+     * Origin
+     */
+    origin: string;
+    /**
+     * Summary
+     */
+    summary: {
+        [key: string]: unknown;
+    };
+    /**
+     * Undone
+     */
+    undone: boolean;
+    /**
+     * Can Undo
+     */
+    can_undo: boolean;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Skipped
+     */
+    skipped: Array<SkippedMember>;
+};
+
+/**
+ * Character
+ */
+export type Character = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Removed At
+     */
+    removed_at: string | null;
+    /**
+     * Deletes At
+     */
+    deletes_at: string | null;
+};
+
+/**
+ * CharacterName
+ */
+export type CharacterName = {
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
  * FieldError
  */
 export type FieldError = {
@@ -33,6 +145,42 @@ export type FieldError = {
 };
 
 /**
+ * Group
+ */
+export type Group = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Project Count
+     */
+    project_count: number;
+    /**
+     * Asset Count
+     */
+    asset_count: number;
+};
+
+/**
+ * GroupName
+ */
+export type GroupName = {
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
  * ModuleFailure
  */
 export type ModuleFailure = {
@@ -44,6 +192,80 @@ export type ModuleFailure = {
      * Message
      */
     message: string;
+};
+
+/**
+ * NewProject
+ */
+export type NewProject = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Kind
+     */
+    kind?: 'audiobook';
+    /**
+     * Group Ids
+     */
+    group_ids?: Array<string>;
+};
+
+/**
+ * Page[Action]
+ */
+export type PageAction = {
+    /**
+     * Items
+     */
+    items: Array<Action>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
+};
+
+/**
+ * Page[Character]
+ */
+export type PageCharacter = {
+    /**
+     * Items
+     */
+    items: Array<Character>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
+};
+
+/**
+ * Page[Group]
+ */
+export type PageGroup = {
+    /**
+     * Items
+     */
+    items: Array<Group>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
+};
+
+/**
+ * Page[Project]
+ */
+export type PageProject = {
+    /**
+     * Items
+     */
+    items: Array<Project>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
 };
 
 /**
@@ -75,6 +297,156 @@ export type Problem = {
      */
     errors?: Array<FieldError> | null;
     module_error?: ModuleFailure | null;
+};
+
+/**
+ * Project
+ */
+export type Project = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Kind
+     */
+    kind: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Removed At
+     */
+    removed_at: string | null;
+    /**
+     * Group Ids
+     */
+    group_ids: Array<string>;
+    /**
+     * Deletes At
+     */
+    deletes_at: string | null;
+};
+
+/**
+ * ProjectUpdate
+ */
+export type ProjectUpdate = {
+    /**
+     * Name
+     */
+    name?: string;
+    /**
+     * Group Ids
+     */
+    group_ids?: Array<string>;
+};
+
+/**
+ * RemovedItem
+ */
+export type RemovedItem = {
+    /**
+     * Resource
+     */
+    resource: 'projects' | 'characters' | 'assets';
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Kind
+     */
+    kind: string | null;
+    /**
+     * Removed At
+     */
+    removed_at: string;
+    /**
+     * Deletes At
+     */
+    deletes_at: string | null;
+    /**
+     * Size
+     */
+    size: number;
+    /**
+     * Asks
+     */
+    asks: boolean;
+};
+
+/**
+ * RemovedItems
+ */
+export type RemovedItems = {
+    /**
+     * Items
+     */
+    items: Array<RemovedItem>;
+    /**
+     * Total Size
+     */
+    total_size: number;
+};
+
+/**
+ * Settings
+ */
+export type Settings = {
+    /**
+     * Removal Period Days
+     */
+    removal_period_days: number | null;
+    /**
+     * Warnings
+     */
+    warnings: Array<string>;
+};
+
+/**
+ * SettingsUpdate
+ */
+export type SettingsUpdate = {
+    /**
+     * Removal Period Days
+     */
+    removal_period_days?: number | null;
+};
+
+/**
+ * SkippedMember
+ */
+export type SkippedMember = {
+    /**
+     * Resource
+     */
+    resource: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Member
+     */
+    member: string | null;
+};
+
+/**
+ * UndoState
+ */
+export type UndoState = {
+    undo: Action | null;
+    redo: Action | null;
 };
 
 export type GetAboutData = {
@@ -124,3 +496,682 @@ export type FollowEventsResponses = {
      */
     200: unknown;
 };
+
+export type ListProjectsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Q
+         */
+        q?: string | null;
+        /**
+         * Group Id
+         */
+        group_id?: string | null;
+        /**
+         * Order By
+         */
+        order_by?: 'name' | 'name desc' | 'created_at' | 'created_at desc';
+    };
+    url: '/api/projects';
+};
+
+export type ListProjectsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListProjectsError = ListProjectsErrors[keyof ListProjectsErrors];
+
+export type ListProjectsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageProject;
+};
+
+export type ListProjectsResponse = ListProjectsResponses[keyof ListProjectsResponses];
+
+export type CreateProjectData = {
+    body: NewProject;
+    path?: never;
+    query?: never;
+    url: '/api/projects';
+};
+
+export type CreateProjectErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type CreateProjectError = CreateProjectErrors[keyof CreateProjectErrors];
+
+export type CreateProjectResponses = {
+    /**
+     * Successful Response
+     */
+    201: Project;
+};
+
+export type CreateProjectResponse = CreateProjectResponses[keyof CreateProjectResponses];
+
+export type DeleteProjectData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/projects/{id}';
+};
+
+export type DeleteProjectErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type DeleteProjectError = DeleteProjectErrors[keyof DeleteProjectErrors];
+
+export type DeleteProjectResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteProjectResponse = DeleteProjectResponses[keyof DeleteProjectResponses];
+
+export type GetProjectData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/projects/{id}';
+};
+
+export type GetProjectErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type GetProjectError = GetProjectErrors[keyof GetProjectErrors];
+
+export type GetProjectResponses = {
+    /**
+     * Successful Response
+     */
+    200: Project;
+};
+
+export type GetProjectResponse = GetProjectResponses[keyof GetProjectResponses];
+
+export type UpdateProjectData = {
+    body: ProjectUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/projects/{id}';
+};
+
+export type UpdateProjectErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type UpdateProjectError = UpdateProjectErrors[keyof UpdateProjectErrors];
+
+export type UpdateProjectResponses = {
+    /**
+     * Successful Response
+     */
+    200: Project;
+};
+
+export type UpdateProjectResponse = UpdateProjectResponses[keyof UpdateProjectResponses];
+
+export type RestoreProjectData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/projects/{id}/restore';
+};
+
+export type RestoreProjectErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type RestoreProjectError = RestoreProjectErrors[keyof RestoreProjectErrors];
+
+export type RestoreProjectResponses = {
+    /**
+     * Successful Response
+     */
+    200: Project;
+};
+
+export type RestoreProjectResponse = RestoreProjectResponses[keyof RestoreProjectResponses];
+
+export type ListCharactersData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Q
+         */
+        q?: string | null;
+        /**
+         * Order By
+         */
+        order_by?: 'name' | 'name desc' | 'created_at' | 'created_at desc';
+    };
+    url: '/api/characters';
+};
+
+export type ListCharactersErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListCharactersError = ListCharactersErrors[keyof ListCharactersErrors];
+
+export type ListCharactersResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageCharacter;
+};
+
+export type ListCharactersResponse = ListCharactersResponses[keyof ListCharactersResponses];
+
+export type CreateCharacterData = {
+    body: CharacterName;
+    path?: never;
+    query?: never;
+    url: '/api/characters';
+};
+
+export type CreateCharacterErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type CreateCharacterError = CreateCharacterErrors[keyof CreateCharacterErrors];
+
+export type CreateCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    201: Character;
+};
+
+export type CreateCharacterResponse = CreateCharacterResponses[keyof CreateCharacterResponses];
+
+export type DeleteCharacterData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/characters/{id}';
+};
+
+export type DeleteCharacterErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type DeleteCharacterError = DeleteCharacterErrors[keyof DeleteCharacterErrors];
+
+export type DeleteCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteCharacterResponse = DeleteCharacterResponses[keyof DeleteCharacterResponses];
+
+export type GetCharacterData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/characters/{id}';
+};
+
+export type GetCharacterErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type GetCharacterError = GetCharacterErrors[keyof GetCharacterErrors];
+
+export type GetCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: Character;
+};
+
+export type GetCharacterResponse = GetCharacterResponses[keyof GetCharacterResponses];
+
+export type UpdateCharacterData = {
+    body: CharacterName;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/characters/{id}';
+};
+
+export type UpdateCharacterErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type UpdateCharacterError = UpdateCharacterErrors[keyof UpdateCharacterErrors];
+
+export type UpdateCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: Character;
+};
+
+export type UpdateCharacterResponse = UpdateCharacterResponses[keyof UpdateCharacterResponses];
+
+export type RestoreCharacterData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/characters/{id}/restore';
+};
+
+export type RestoreCharacterErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type RestoreCharacterError = RestoreCharacterErrors[keyof RestoreCharacterErrors];
+
+export type RestoreCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: Character;
+};
+
+export type RestoreCharacterResponse = RestoreCharacterResponses[keyof RestoreCharacterResponses];
+
+export type ListGroupsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/groups';
+};
+
+export type ListGroupsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListGroupsError = ListGroupsErrors[keyof ListGroupsErrors];
+
+export type ListGroupsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageGroup;
+};
+
+export type ListGroupsResponse = ListGroupsResponses[keyof ListGroupsResponses];
+
+export type CreateGroupData = {
+    body: GroupName;
+    path?: never;
+    query?: never;
+    url: '/api/groups';
+};
+
+export type CreateGroupErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type CreateGroupError = CreateGroupErrors[keyof CreateGroupErrors];
+
+export type CreateGroupResponses = {
+    /**
+     * Successful Response
+     */
+    201: Group;
+};
+
+export type CreateGroupResponse = CreateGroupResponses[keyof CreateGroupResponses];
+
+export type DeleteGroupData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/groups/{id}';
+};
+
+export type DeleteGroupErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type DeleteGroupError = DeleteGroupErrors[keyof DeleteGroupErrors];
+
+export type DeleteGroupResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteGroupResponse = DeleteGroupResponses[keyof DeleteGroupResponses];
+
+export type UpdateGroupData = {
+    body: GroupName;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/groups/{id}';
+};
+
+export type UpdateGroupErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type UpdateGroupError = UpdateGroupErrors[keyof UpdateGroupErrors];
+
+export type UpdateGroupResponses = {
+    /**
+     * Successful Response
+     */
+    200: Group;
+};
+
+export type UpdateGroupResponse = UpdateGroupResponses[keyof UpdateGroupResponses];
+
+export type GetUndoStateData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Project Id
+         */
+        project_id?: string | null;
+    };
+    url: '/api/undo-state';
+};
+
+export type GetUndoStateErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type GetUndoStateError = GetUndoStateErrors[keyof GetUndoStateErrors];
+
+export type GetUndoStateResponses = {
+    /**
+     * Successful Response
+     */
+    200: UndoState;
+};
+
+export type GetUndoStateResponse = GetUndoStateResponses[keyof GetUndoStateResponses];
+
+export type ListActionsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Project Id
+         */
+        project_id?: string | null;
+        /**
+         * Outside Projects
+         */
+        outside_projects?: boolean;
+        /**
+         * Page Size
+         */
+        page_size?: number;
+        /**
+         * Page Token
+         */
+        page_token?: string | null;
+    };
+    url: '/api/actions';
+};
+
+export type ListActionsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListActionsError = ListActionsErrors[keyof ListActionsErrors];
+
+export type ListActionsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageAction;
+};
+
+export type ListActionsResponse = ListActionsResponses[keyof ListActionsResponses];
+
+export type UndoActionData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/actions/{id}/undo';
+};
+
+export type UndoActionErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type UndoActionError = UndoActionErrors[keyof UndoActionErrors];
+
+export type UndoActionResponses = {
+    /**
+     * Successful Response
+     */
+    200: AppliedAction;
+};
+
+export type UndoActionResponse = UndoActionResponses[keyof UndoActionResponses];
+
+export type RedoActionData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/actions/{id}/redo';
+};
+
+export type RedoActionErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type RedoActionError = RedoActionErrors[keyof RedoActionErrors];
+
+export type RedoActionResponses = {
+    /**
+     * Successful Response
+     */
+    200: AppliedAction;
+};
+
+export type RedoActionResponse = RedoActionResponses[keyof RedoActionResponses];
+
+export type ListRemovedItemsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/removed-items';
+};
+
+export type ListRemovedItemsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListRemovedItemsError = ListRemovedItemsErrors[keyof ListRemovedItemsErrors];
+
+export type ListRemovedItemsResponses = {
+    /**
+     * Successful Response
+     */
+    200: RemovedItems;
+};
+
+export type ListRemovedItemsResponse = ListRemovedItemsResponses[keyof ListRemovedItemsResponses];
+
+export type GetSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/settings';
+};
+
+export type GetSettingsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type GetSettingsError = GetSettingsErrors[keyof GetSettingsErrors];
+
+export type GetSettingsResponses = {
+    /**
+     * Successful Response
+     */
+    200: Settings;
+};
+
+export type GetSettingsResponse = GetSettingsResponses[keyof GetSettingsResponses];
+
+export type UpdateSettingsData = {
+    body: SettingsUpdate;
+    path?: never;
+    query?: never;
+    url: '/api/settings';
+};
+
+export type UpdateSettingsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type UpdateSettingsError = UpdateSettingsErrors[keyof UpdateSettingsErrors];
+
+export type UpdateSettingsResponses = {
+    /**
+     * Successful Response
+     */
+    200: Settings;
+};
+
+export type UpdateSettingsResponse = UpdateSettingsResponses[keyof UpdateSettingsResponses];
