@@ -26,7 +26,7 @@ flowchart TB
     subgraph local[Creator's computer]
         ui[Browser: Vue application] -- HTTP and Server-Sent Events --> api
         subgraph server[Backend process: FastAPI on Uvicorn]
-            api[Screen API] --> ops[Operations]
+            api[HTTP API] --> ops[Operations]
             mcp[Assistant interface] --> ops
             ops --> flow[Segments, candidates and selections]
             ops --> sched[Scheduler]
@@ -50,7 +50,7 @@ The requirements that shape the architecture most, and how it meets them:
 | Works without a network and connects outward only on request (NFR-4) | Everything the interface loads is installed with it; the assistant interface listens on the local address only ([section 6](#6-cross-cutting-concerns)) |
 | Assets marked as not to leave the machine never leave it (FR-1.3, NFR-5) | The filter sits in the operations that every entry point calls, and in the check before work is sent to another host |
 | Everything is still there after a restart (NFR-6) | All state is in the database and the data folder; outputs are never overwritten; tasks continue after a restart ([section 4](#4-scheduling-and-persistence)) |
-| An assistant can do what the creator does on screen (FR-7.3) | The screen API and the assistant interface call the same operations ([section 2.1](#21-how-an-operation-is-written)) |
+| An assistant can do what the creator does on screen (FR-7.3) | The HTTP API and the assistant interface call the same operations ([section 2.1](#21-how-an-operation-is-written)) |
 
 ## 2. Components
 
@@ -58,7 +58,7 @@ The backend is one process ([ADR-0004](adr/0004-backend-language-and-server.md))
 
 | Part | Responsibility | Basis |
 |---|---|---|
-| Web server | Serves the built interface files, the screen API, progress as Server-Sent Events, and the assistant interface, from one FastAPI application on Uvicorn in single-process mode | ADR-0004, [ADR-0005](adr/0005-job-scheduling.md) decision 6, [ADR-0007](adr/0007-assistant-interface.md) |
+| Web server | Serves the built interface files, the HTTP API, progress as Server-Sent Events, and the assistant interface, from one FastAPI application on Uvicorn in single-process mode | ADR-0004, [ADR-0005](adr/0005-job-scheduling.md) decision 6, [ADR-0007](adr/0007-assistant-interface.md) |
 | Operations | Every function of the tool as an operation with a declared nature; the confirmation, origin, protected-asset filter and undo records of [section 2.1](#21-how-an-operation-is-written) | ADR-0007, [ADR-0006](adr/0006-project-and-asset-storage.md) decision 6 |
 | Store | The database through SQLAlchemy and Alembic, the data folder, file hashes, backup | ADR-0006, [ADR-0024](adr/0024-python-version-of-the-backend.md) |
 | Segments | Segments, candidates, selections, review states and dependencies; working out which segments need redoing | [ADR-0025](adr/0025-shared-structure-of-the-flows.md) |
@@ -72,9 +72,9 @@ Engines never run inside the backend process. Speech synthesis, speech recogniti
 
 ### 2.1 How an operation is written
 
-Every function the creator or an assistant uses is an operation of the backend. The screen API and the assistant interface are two entry points to the same operations (ADR-0007 decision 1). Each subsystem adds its functions as operations that follow these rules:
+Every function the creator or an assistant uses is an operation of the backend. The HTTP API and the assistant interface are two entry points to the same operations (ADR-0007 decision 1). Each subsystem adds its functions as operations that follow these rules:
 
-1. **Declared inputs.** An operation declares its inputs, so that the screen API and the assistant interface describe them from one definition.
+1. **Declared inputs.** An operation declares its inputs, so that the HTTP API and the assistant interface describe them from one definition.
 2. **Declared nature.** An operation declares whether it only reads, makes a change, cannot be undone, or sends something off the machine. One that declares nothing is treated as the least safe case (ADR-0007 decision 2).
 3. **Confirmation.** One that cannot be undone or that sends something off the machine runs only after the creator confirms it; no argument grants the confirmation (ADR-0007 decision 3).
 4. **Origin.** The record of every action states the entry point it came through (ADR-0007 decision 5).
@@ -182,7 +182,7 @@ The rules decided for every kind of long work ([ADR-0005](adr/0005-job-schedulin
 - **Failures of long work.** A subtask that fails records the error's code and message as the module or the backend gave them, and a progress event carries them to the browser, so that the creator sees which item failed and why ([05](05-data-model.md) `subtask`).
 - **Logs.** The backend writes its log in the data folder's `logs/`, in a few files of limited size, configured once with Python's `logging.config.dictConfig`, which the [logging HOWTO](https://docs.python.org/3.14/howto/logging.html) recommends for applications. What a module writes to standard error goes to a file of its own for each start of the module, because Python's logging does not support several processes writing one file ([logging cookbook](https://docs.python.org/3.14/howto/logging-cookbook.html)); the latest few are kept (05 section 6).
 
-How the screen API reports an error to the interface is set with the conventions of the API in subsystem 2 (section 8).
+How the HTTP API reports an error to the interface is set with the conventions of the API in subsystem 2 (section 8).
 
 ## 7. Repository layout
 
@@ -212,12 +212,12 @@ The names avoid `backend/` and `web/` at the root, which hold ignored data of an
 - The inputs that enter the hash of each step (ADR-0025).
 - The list of assistant tools and the confirmation flow (ADR-0007).
 - How files move to another host (ADR-0003).
-- How the screen API reports an error to the interface (ADR-0008).
+- How the HTTP API reports an error to the interface (ADR-0008).
 - Where the creator enters a module's settings on screen ([11](11-config.md)).
 
 ### 8.1 The trial of one sentence
 
-The trial shows, before the designs of subsystems 2 to 6 rely on them, that the technologies chosen in sections 2 to 4 connect: one sentence goes through the first speech synthesis module, GPT-SoVITS ([ADR-0010](adr/0010-speech-synthesis-engines.md) decision 1), and is played in the browser. It writes nothing meant to stay. It keeps its state in memory, with no database tables and no screen API, and its server and page are discarded afterwards. The GPT-SoVITS module is kept, since it is a module as [15](15-module-protocol.md) defines one. The design was written on 2026-12-05 and narrowed to a trial the same day, when the project owner asked that each subsystem be designed, from data model to tables, before its code ([13](13-roadmap.md)).
+The trial shows, before the designs of subsystems 2 to 6 rely on them, that the technologies chosen in sections 2 to 4 connect: one sentence goes through the first speech synthesis module, GPT-SoVITS ([ADR-0010](adr/0010-speech-synthesis-engines.md) decision 1), and is played in the browser. It writes nothing meant to stay. It keeps its state in memory, with no database tables and no HTTP API, and its server and page are discarded afterwards. The GPT-SoVITS module is kept, since it is a module as [15](15-module-protocol.md) defines one. The design was written on 2026-12-05 and narrowed to a trial the same day, when the project owner asked that each subsystem be designed, from data model to tables, before its code ([13](13-roadmap.md)).
 
 | # | Part | What happens |
 |---|---|---|
@@ -231,12 +231,12 @@ The voice is the pretrained voice of GPT-SoVITS version 2, in the folder layout 
 
 What the trial uses, as input to the subsystems that decide:
 
-- **Progress.** The browser starts the work with a POST and then follows it with an `EventSource`, which reconnects by itself and sends back the identifier of the last event it received, so the server can continue from there ([WHATWG: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)). The server uses the Server-Sent Events support built into FastAPI since 0.135.0 ([FastAPI: Server-Sent Events](https://fastapi.tiangolo.com/tutorial/server-sent-events/)). A last event marks the end, after which the page closes the connection. Subsystem 2 sets how the screen API follows a task, and subsystem 4 what an event holds.
+- **Progress.** The browser starts the work with a POST and then follows it with an `EventSource`, which reconnects by itself and sends back the identifier of the last event it received, so the server can continue from there ([WHATWG: Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)). The server uses the Server-Sent Events support built into FastAPI since 0.135.0 ([FastAPI: Server-Sent Events](https://fastapi.tiangolo.com/tutorial/server-sent-events/)). A last event marks the end, after which the page closes the connection. Subsystem 2 sets how the HTTP API follows a task, and subsystem 4 what an event holds.
 - **Audio.** The file is sent with `Cache-Control: max-age=31536000, immutable` ([RFC 8246](https://www.rfc-editor.org/rfc/rfc8246.html)), which suits files that never change (ADR-0006 decision 5). The page creates or resumes its audio context in the click that starts generation, since browsers start one created without a user gesture as suspended ([MDN: Autoplay guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay)). Subsystem 6 sets the format of the audio sent for review.
 - **Module settings.** The trial gives the module the folder of its engine as the check command does, from a JSON file (15 section 14). Subsystem 2 places the screen where the creator enters them.
 - **The page.** Built with the tools of ADR-0008. TypeScript stays on the 6.0 line, because the type checker for Vue files did not yet run on TypeScript 7 ([TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)). During development Vite forwards requests to the server; FastAPI can serve the built files ([FastAPI: Frontend](https://fastapi.tiangolo.com/tutorial/frontend/)).
 - **Found while designing, for subsystem 3.** SQLAlchemy describes its asynchronous SQLite driver as "useful for testing and prototyping purposes" ([SQLAlchemy 2.1: aiosqlite](https://docs.sqlalchemy.org/en/21/dialects/sqlite.html#module-sqlalchemy.dialects.sqlite.aiosqlite)), and on 2026-12-05 the driver's package on PyPI listed no support for Python 3.14; calling SQLAlchemy from FastAPI's worker threads avoids both.
-- **Found while designing, for subsystem 2.** RFC 9457 is a candidate format for errors of the screen API; FastAPI's default is an object with `detail`.
+- **Found while designing, for subsystem 2.** RFC 9457 is a candidate format for errors of the HTTP API; FastAPI's default is an object with `detail`.
 
 The trial ran on 2026-12-05 on the development computer, in Microsoft Edge 158 with a clean profile:
 

@@ -31,11 +31,11 @@ What the sources say, as read on 2026-11-26:
 ## Decision
 We chose option 1, because it is the one interface that the assistants in use already speak and that has a place to state what an operation does, and because the backend can serve it from the process it already runs.
 
-1. **One layer of operations.** The screen's API and the assistant's tools both call the same layer of operations in the backend. That the interface offers what the screen offers follows from this structure.
+1. **One layer of operations.** The HTTP API and the assistant's tools both call the same layer of operations in the backend. That the interface offers what the screen offers follows from this structure.
 2. **Nature declared once.** Each operation declares its four natures in that layer. An operation that declares nothing is treated as the least safe case. The protocol's annotations are generated from the declaration, and the four natures are also written out in each tool's description, since two of them have no standard field.
 3. **Enforced in the backend.** An operation that cannot be undone, or that sends something off the machine, runs only after the creator confirms it: through the protocol's elicitation where the assistant supports it, otherwise on the tool's own screen. No argument of a tool grants the confirmation, and without it nothing is done.
 4. **Tools designed by task.** Tools are written by hand and grouped by task rather than converted from the HTTP API. A test checks that every operation used in the flows of [02 User Flows](../02-user-flows.md) can be carried out through them. There is no tool that runs arbitrary code.
-5. **Origin.** The record of an action takes its origin from the entry point it came through, the screen's API or the assistant interface. The name the assistant reports is kept as an unverified note.
+5. **Origin.** The record of an action takes its origin from the entry point it came through, the HTTP API or the assistant interface. The name the assistant reports is kept as an unverified note.
 6. **Protected assets.** The filter is applied in the layer of operations: for an asset marked as not to leave the machine, the interface returns the identifier and description only.
 7. **Local access.** The interface is switched off until the creator switches it on. It listens on the local address only, validates the `Origin` header and requires a token the tool generates. A setting limits it to read-only operations.
 

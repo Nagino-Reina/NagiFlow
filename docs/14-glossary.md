@@ -40,6 +40,7 @@ This is the source of truth for project terminology. A proper term is defined on
 | glTF | An open standard of the Khronos Group for 3D models: meshes, a skeleton, morph targets and animation in one file. A character is stored in it; see [ADR-0022](adr/0022-character-animation.md). |
 | Hanyu Pinyin | The romanization of Mandarin Chinese described in ISO 7098. With a tone number after each syllable, as in `hang2`, it is the form in which a Mandarin reading is stored; see [ADR-0010](adr/0010-speech-synthesis-engines.md). |
 | Headless browser | A browser run without a window, driven by a program, here to draw a web page frame by frame. See [ADR-0020](adr/0020-visuals-made-by-an-assistant.md). |
+| HTTP API | The requests over HTTP through which the browser interface calls the backend's operations. The assistant interface is a second entry point to the same operations; see [ADR-0007](adr/0007-assistant-interface.md). |
 | HyperFrames | An open-source tool that renders a web page into video one frame at a time with a headless browser and FFmpeg. The first module for visuals made by an AI assistant wraps it; see [ADR-0020](adr/0020-visuals-made-by-an-assistant.md). |
 | Inverse kinematics (IK) | Computing how the joints of a limb bend so that its end, such as a hand or a foot, reaches a given position. |
 | IPTC Digital Source Type | A vocabulary of the International Press Telecommunications Council that states how a piece of media came to be, with a term for media created by a generative model. |

@@ -1,6 +1,6 @@
 # Development handoff
 
-Updated: 2026-12-05. This records implementation evidence and the next task;
+Updated: 2026-12-08. This records implementation evidence and the next task;
 it does not replace target specifications or authorize new scope.
 
 ## Restart from requirements (2026-11-23)
@@ -143,7 +143,7 @@ approved.
 - 2026-11-26, sixth decision: the user accepted
   [ADR-0007](adr/0007-assistant-interface.md): the interface for AI assistants
   is a Model Context Protocol server inside the backend, reached over HTTP on
-  the local address; the screen's API and the tools call one layer of
+  the local address; the HTTP API and the tools call one layer of
   operations, where each operation declares its four natures once; operations
   that cannot be undone or send something off the machine run only after the
   creator confirms; tools are designed by task; origin is recorded from the
@@ -665,10 +665,10 @@ approved.
     rework when links between subsystems change the data model, and then
     accepted the assistant's proposal for it. 13 now has that pass (with the
     links to other subsystems and flows worked out first, and a rule for
-    changing an earlier data model); the screen API's conventions and the
+    changing an earlier data model); the HTTP API's conventions and the
     shared layout of the interface became subsystem 2, before projects and
     assets (now 3, with FR-1.11); and the run of one sentence became a
-    trial that writes no tables and no screen API, whose server and page are
+    trial that writes no tables and no HTTP API, whose server and page are
     discarded, while the GPT-SoVITS module is kept. 04 section 8.1 and the
     Follow-up of ADR-0025 were revised to match.
 - Later on 2026-12-05 the trial of one sentence ran, with the user's
@@ -693,8 +693,14 @@ approved.
   - Left to subsystem 4: settings changed while a module runs take effect
     when the module is idle and has been stopped; the manager keeps the
     running process.
-- Next bounded task: the design pass of subsystem 2, the screen API's
+- Next bounded task: the design pass of subsystem 2, the HTTP API's
   conventions and the shared layout of the interface (13).
+- 2026-12-08: at the user's request the name used for the API the browser
+  interface calls was replaced, since it was not a common term. It is the HTTP
+  API, the term ADR-0007 already used in its options; 04, 13, ADR-0007
+  decisions 1 and 5 and this handoff were reworded, and
+  [14](14-glossary.md) has an entry for it. Only documents changed, so no
+  tests were run.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
