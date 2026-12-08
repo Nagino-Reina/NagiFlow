@@ -82,6 +82,7 @@ The creator has files from outside, such as recordings and a manuscript, and wan
 - The kinds offered are text, audio and model, as stage 1 needs; image and video arrive with their stages (FR-1.10).
 - Cancel, Escape or closing the page gives the import up; uploads that were sent are deleted.
 - The new-licence dialog asks for an SPDX identifier or, when the licence has none, its name and where its text is; whether commercial use is allowed, forbidden, conditional or not known; whether attribution is required; and any other condition as text. While typing an identifier the field suggests those of the SPDX licence list.
+- A licence the creator entered is corrected in the same dialog, opened by Edit… in the list of the licence field beside that licence. A licence that a module or a download entered has no Edit….
 
 ### 2.3 Finding an asset
 

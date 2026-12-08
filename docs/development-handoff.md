@@ -831,6 +831,12 @@ approved.
     a name search and of the check at a start on a large library; which
     cloud synchronising programs register a sync root with Windows. Only
     documents changed, so no tests were run.
+  - A demo page of the screens with made-up data (`frontend/demo-f01.html`
+    and `frontend/src/demo-f01/`, not committed, deleted after the review)
+    was checked in Edge at 1600, 1280 and 900 px. Found there in the shared
+    layout of subsystem 2, not fixed: at 900 px the toggle of the collapsed
+    detail panel reaches 6 px past the right edge of the window, which gives
+    the page a horizontal scroll bar on every screen that uses the panels.
 - Next bounded task: after the user approves the design of subsystem 3, a
   plan for its code ([13](13-roadmap.md)).
 
