@@ -742,6 +742,26 @@ approved.
   - Not tested: reconnection of the event stream through the shared worker,
     and what a tab that closes without notice leaves in the worker. Only
     documents changed in the repository, so no tests were run.
+- 2026-12-08: the user confirmed that the management of modules belongs with
+  subsystem 4, and asked that confirmation be required only when a change
+  that cannot be undone is made to content that matters, since a rule covering
+  every such operation is read too strictly (clearing unused candidates, for
+  example). [ADR-0030](adr/0030-when-an-operation-asks-for-confirmation.md)
+  narrows ADR-0007 decision 3: removing is reversible and never asks; deleting
+  for good asks only for listed kinds of content, which the backend checks
+  against the records. 04 section 2.1, 06 section 2.1 and 07 sections 5 and 6
+  follow it. The user added the same day that removed content is deleted for
+  good by the tool after a period, for example 30 days; ADR-0030 decision 3
+  sets 30 days as the default, adjustable and able to be switched off, with
+  confirmation applying to deletion ahead of the period. Recording the time
+  of removal (05 has only `asset.removed`) and where the period is set are
+  left to subsystem 3. The user confirmed that the period applies to every kind of
+  content alike, and accepted the lists of content the assistant wrote. The user also ruled that the confirmation before
+  sending something off the machine is narrowed: ADR-0030 decisions 9 to 11
+  let content go only to destinations the creator has set up (another host, a
+  cloud host, the assistant interface once switched on), ask when a
+  destination is set up and not at each sending, and keep refusing protected
+  assets. Only documents changed, so no tests were run.
 - Next bounded task: after the user approves the design of subsystem 2, plan
   its code (the skeleton of `frontend/`, the error handlers, the event stream,
   the generation of types, the dividers); then the design pass of subsystem 3.

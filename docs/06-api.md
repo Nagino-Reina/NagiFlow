@@ -14,7 +14,7 @@ An operation is one thing the backend does for a caller: reading records, changi
 |---|---|
 | Form of a name | A verb followed by a noun, in snake case: `list_projects`, `create_project`, `cancel_task` |
 | Verbs of the standard operations | `list`, `get`, `create`, `update`, `delete` |
-| Other verbs | The plain verb of what happens, such as `cancel`, `archive`, `restore` |
+| Other verbs | The plain verb of what happens, such as `cancel`, `restore`, `purge` |
 | Uniqueness | A name is used once in the whole backend |
 
 One name serves every place that refers to the operation:
@@ -40,14 +40,39 @@ Every path begins with `/api` and has no version number (ADR-0028 decision 1). A
 | `get_<noun>` | `GET /api/<nouns>/{id}` | 200 with the record |
 | `create_<noun>` | `POST /api/<nouns>` | 201 with the new record |
 | `update_<noun>` | `PATCH /api/<nouns>/{id}` | 200 with the changed record |
-| `delete_<noun>` | `DELETE /api/<nouns>/{id}` | 204 with no body |
+| `delete_<noun>` | `DELETE /api/<nouns>/{id}` | 204 with no body. The record is marked as removed and can be restored (section 2.1) |
 | Any other, `<verb>_<noun>` | `POST /api/<nouns>/{id}/<verb>` | 200 with the changed record, or 204 |
 | One that starts long work | `POST`, as its kind above | 202 with the task that was created |
 
 - A resource that exists only inside another is nested one level, such as the sentences of a manuscript; a resource with an identifier of its own is addressed at the top level even when it belongs to a project, and the project is given as a query parameter of its list.
 - An operation that starts long work creates a task and answers at once ([04](04-architecture.md) section 2.1). The status 202 is the one HTTP defines for a request "accepted for processing, but the processing has not been completed" ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)). The interface follows the task through the event stream of section 6.
 - A request that arrives through the HTTP API is recorded with the origin `screen` (FR-7.3). Nothing in a request can state another origin.
-- An operation that cannot be undone or that sends something off the computer is confirmed in the interface before the request is sent ([07 UI/UX Design](07-uiux.md) section 6). How an assistant's request for such an operation waits for the creator is designed with the interface for assistants ([ADR-0007](adr/0007-assistant-interface.md) decision 3).
+
+### 2.1 Which operations ask for confirmation
+
+Removing is kept reversible so that almost nothing the creator or an assistant does can lose work, and a question is asked only where a loss cannot be made good or where content gets a new place to go ([ADR-0030](adr/0030-when-an-operation-asks-for-confirmation.md)).
+
+| Operation | What it does | Declared nature | Asks for confirmation |
+|---|---|---|---|
+| `delete_<noun>` | Marks the record as removed; its files and records stay | Makes a change | Never |
+| `restore_<noun>` | Brings a removed record back | Makes a change | Never |
+| `purge_<nouns>` | Deletes removed records and their files for good before their period ends, to free storage | Cannot be undone | Only for the content in the left column of the table below |
+| — (done by the backend, not an operation of a caller) | Deletes for good what was removed longer ago than the period: 30 days unless the creator sets another length or switches it off | — | Never; the period is the time to restore |
+| One that sends content to a destination the creator has set up: another host, a cloud host, or an assistant through its interface | — | Sends something off the machine | Never. An asset marked as not to leave the machine is refused (FR-1.3) |
+| One that adds a destination or changes where it points, or that switches the assistant interface on | — | Makes a change | Always; the question states what kinds of content will be sent there |
+
+| Asks before deleting for good ahead of the period | Does not ask |
+|---|---|
+| Content that came from outside the tool, such as imported recordings, manuscripts, images and models | A candidate that was never selected or ranked |
+| Content edited by hand in the tool | Files derived from an asset, such as waveform peaks and previews |
+| A model fine-tuned in the tool | Logs, and the environments and caches of modules |
+| A candidate that is selected or ranked, and any output written for delivery | |
+| A whole project or character | |
+
+- No operation takes the destination of what it sends from its own inputs; content goes only to destinations kept in the settings.
+- The backend checks the items an operation is about to delete against this table; nothing in a request grants the confirmation. When some of the items need it, the operation asks once and names those items.
+- A subsystem that adds a kind of content places it in this table when it is designed. An operation does not ask for a reason of its own.
+- On the screen the question is the dialog of [07 UI/UX Design](07-uiux.md) section 6, shown before the request is sent. How an assistant's request waits for the creator is designed with the interface for assistants.
 
 ## 3. Requests and answers
 
@@ -186,7 +211,7 @@ Invalidating marks every matching query as out of date and fetches again only th
 
 ## 9. Operations
 
-Each subsystem lists its operations here when it is designed: name, method and path, inputs, answer, error codes, and whether the operation makes a change, cannot be undone or sends something off the computer (ADR-0007 decision 2).
+Each subsystem lists its operations here when it is designed: name, method and path, inputs, answer, error codes, and whether the operation makes a change, cannot be undone or sends something off the computer (ADR-0007 decision 2). An operation that deletes for good also states which content of section 2.1 it can touch.
 
 | Operation | Method and path | Purpose | Added by |
 |---|---|---|---|

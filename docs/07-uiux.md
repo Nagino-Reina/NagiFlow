@@ -93,7 +93,7 @@ A message appears where the creator is looking when it matters and does not inte
 | The creator's own action failed | The reason next to the control that was used, staying until the next attempt; a field that was refused shows the reason under it | Alert; the field's own message |
 | An item of background work failed | The reason on that item, and the count of failed tasks in the status bar. No dialog and no message over the work | The item's own state |
 | The backend cannot be reached, or the event stream is down | A banner under the main menu that stays until the connection returns | Banner |
-| An operation that cannot be undone or that sends something off the computer | The dialog of section 6 | Dialog |
+| An operation that deletes content that matters for good, or that sets up a place outside the computer to send content to | The dialog of section 6 | Dialog |
 
 - The text of an error comes from its code ([06](06-api.md) section 5). The interface has a message in each of its languages for every code it can receive.
 - A region that is loading shows a progress line at its top and keeps its last content; it does not go blank.
@@ -102,12 +102,18 @@ A message appears where the creator is looking when it matters and does not inte
 
 ## 6. Confirming an operation
 
-A confirmation makes sure the creator knows what is about to be lost or sent, for the operations that cannot be undone or that send something off the computer (ADR-0007 decision 3). No other operation asks: an edit is undone instead (FR-7.8).
+A confirmation makes sure the creator knows what is about to be lost or sent, and is kept rare so that it is read. It is asked in two cases only: deleting for good, ahead of its period, content that cannot be had back, as listed in [06](06-api.md) section 2.1, and setting up a place outside the computer that content will be sent to: another host, a cloud host, or the interface for AI assistants ([ADR-0030](adr/0030-when-an-operation-asks-for-confirmation.md)). Nothing else asks:
+
+- Sending content to a place that was set up runs at once. An asset marked as not to leave the machine is refused, and the reason is shown (FR-1.3).
+- An edit is undone instead (FR-7.8).
+- Removing something is reversed by restoring it; the message that reports the removal offers the restoring and states after how many days the content is deleted for good. The view of removed content shows the date for each item.
+- The end of that period deletes without a question.
+- Deleting for good what can be made again, such as candidates that were never selected, runs at once.
 
 | Part | Rule |
 |---|---|
-| Title | The action and its object, such as “Delete the voice model 〈name〉” |
-| Body | What is lost or where it is sent, in one or two sentences |
+| Title | The action and its object, such as “Delete the voice model 〈name〉 for good” |
+| Body | What is lost, or what kinds of content will be sent to the new place, in one or two sentences. When an operation deletes several things, only those that need the confirmation are named |
 | Buttons | One named after the action, one that cancels. Cancelling has the focus when the dialog opens |
 | Closing | Escape and selecting outside the dialog cancel |
 

@@ -68,3 +68,4 @@ The status of a record is stated in the record itself.
 | 0027 | [Assets Held as Folders](0027-assets-held-as-folders.md) |
 | 0028 | [Conventions of the HTTP API](0028-conventions-of-the-http-api.md) |
 | 0029 | [Types and Server Data in the Interface](0029-types-and-server-data-in-the-interface.md) |
+| 0030 | [When an Operation Asks for Confirmation](0030-when-an-operation-asks-for-confirmation.md) |

@@ -46,5 +46,6 @@ We chose option 1, because it is the one interface that the assistants in use al
   - When the protocol gains standard fields for an operation that cannot be undone and for where data is sent, the annotations use them.
   - An assistant that can only start a server as a child process needs a small bridging program; it is added when such an assistant is to be supported.
   - The form in which an assistant produces visuals (FR-5.4) is a separate decision.
+  - Decision 3 was narrowed on 2026-12-08 by [ADR-0030](0030-when-an-operation-asks-for-confirmation.md): removing is reversible and never asks, removed content is deleted for good after a period, and deleting it for good before then asks only for listed kinds of content; content is sent off the machine only to destinations the creator has set up, setting one up is confirmed, and sending to it is not asked again. How a confirmation is given stands as written above.
   - The list of tools is designed in the architecture and API documents. The names the tools share with the HTTP API were set on 2026-12-08 in [ADR-0028](0028-conventions-of-the-http-api.md) decision 3.
   - Confidence is high for the protocol and moderate for how the two natures without a standard field are expressed. The decision is revisited if the assistants in use stop connecting to a local HTTP server.

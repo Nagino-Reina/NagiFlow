@@ -76,7 +76,7 @@ Every function the creator or an assistant uses is an operation of the backend. 
 
 1. **Declared inputs.** An operation declares its inputs, so that the HTTP API and the assistant interface describe them from one definition.
 2. **Declared nature.** An operation declares whether it only reads, makes a change, cannot be undone, or sends something off the machine. One that declares nothing is treated as the least safe case (ADR-0007 decision 2).
-3. **Confirmation.** One that cannot be undone or that sends something off the machine runs only after the creator confirms it; no argument grants the confirmation (ADR-0007 decision 3).
+3. **Confirmation.** Removing is reversible and never asks; what was removed is deleted for good after a period, 30 days by default. An operation that deletes for good, ahead of that period, content that cannot be had back runs only after the creator confirms it; the backend decides from the records which content that is, and no argument grants the confirmation. Content is sent off the machine only to a destination the creator has set up; setting one up is confirmed, and sending to it is not asked again ([ADR-0030](adr/0030-when-an-operation-asks-for-confirmation.md); ADR-0007 decision 3; [06](06-api.md) section 2.1).
 4. **Origin.** The record of every action states the entry point it came through (ADR-0007 decision 5).
 5. **Protected assets.** For an asset marked as not to leave the machine, what an operation returns to the assistant interface is its identifier and description only (ADR-0007 decision 6).
 6. **Undo.** An editing operation writes a record with what is needed to reverse it (ADR-0006 decision 6). Generation is not undone; its earlier outputs stay as candidates (FR-7.8, FR-1.4).
