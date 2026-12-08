@@ -64,8 +64,19 @@ The tests in `frontend/` run with Vitest in jsdom, as create-vue sets it up. The
 | Area | What the tests show |
 |---|---|
 | Dividers | The size after a drag or a key stays within the limits of [07 UI/UX Design](07-uiux.md) section 3; each key of 07 section 8 gives the size it should |
+| Tabs of the shared worker | A tab that answers is kept, one that leaves two questions unanswered is dropped, and a dropped tab that answers late is taken back and told that it missed events (06 section 6) |
 | Refreshing | A `changed` event invalidates the queries of its resource and no others; a reconnection invalidates all (06 section 8) |
 | Errors | An error body becomes the translated message of its code, and `title` with `detail` when the code has no message |
 | Generated files | Generating `src/api/` again from `openapi.json` gives the committed files |
 
 Run them with `npm run test:unit -- --run` in `frontend/`, with `npm run type-check` and `npm run lint`.
+
+What is checked in a browser when the shared layout or the event stream changes, with the backend serving the built interface and again through the development server:
+
+- the regions and dividers at window widths of 1600, 1280 and 900 px, the keys of the dividers, and the sizes after a reload;
+- the three appearances;
+- the banner when the backend is stopped and started again;
+- several tabs of one browser session sharing one worker and one connection;
+- the requests of the page: none to another computer, and no font file.
+
+On 2026-12-08 these passed in Edge; the 10 tests of the HTTP API took under a second and the 26 of the interface about two.

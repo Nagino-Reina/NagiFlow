@@ -765,8 +765,46 @@ approved.
 - 2026-12-08: the user approved the design of subsystem 2: 06, 07, ADR-0028,
   ADR-0029 and ADR-0030. The trial's servers and browser were closed; its
   folder under `.logs/ai-workspaces/` remains.
-- Next bounded task: plan the code of subsystem 2 (the skeleton of `frontend/`, the error handlers, the event stream,
-  the generation of types, the dividers); then the design pass of subsystem 3.
+- 2026-12-08: the code of subsystem 2 was written from an approved plan.
+  - Backend, in `src/nagiflow/`: `api/app.py` (`create_app()`), `api/problems.py`
+    (the error format and four handlers), `api/events.py` (the event stream and
+    `send_changed`), `api/about.py` (`get_about`), `api/export_openapi.py`,
+    `settings.py`, `logs.py`, `__main__.py` and the command `nagiflow`. The
+    dependency is `fastapi[standard-no-fastapi-cloud-cli]`. FastAPI's telemetry
+    exports only when `FASTAPI_OTEL_AUTO_CONFIGURE=true` and an OTLP endpoint
+    are both set in the environment (read in `fastapi/telemetry/_runtime.py` of
+    0.165.2); the application passes `auto_configure: False` as well. Requests
+    whose `Host` is not `127.0.0.1` or `localhost` are refused.
+  - Interface, in `frontend/`: created with create-vue 3.24.0; the shared
+    layout with three dividers, the status bar, the banner for a lost
+    connection, Settings → Tool and Settings → Appearance, the page for an
+    unknown address, the shared worker for the event stream, the generated
+    client in `src/api/`. The regions have no content yet and show their
+    names.
+  - Differences from the plan: vue-router 5.6.1 names Pinia Colada 1.x as an
+    optional peer, so `package.json` carries an override ([08](08-dev-setup.md)
+    section 6); create-vue installed Vitest 4.1.12, not 5; Vue I18n runs with
+    its message compiler because of Vuetify's own messages; Vuetify 4 has the
+    text styles of Material Design 3 only; `get_about` is shown at Settings →
+    Tool, not in the status bar. Found in the browser and corrected: through
+    the development server the page did not learn of a lost event stream and
+    saw a returned one up to 15 seconds late (06 section 6, 08 section 6).
+  - Checks: `uv run pytest tests/api` 10 passed; `uv run ruff check src tests`
+    and `uv run ruff format --check src tests` clean; in `frontend/`,
+    `npm run type-check` and `npm run lint` clean, `npm run test:unit -- --run`
+    26 passed, `npm run build` succeeded. `tests/modules` was not run; nothing
+    it covers changed. In Edge, with the backend serving the built interface
+    and through the development server: the items of [09](09-testing.md)
+    section 4.
+  - Not verified: a `changed` notice from a real operation reaching a screen
+    (no operation sends one yet; the parts are tested separately on each
+    side); the `progress` event and `Last-Event-ID`; a tab that closes without
+    announcing it, in a browser; Chrome; a browser without shared workers.
+  - Known: `npm audit` reports advisories in development tools only (08
+    section 6). The folder of the conventions trial under
+    `.logs/ai-workspaces/` remains.
+- Next bounded task: the design pass of subsystem 3, projects and assets
+  ([13](13-roadmap.md)).
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
