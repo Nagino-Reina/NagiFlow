@@ -95,6 +95,237 @@ export type AppliedAction = {
 };
 
 /**
+ * Asset
+ */
+export type Asset = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Kind
+     */
+    kind: 'text' | 'audio' | 'image' | 'video' | 'model' | 'other';
+    /**
+     * Held As
+     */
+    held_as: string;
+    /**
+     * Scope
+     */
+    scope: 'global' | 'project' | 'character';
+    /**
+     * Project Id
+     */
+    project_id: string | null;
+    /**
+     * Character Id
+     */
+    character_id: string | null;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description: string | null;
+    /**
+     * Extension
+     */
+    extension: string | null;
+    /**
+     * Size
+     */
+    size: number | null;
+    /**
+     * Sha256
+     */
+    sha256: string | null;
+    /**
+     * Protected
+     */
+    protected: boolean;
+    /**
+     * Removed At
+     */
+    removed_at: string | null;
+    /**
+     * Purged At
+     */
+    purged_at: string | null;
+    /**
+     * Source
+     */
+    source: string | null;
+    /**
+     * Licence Id
+     */
+    licence_id: string | null;
+    /**
+     * Digital Source Type
+     */
+    digital_source_type: string | null;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Tags
+     */
+    tags: Array<string>;
+    /**
+     * Group Ids
+     */
+    group_ids: Array<string>;
+    /**
+     * Format
+     */
+    format: string | null;
+    licence: Licence | null;
+    /**
+     * Missing
+     */
+    missing: boolean;
+    /**
+     * Deletes At
+     */
+    deletes_at: string | null;
+};
+
+/**
+ * AssetSource
+ */
+export type AssetSource = {
+    /**
+     * Role
+     */
+    role: string;
+    asset: Asset;
+    /**
+     * Purged
+     */
+    purged: boolean;
+};
+
+/**
+ * AssetUpdate
+ */
+export type AssetUpdate = {
+    /**
+     * Name
+     */
+    name?: string;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Source
+     */
+    source?: string | null;
+    /**
+     * Licence Id
+     */
+    licence_id?: string | null;
+    /**
+     * Protected
+     */
+    protected?: boolean;
+    /**
+     * Scope
+     */
+    scope?: 'global' | 'project' | 'character';
+    /**
+     * Project Id
+     */
+    project_id?: string | null;
+    /**
+     * Character Id
+     */
+    character_id?: string | null;
+    /**
+     * Tags
+     */
+    tags?: Array<string>;
+    /**
+     * Group Ids
+     */
+    group_ids?: Array<string>;
+};
+
+/**
+ * AssetUse
+ */
+export type AssetUse = {
+    project: Project | null;
+    /**
+     * As
+     */
+    as: string;
+};
+
+/**
+ * Assets
+ */
+export type Assets = {
+    /**
+     * Items
+     */
+    items: Array<Asset>;
+};
+
+/**
+ * AssetsUpdate
+ */
+export type AssetsUpdate = {
+    /**
+     * Ids
+     */
+    ids: Array<string>;
+    /**
+     * Source
+     */
+    source?: string | null;
+    /**
+     * Licence Id
+     */
+    licence_id?: string | null;
+    /**
+     * Protected
+     */
+    protected?: boolean;
+    /**
+     * Scope
+     */
+    scope?: 'global' | 'project' | 'character';
+    /**
+     * Project Id
+     */
+    project_id?: string | null;
+    /**
+     * Character Id
+     */
+    character_id?: string | null;
+    /**
+     * Add Tags
+     */
+    add_tags?: Array<string>;
+    /**
+     * Remove Tags
+     */
+    remove_tags?: Array<string>;
+    /**
+     * Add Group Ids
+     */
+    add_group_ids?: Array<string>;
+    /**
+     * Remove Group Ids
+     */
+    remove_group_ids?: Array<string>;
+};
+
+/**
  * Character
  */
 export type Character = {
@@ -145,6 +376,20 @@ export type FieldError = {
 };
 
 /**
+ * FormatFile
+ */
+export type FormatFile = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description: string;
+};
+
+/**
  * Group
  */
 export type Group = {
@@ -181,6 +426,116 @@ export type GroupName = {
 };
 
 /**
+ * Ids
+ */
+export type Ids = {
+    /**
+     * Ids
+     */
+    ids: Array<string>;
+};
+
+/**
+ * Licence
+ */
+export type Licence = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Spdx Id
+     */
+    spdx_id: string | null;
+    /**
+     * Name
+     */
+    name: string | null;
+    /**
+     * Text Location
+     */
+    text_location: string | null;
+    /**
+     * Commercial Use
+     */
+    commercial_use: 'allowed' | 'forbidden' | 'conditional' | 'unknown';
+    /**
+     * Attribution
+     */
+    attribution: 'required' | 'not_required' | 'unknown';
+    /**
+     * Other Conditions
+     */
+    other_conditions: string | null;
+    /**
+     * Entered By
+     */
+    entered_by: string;
+};
+
+/**
+ * LicenceUpdate
+ */
+export type LicenceUpdate = {
+    /**
+     * Spdx Id
+     */
+    spdx_id?: string | null;
+    /**
+     * Name
+     */
+    name?: string | null;
+    /**
+     * Text Location
+     */
+    text_location?: string | null;
+    /**
+     * Commercial Use
+     */
+    commercial_use?: 'allowed' | 'forbidden' | 'conditional' | 'unknown';
+    /**
+     * Attribution
+     */
+    attribution?: 'required' | 'not_required' | 'unknown';
+    /**
+     * Other Conditions
+     */
+    other_conditions?: string | null;
+};
+
+/**
+ * ModelFile
+ */
+export type ModelFile = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Upload Id
+     */
+    upload_id: string;
+};
+
+/**
+ * ModelFormat
+ */
+export type ModelFormat = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Function
+     */
+    function: string;
+    /**
+     * Files
+     */
+    files: Array<FormatFile>;
+};
+
+/**
  * ModuleFailure
  */
 export type ModuleFailure = {
@@ -192,6 +547,95 @@ export type ModuleFailure = {
      * Message
      */
     message: string;
+};
+
+/**
+ * NewAsset
+ */
+export type NewAsset = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Kind
+     */
+    kind: 'text' | 'audio' | 'image' | 'video' | 'model' | 'other';
+    /**
+     * Scope
+     */
+    scope: 'global' | 'project' | 'character';
+    /**
+     * Project Id
+     */
+    project_id?: string | null;
+    /**
+     * Character Id
+     */
+    character_id?: string | null;
+    upload?: UploadTaken | null;
+    /**
+     * Format
+     */
+    format?: string | null;
+    /**
+     * Files
+     */
+    files?: Array<ModelFile> | null;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Source
+     */
+    source?: string | null;
+    /**
+     * Licence Id
+     */
+    licence_id?: string | null;
+    /**
+     * Protected
+     */
+    protected?: boolean;
+    /**
+     * Tags
+     */
+    tags?: Array<string>;
+    /**
+     * Group Ids
+     */
+    group_ids?: Array<string>;
+};
+
+/**
+ * NewLicence
+ */
+export type NewLicence = {
+    /**
+     * Spdx Id
+     */
+    spdx_id?: string | null;
+    /**
+     * Name
+     */
+    name?: string | null;
+    /**
+     * Text Location
+     */
+    text_location?: string | null;
+    /**
+     * Commercial Use
+     */
+    commercial_use?: 'allowed' | 'forbidden' | 'conditional' | 'unknown';
+    /**
+     * Attribution
+     */
+    attribution?: 'required' | 'not_required' | 'unknown';
+    /**
+     * Other Conditions
+     */
+    other_conditions?: string | null;
 };
 
 /**
@@ -227,6 +671,48 @@ export type PageAction = {
 };
 
 /**
+ * Page[AssetSource]
+ */
+export type PageAssetSource = {
+    /**
+     * Items
+     */
+    items: Array<AssetSource>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
+};
+
+/**
+ * Page[AssetUse]
+ */
+export type PageAssetUse = {
+    /**
+     * Items
+     */
+    items: Array<AssetUse>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
+};
+
+/**
+ * Page[Asset]
+ */
+export type PageAsset = {
+    /**
+     * Items
+     */
+    items: Array<Asset>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
+};
+
+/**
  * Page[Character]
  */
 export type PageCharacter = {
@@ -255,6 +741,34 @@ export type PageGroup = {
 };
 
 /**
+ * Page[Licence]
+ */
+export type PageLicence = {
+    /**
+     * Items
+     */
+    items: Array<Licence>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
+};
+
+/**
+ * Page[ModelFormat]
+ */
+export type PageModelFormat = {
+    /**
+     * Items
+     */
+    items: Array<ModelFormat>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
+};
+
+/**
  * Page[Project]
  */
 export type PageProject = {
@@ -262,6 +776,20 @@ export type PageProject = {
      * Items
      */
     items: Array<Project>;
+    /**
+     * Next Page Token
+     */
+    next_page_token?: string | null;
+};
+
+/**
+ * Page[TagCount]
+ */
+export type PageTagCount = {
+    /**
+     * Items
+     */
+    items: Array<TagCount>;
     /**
      * Next Page Token
      */
@@ -345,6 +873,44 @@ export type ProjectUpdate = {
      * Group Ids
      */
     group_ids?: Array<string>;
+};
+
+/**
+ * PurgeItem
+ */
+export type PurgeItem = {
+    /**
+     * Resource
+     */
+    resource: 'projects' | 'characters' | 'assets';
+    /**
+     * Id
+     */
+    id: string;
+};
+
+/**
+ * PurgeRequest
+ */
+export type PurgeRequest = {
+    /**
+     * Items
+     */
+    items?: Array<PurgeItem>;
+    /**
+     * All
+     */
+    all?: boolean;
+};
+
+/**
+ * Purged
+ */
+export type Purged = {
+    /**
+     * Kept As Global
+     */
+    kept_as_global: Array<Asset>;
 };
 
 /**
@@ -442,11 +1008,57 @@ export type SkippedMember = {
 };
 
 /**
+ * TagCount
+ */
+export type TagCount = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Asset Count
+     */
+    asset_count: number;
+};
+
+/**
  * UndoState
  */
 export type UndoState = {
     undo: Action | null;
     redo: Action | null;
+};
+
+/**
+ * Upload
+ */
+export type Upload = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Size
+     */
+    size: number;
+    /**
+     * Sha256
+     */
+    sha256: string;
+};
+
+/**
+ * UploadTaken
+ */
+export type UploadTaken = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * File Name
+     */
+    file_name: string;
 };
 
 export type GetAboutData = {
@@ -968,6 +1580,582 @@ export type UpdateGroupResponses = {
 };
 
 export type UpdateGroupResponse = UpdateGroupResponses[keyof UpdateGroupResponses];
+
+export type CreateUploadData = {
+    body: Blob | File;
+    path?: never;
+    query?: never;
+    url: '/api/uploads';
+};
+
+export type CreateUploadErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type CreateUploadError = CreateUploadErrors[keyof CreateUploadErrors];
+
+export type CreateUploadResponses = {
+    /**
+     * Successful Response
+     */
+    201: Upload;
+};
+
+export type CreateUploadResponse = CreateUploadResponses[keyof CreateUploadResponses];
+
+export type DeleteUploadData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/uploads/{id}';
+};
+
+export type DeleteUploadErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type DeleteUploadError = DeleteUploadErrors[keyof DeleteUploadErrors];
+
+export type DeleteUploadResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteUploadResponse = DeleteUploadResponses[keyof DeleteUploadResponses];
+
+export type ListAssetsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Scope
+         */
+        scope?: 'global' | 'project' | 'character' | null;
+        /**
+         * Project Id
+         */
+        project_id?: string | null;
+        /**
+         * Character Id
+         */
+        character_id?: string | null;
+        /**
+         * Kind
+         */
+        kind?: 'text' | 'audio' | 'image' | 'video' | 'model' | 'other' | null;
+        /**
+         * Tag
+         */
+        tag?: Array<string> | null;
+        /**
+         * Group Id
+         */
+        group_id?: string | null;
+        /**
+         * Q
+         */
+        q?: string | null;
+        /**
+         * Order By
+         */
+        order_by?: 'created_at' | 'created_at desc' | 'name' | 'name desc';
+        /**
+         * Page Size
+         */
+        page_size?: number;
+        /**
+         * Page Token
+         */
+        page_token?: string | null;
+    };
+    url: '/api/assets';
+};
+
+export type ListAssetsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListAssetsError = ListAssetsErrors[keyof ListAssetsErrors];
+
+export type ListAssetsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageAsset;
+};
+
+export type ListAssetsResponse = ListAssetsResponses[keyof ListAssetsResponses];
+
+export type UpdateAssetsData = {
+    body: AssetsUpdate;
+    path?: never;
+    query?: never;
+    url: '/api/assets';
+};
+
+export type UpdateAssetsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type UpdateAssetsError = UpdateAssetsErrors[keyof UpdateAssetsErrors];
+
+export type UpdateAssetsResponses = {
+    /**
+     * Successful Response
+     */
+    200: Assets;
+};
+
+export type UpdateAssetsResponse = UpdateAssetsResponses[keyof UpdateAssetsResponses];
+
+export type CreateAssetData = {
+    body: NewAsset;
+    path?: never;
+    query?: never;
+    url: '/api/assets';
+};
+
+export type CreateAssetErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type CreateAssetError = CreateAssetErrors[keyof CreateAssetErrors];
+
+export type CreateAssetResponses = {
+    /**
+     * Successful Response
+     */
+    201: Asset;
+};
+
+export type CreateAssetResponse = CreateAssetResponses[keyof CreateAssetResponses];
+
+export type DeleteAssetsData = {
+    body: Ids;
+    path?: never;
+    query?: never;
+    url: '/api/assets/delete';
+};
+
+export type DeleteAssetsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type DeleteAssetsError = DeleteAssetsErrors[keyof DeleteAssetsErrors];
+
+export type DeleteAssetsResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteAssetsResponse = DeleteAssetsResponses[keyof DeleteAssetsResponses];
+
+export type DeleteAssetData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/assets/{id}';
+};
+
+export type DeleteAssetErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type DeleteAssetError = DeleteAssetErrors[keyof DeleteAssetErrors];
+
+export type DeleteAssetResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteAssetResponse = DeleteAssetResponses[keyof DeleteAssetResponses];
+
+export type GetAssetData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/assets/{id}';
+};
+
+export type GetAssetErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type GetAssetError = GetAssetErrors[keyof GetAssetErrors];
+
+export type GetAssetResponses = {
+    /**
+     * Successful Response
+     */
+    200: Asset;
+};
+
+export type GetAssetResponse = GetAssetResponses[keyof GetAssetResponses];
+
+export type UpdateAssetData = {
+    body: AssetUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/assets/{id}';
+};
+
+export type UpdateAssetErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type UpdateAssetError = UpdateAssetErrors[keyof UpdateAssetErrors];
+
+export type UpdateAssetResponses = {
+    /**
+     * Successful Response
+     */
+    200: Asset;
+};
+
+export type UpdateAssetResponse = UpdateAssetResponses[keyof UpdateAssetResponses];
+
+export type GetAssetContentData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: {
+        /**
+         * Download
+         */
+        download?: boolean;
+    };
+    url: '/api/assets/{id}/content';
+};
+
+export type GetAssetContentErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type GetAssetContentError = GetAssetContentErrors[keyof GetAssetContentErrors];
+
+export type GetAssetContentResponses = {
+    /**
+     * The file, or a ZIP archive of the folder
+     */
+    200: Blob | File;
+};
+
+export type GetAssetContentResponse = GetAssetContentResponses[keyof GetAssetContentResponses];
+
+export type ListAssetSourcesData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/assets/{id}/sources';
+};
+
+export type ListAssetSourcesErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListAssetSourcesError = ListAssetSourcesErrors[keyof ListAssetSourcesErrors];
+
+export type ListAssetSourcesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageAssetSource;
+};
+
+export type ListAssetSourcesResponse = ListAssetSourcesResponses[keyof ListAssetSourcesResponses];
+
+export type ListAssetUsesData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/assets/{id}/uses';
+};
+
+export type ListAssetUsesErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListAssetUsesError = ListAssetUsesErrors[keyof ListAssetUsesErrors];
+
+export type ListAssetUsesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageAssetUse;
+};
+
+export type ListAssetUsesResponse = ListAssetUsesResponses[keyof ListAssetUsesResponses];
+
+export type RestoreAssetData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/assets/{id}/restore';
+};
+
+export type RestoreAssetErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type RestoreAssetError = RestoreAssetErrors[keyof RestoreAssetErrors];
+
+export type RestoreAssetResponses = {
+    /**
+     * Successful Response
+     */
+    200: Asset;
+};
+
+export type RestoreAssetResponse = RestoreAssetResponses[keyof RestoreAssetResponses];
+
+export type ListModelFormatsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/model-formats';
+};
+
+export type ListModelFormatsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListModelFormatsError = ListModelFormatsErrors[keyof ListModelFormatsErrors];
+
+export type ListModelFormatsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageModelFormat;
+};
+
+export type ListModelFormatsResponse = ListModelFormatsResponses[keyof ListModelFormatsResponses];
+
+export type ListTagsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Q
+         */
+        q?: string | null;
+    };
+    url: '/api/tags';
+};
+
+export type ListTagsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListTagsError = ListTagsErrors[keyof ListTagsErrors];
+
+export type ListTagsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageTagCount;
+};
+
+export type ListTagsResponse = ListTagsResponses[keyof ListTagsResponses];
+
+export type ListLicencesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Q
+         */
+        q?: string | null;
+    };
+    url: '/api/licences';
+};
+
+export type ListLicencesErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type ListLicencesError = ListLicencesErrors[keyof ListLicencesErrors];
+
+export type ListLicencesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageLicence;
+};
+
+export type ListLicencesResponse = ListLicencesResponses[keyof ListLicencesResponses];
+
+export type CreateLicenceData = {
+    body: NewLicence;
+    path?: never;
+    query?: never;
+    url: '/api/licences';
+};
+
+export type CreateLicenceErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type CreateLicenceError = CreateLicenceErrors[keyof CreateLicenceErrors];
+
+export type CreateLicenceResponses = {
+    /**
+     * Successful Response
+     */
+    201: Licence;
+};
+
+export type CreateLicenceResponse = CreateLicenceResponses[keyof CreateLicenceResponses];
+
+export type UpdateLicenceData = {
+    body: LicenceUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/licences/{id}';
+};
+
+export type UpdateLicenceErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type UpdateLicenceError = UpdateLicenceErrors[keyof UpdateLicenceErrors];
+
+export type UpdateLicenceResponses = {
+    /**
+     * Successful Response
+     */
+    200: Licence;
+};
+
+export type UpdateLicenceResponse = UpdateLicenceResponses[keyof UpdateLicenceResponses];
+
+export type PurgeRemovedItemsData = {
+    body: PurgeRequest;
+    path?: never;
+    query?: never;
+    url: '/api/removed-items/purge';
+};
+
+export type PurgeRemovedItemsErrors = {
+    /**
+     * An error
+     */
+    default: Problem;
+};
+
+export type PurgeRemovedItemsError = PurgeRemovedItemsErrors[keyof PurgeRemovedItemsErrors];
+
+export type PurgeRemovedItemsResponses = {
+    /**
+     * Successful Response
+     */
+    200: Purged;
+};
+
+export type PurgeRemovedItemsResponse = PurgeRemovedItemsResponses[keyof PurgeRemovedItemsResponses];
 
 export type GetUndoStateData = {
     body?: never;

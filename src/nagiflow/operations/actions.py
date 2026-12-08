@@ -8,7 +8,7 @@ from pydantic import BaseModel
 from sqlalchemy import ColumnElement, null, select
 from sqlalchemy.orm import Session
 
-from nagiflow.operations import characters, groups, projects
+from nagiflow.operations import assets, characters, groups, licences, projects
 from nagiflow.operations.paging import (
     Page,
     decode_page_token,
@@ -42,6 +42,8 @@ EDITS: dict[str, Edits] = {
     "projects": projects.EDITS,
     "characters": characters.EDITS,
     "groups": groups.EDITS,
+    "assets": assets.EDITS,
+    "licences": licences.EDITS,
 }
 
 # What else shows a member, and has to be read again when it changes.

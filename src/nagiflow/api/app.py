@@ -8,12 +8,23 @@ from pathlib import Path
 
 from fastapi import APIRouter, FastAPI
 from fastapi.routing import APIRoute
+from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from nagiflow.api import about, actions, characters, events, groups, projects
+from nagiflow.api import (
+    about,
+    actions,
+    assets,
+    characters,
+    events,
+    groups,
+    projects,
+    uploads,
+)
 from nagiflow.api.events import EventSender
 from nagiflow.api.problems import DEFAULT_RESPONSE, install_problems
+from nagiflow.operations.housekeeping import CHECK_EVERY, clear_leftovers, run_checks
 from nagiflow.store.startup import open_store
 
 logger = logging.getLogger(__name__)
@@ -40,16 +51,33 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        app.state.event_sender.bind(asyncio.get_running_loop())
+        sender = app.state.event_sender
+        sender.bind(asyncio.get_running_loop())
+        checks = None
         if data_folder is not None:
             try:
-                app.state.store = open_store(data_folder)
+                store = open_store(data_folder)
+                clear_leftovers(store)
+                run_checks(store)
             except Exception:
                 logger.exception("The backend could not start")
                 raise
+            app.state.store = store
+
+            async def check_at_intervals() -> None:
+                while True:
+                    await asyncio.sleep(CHECK_EVERY.total_seconds())
+                    try:
+                        await run_in_threadpool(run_checks, store, sender)
+                    except Exception:
+                        logger.exception("The check of removed content failed")
+
+            checks = asyncio.create_task(check_at_intervals())
         try:
             yield
         finally:
+            if checks is not None:
+                checks.cancel()
             if app.state.store is not None:
                 app.state.store.close()
                 app.state.store = None
@@ -77,6 +105,8 @@ def create_app(
         projects.router,
         characters.router,
         groups.router,
+        uploads.router,
+        assets.router,
         actions.router,
         *more_routers,
     ):

@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, ServerSentEventsResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateCharacterData, CreateCharacterErrors, CreateCharacterResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, CreateProjectData, CreateProjectErrors, CreateProjectResponses, DeleteCharacterData, DeleteCharacterErrors, DeleteCharacterResponses, DeleteGroupData, DeleteGroupErrors, DeleteGroupResponses, DeleteProjectData, DeleteProjectErrors, DeleteProjectResponses, FollowEventsData, FollowEventsErrors, FollowEventsResponses, GetAboutData, GetAboutErrors, GetAboutResponses, GetCharacterData, GetCharacterErrors, GetCharacterResponses, GetProjectData, GetProjectErrors, GetProjectResponses, GetSettingsData, GetSettingsErrors, GetSettingsResponses, GetUndoStateData, GetUndoStateErrors, GetUndoStateResponses, ListActionsData, ListActionsErrors, ListActionsResponses, ListCharactersData, ListCharactersErrors, ListCharactersResponses, ListGroupsData, ListGroupsErrors, ListGroupsResponses, ListProjectsData, ListProjectsErrors, ListProjectsResponses, ListRemovedItemsData, ListRemovedItemsErrors, ListRemovedItemsResponses, RedoActionData, RedoActionErrors, RedoActionResponses, RestoreCharacterData, RestoreCharacterErrors, RestoreCharacterResponses, RestoreProjectData, RestoreProjectErrors, RestoreProjectResponses, UndoActionData, UndoActionErrors, UndoActionResponses, UpdateCharacterData, UpdateCharacterErrors, UpdateCharacterResponses, UpdateGroupData, UpdateGroupErrors, UpdateGroupResponses, UpdateProjectData, UpdateProjectErrors, UpdateProjectResponses, UpdateSettingsData, UpdateSettingsErrors, UpdateSettingsResponses } from './types.gen';
+import type { CreateAssetData, CreateAssetErrors, CreateAssetResponses, CreateCharacterData, CreateCharacterErrors, CreateCharacterResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, CreateLicenceData, CreateLicenceErrors, CreateLicenceResponses, CreateProjectData, CreateProjectErrors, CreateProjectResponses, CreateUploadData, CreateUploadErrors, CreateUploadResponses, DeleteAssetData, DeleteAssetErrors, DeleteAssetResponses, DeleteAssetsData, DeleteAssetsErrors, DeleteAssetsResponses, DeleteCharacterData, DeleteCharacterErrors, DeleteCharacterResponses, DeleteGroupData, DeleteGroupErrors, DeleteGroupResponses, DeleteProjectData, DeleteProjectErrors, DeleteProjectResponses, DeleteUploadData, DeleteUploadErrors, DeleteUploadResponses, FollowEventsData, FollowEventsErrors, FollowEventsResponses, GetAboutData, GetAboutErrors, GetAboutResponses, GetAssetContentData, GetAssetContentErrors, GetAssetContentResponses, GetAssetData, GetAssetErrors, GetAssetResponses, GetCharacterData, GetCharacterErrors, GetCharacterResponses, GetProjectData, GetProjectErrors, GetProjectResponses, GetSettingsData, GetSettingsErrors, GetSettingsResponses, GetUndoStateData, GetUndoStateErrors, GetUndoStateResponses, ListActionsData, ListActionsErrors, ListActionsResponses, ListAssetsData, ListAssetsErrors, ListAssetSourcesData, ListAssetSourcesErrors, ListAssetSourcesResponses, ListAssetsResponses, ListAssetUsesData, ListAssetUsesErrors, ListAssetUsesResponses, ListCharactersData, ListCharactersErrors, ListCharactersResponses, ListGroupsData, ListGroupsErrors, ListGroupsResponses, ListLicencesData, ListLicencesErrors, ListLicencesResponses, ListModelFormatsData, ListModelFormatsErrors, ListModelFormatsResponses, ListProjectsData, ListProjectsErrors, ListProjectsResponses, ListRemovedItemsData, ListRemovedItemsErrors, ListRemovedItemsResponses, ListTagsData, ListTagsErrors, ListTagsResponses, PurgeRemovedItemsData, PurgeRemovedItemsErrors, PurgeRemovedItemsResponses, RedoActionData, RedoActionErrors, RedoActionResponses, RestoreAssetData, RestoreAssetErrors, RestoreAssetResponses, RestoreCharacterData, RestoreCharacterErrors, RestoreCharacterResponses, RestoreProjectData, RestoreProjectErrors, RestoreProjectResponses, UndoActionData, UndoActionErrors, UndoActionResponses, UpdateAssetData, UpdateAssetErrors, UpdateAssetResponses, UpdateAssetsData, UpdateAssetsErrors, UpdateAssetsResponses, UpdateCharacterData, UpdateCharacterErrors, UpdateCharacterResponses, UpdateGroupData, UpdateGroupErrors, UpdateGroupResponses, UpdateLicenceData, UpdateLicenceErrors, UpdateLicenceResponses, UpdateProjectData, UpdateProjectErrors, UpdateProjectResponses, UpdateSettingsData, UpdateSettingsErrors, UpdateSettingsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -143,6 +143,158 @@ export const deleteGroup = <ThrowOnError extends boolean = true>(options: Option
  */
 export const updateGroup = <ThrowOnError extends boolean = true>(options: Options<UpdateGroupData, ThrowOnError>): RequestResult<UpdateGroupResponses, UpdateGroupErrors, ThrowOnError> => (options.client ?? client).patch<UpdateGroupResponses, UpdateGroupErrors, ThrowOnError>({
     url: '/api/groups/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create Upload
+ */
+export const createUpload = <ThrowOnError extends boolean = true>(options: Options<CreateUploadData, ThrowOnError>): RequestResult<CreateUploadResponses, CreateUploadErrors, ThrowOnError> => (options.client ?? client).post<CreateUploadResponses, CreateUploadErrors, ThrowOnError>({
+    bodySerializer: null,
+    url: '/api/uploads',
+    ...options,
+    headers: {
+        'Content-Type': 'application/octet-stream',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Upload
+ */
+export const deleteUpload = <ThrowOnError extends boolean = true>(options: Options<DeleteUploadData, ThrowOnError>): RequestResult<DeleteUploadResponses, DeleteUploadErrors, ThrowOnError> => (options.client ?? client).delete<DeleteUploadResponses, DeleteUploadErrors, ThrowOnError>({ url: '/api/uploads/{id}', ...options });
+
+/**
+ * List Assets
+ */
+export const listAssets = <ThrowOnError extends boolean = true>(options?: Options<ListAssetsData, ThrowOnError>): RequestResult<ListAssetsResponses, ListAssetsErrors, ThrowOnError> => (options?.client ?? client).get<ListAssetsResponses, ListAssetsErrors, ThrowOnError>({ url: '/api/assets', ...options });
+
+/**
+ * Update Assets
+ */
+export const updateAssets = <ThrowOnError extends boolean = true>(options: Options<UpdateAssetsData, ThrowOnError>): RequestResult<UpdateAssetsResponses, UpdateAssetsErrors, ThrowOnError> => (options.client ?? client).patch<UpdateAssetsResponses, UpdateAssetsErrors, ThrowOnError>({
+    url: '/api/assets',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create Asset
+ */
+export const createAsset = <ThrowOnError extends boolean = true>(options: Options<CreateAssetData, ThrowOnError>): RequestResult<CreateAssetResponses, CreateAssetErrors, ThrowOnError> => (options.client ?? client).post<CreateAssetResponses, CreateAssetErrors, ThrowOnError>({
+    url: '/api/assets',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Assets
+ */
+export const deleteAssets = <ThrowOnError extends boolean = true>(options: Options<DeleteAssetsData, ThrowOnError>): RequestResult<DeleteAssetsResponses, DeleteAssetsErrors, ThrowOnError> => (options.client ?? client).post<DeleteAssetsResponses, DeleteAssetsErrors, ThrowOnError>({
+    url: '/api/assets/delete',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Asset
+ */
+export const deleteAsset = <ThrowOnError extends boolean = true>(options: Options<DeleteAssetData, ThrowOnError>): RequestResult<DeleteAssetResponses, DeleteAssetErrors, ThrowOnError> => (options.client ?? client).delete<DeleteAssetResponses, DeleteAssetErrors, ThrowOnError>({ url: '/api/assets/{id}', ...options });
+
+/**
+ * Get Asset
+ */
+export const getAsset = <ThrowOnError extends boolean = true>(options: Options<GetAssetData, ThrowOnError>): RequestResult<GetAssetResponses, GetAssetErrors, ThrowOnError> => (options.client ?? client).get<GetAssetResponses, GetAssetErrors, ThrowOnError>({ url: '/api/assets/{id}', ...options });
+
+/**
+ * Update Asset
+ */
+export const updateAsset = <ThrowOnError extends boolean = true>(options: Options<UpdateAssetData, ThrowOnError>): RequestResult<UpdateAssetResponses, UpdateAssetErrors, ThrowOnError> => (options.client ?? client).patch<UpdateAssetResponses, UpdateAssetErrors, ThrowOnError>({
+    url: '/api/assets/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Asset Content
+ */
+export const getAssetContent = <ThrowOnError extends boolean = true>(options: Options<GetAssetContentData, ThrowOnError>): RequestResult<GetAssetContentResponses, GetAssetContentErrors, ThrowOnError> => (options.client ?? client).get<GetAssetContentResponses, GetAssetContentErrors, ThrowOnError>({ url: '/api/assets/{id}/content', ...options });
+
+/**
+ * List Asset Sources
+ */
+export const listAssetSources = <ThrowOnError extends boolean = true>(options: Options<ListAssetSourcesData, ThrowOnError>): RequestResult<ListAssetSourcesResponses, ListAssetSourcesErrors, ThrowOnError> => (options.client ?? client).get<ListAssetSourcesResponses, ListAssetSourcesErrors, ThrowOnError>({ url: '/api/assets/{id}/sources', ...options });
+
+/**
+ * List Asset Uses
+ */
+export const listAssetUses = <ThrowOnError extends boolean = true>(options: Options<ListAssetUsesData, ThrowOnError>): RequestResult<ListAssetUsesResponses, ListAssetUsesErrors, ThrowOnError> => (options.client ?? client).get<ListAssetUsesResponses, ListAssetUsesErrors, ThrowOnError>({ url: '/api/assets/{id}/uses', ...options });
+
+/**
+ * Restore Asset
+ */
+export const restoreAsset = <ThrowOnError extends boolean = true>(options: Options<RestoreAssetData, ThrowOnError>): RequestResult<RestoreAssetResponses, RestoreAssetErrors, ThrowOnError> => (options.client ?? client).post<RestoreAssetResponses, RestoreAssetErrors, ThrowOnError>({ url: '/api/assets/{id}/restore', ...options });
+
+/**
+ * List Model Formats
+ */
+export const listModelFormats = <ThrowOnError extends boolean = true>(options?: Options<ListModelFormatsData, ThrowOnError>): RequestResult<ListModelFormatsResponses, ListModelFormatsErrors, ThrowOnError> => (options?.client ?? client).get<ListModelFormatsResponses, ListModelFormatsErrors, ThrowOnError>({ url: '/api/model-formats', ...options });
+
+/**
+ * List Tags
+ */
+export const listTags = <ThrowOnError extends boolean = true>(options?: Options<ListTagsData, ThrowOnError>): RequestResult<ListTagsResponses, ListTagsErrors, ThrowOnError> => (options?.client ?? client).get<ListTagsResponses, ListTagsErrors, ThrowOnError>({ url: '/api/tags', ...options });
+
+/**
+ * List Licences
+ */
+export const listLicences = <ThrowOnError extends boolean = true>(options?: Options<ListLicencesData, ThrowOnError>): RequestResult<ListLicencesResponses, ListLicencesErrors, ThrowOnError> => (options?.client ?? client).get<ListLicencesResponses, ListLicencesErrors, ThrowOnError>({ url: '/api/licences', ...options });
+
+/**
+ * Create Licence
+ */
+export const createLicence = <ThrowOnError extends boolean = true>(options: Options<CreateLicenceData, ThrowOnError>): RequestResult<CreateLicenceResponses, CreateLicenceErrors, ThrowOnError> => (options.client ?? client).post<CreateLicenceResponses, CreateLicenceErrors, ThrowOnError>({
+    url: '/api/licences',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Update Licence
+ */
+export const updateLicence = <ThrowOnError extends boolean = true>(options: Options<UpdateLicenceData, ThrowOnError>): RequestResult<UpdateLicenceResponses, UpdateLicenceErrors, ThrowOnError> => (options.client ?? client).patch<UpdateLicenceResponses, UpdateLicenceErrors, ThrowOnError>({
+    url: '/api/licences/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Purge Removed Items
+ */
+export const purgeRemovedItems = <ThrowOnError extends boolean = true>(options: Options<PurgeRemovedItemsData, ThrowOnError>): RequestResult<PurgeRemovedItemsResponses, PurgeRemovedItemsErrors, ThrowOnError> => (options.client ?? client).post<PurgeRemovedItemsResponses, PurgeRemovedItemsErrors, ThrowOnError>({
+    url: '/api/removed-items/purge',
     ...options,
     headers: {
         'Content-Type': 'application/json',
