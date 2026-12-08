@@ -189,6 +189,7 @@ The HTTP API reports an error to the interface in the format of [06 API Spec](06
 | Folder | Holds | Basis |
 |---|---|---|
 | `src/nagiflow/` | The backend Python package, with the built interface files placed inside it when the package is assembled | ADR-0004 decision 4; the `src` layout that `uv init --package` creates |
+| `src/nagiflow/interface/` | The built interface files, written by the build of `frontend/` and not committed. The backend serves them when the folder exists | ADR-0004 decision 4 |
 | `frontend/` | The Vue application's sources | ADR-0008 |
 | `modules/` | One folder per module, each stating its licence and how its environment is built | ADR-0003 decisions 1 and 4 |
 | `tests/` | Tests of the backend, with a module made for them | [09 Test Strategy](09-testing.md) |

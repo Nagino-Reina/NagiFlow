@@ -23,4 +23,14 @@ The backend reads its settings with pydantic-settings, as FastAPI's guide to [se
 
 The default data folder is the one the library platformdirs gives for an application's data on Windows, without the level for a publisher that it adds by default ([platformdirs](https://github.com/tox-dev/platformdirs)).
 
-The address the backend listens on is not a setting: it is `127.0.0.1`, so that the tool cannot be reached from another computer by mistake (NFR-4, NFR-8; [ADR-0007](adr/0007-assistant-interface.md)).
+The address the backend listens on is not a setting: it is `127.0.0.1`, so that the tool cannot be reached from another computer by mistake (NFR-4, NFR-8; [ADR-0007](adr/0007-assistant-interface.md)). The backend also refuses a request whose `Host` header names anything but `127.0.0.1` or `localhost`, so that a web page of another site cannot reach it through a domain name that resolves to this computer.
+
+## 3. Fixed values
+
+These values are part of the code and are listed here so that they are found in one place. Each is provisional: nothing was measured to choose it, and it changes when use shows it does not fit.
+
+| Value | Set to | Used by |
+|---|---|---|
+| Size of one log file of the backend | 5 MiB | [04](04-architecture.md) section 6 |
+| Log files of the backend kept beside the one being written | 3 | 04 section 6 |
+| How often the shared worker asks each tab whether it is still there | Every 30 seconds; a tab that misses two questions in a row is dropped | [06 API Spec](06-api.md) section 6 |

@@ -2,7 +2,7 @@
 
 > Doc ID: NF-09
 
-This document states what the backend's tests have to show and how they are run, so that a change is committed with evidence that it works, including when something fails. The working rules of `AGENT.md` apply: focused tests for the changed behaviour; failure paths for persistence, idempotency, timing and recovery; isolated temporary workspaces and synthetic media; real models only when a task requires them.
+This document states what the tests of the backend and of the interface have to show and how they are run, so that a change is committed with evidence that it works, including when something fails. The working rules of `AGENT.md` apply: focused tests for the changed behaviour; failure paths for persistence, idempotency, timing and recovery; isolated temporary workspaces and synthetic media; real models only when a task requires them.
 
 ## 1. Tools and settings
 
@@ -43,3 +43,29 @@ On 2026-12-04 the 43 tests took about 15 seconds on the development computer and
 A real engine is not part of the tests. On 2026-12-05 the check command passed the module in `modules/gpt-sovits/` with GPT-SoVITS on the development computer's graphics card, from `load` through a run and a cancellation.
 
 Not covered: Python 3.9 for the module side, an environment built by Python's own `venv`, a module of kind `interpreter`, an engine with job objects of its own, Ctrl+C in a console, several modules running at once, and another host.
+
+## 3. HTTP API
+
+The tests in `tests/api/` call the application through Starlette's `TestClient`, without a server process, with a temporary folder as the data folder. Operations made only for a test are added to the application inside the test; none is part of the product.
+
+| Area | What the tests show |
+|---|---|
+| Errors | An unknown path under `/api`, a request that fails validation, an error an operation raises and an exception nothing handled are each answered in the format and media type of [06 API Spec](06-api.md) section 5; the text of an unhandled exception does not reach the answer |
+| Event stream | A `changed` notice sent by an operation reaches an open connection in the form of 06 section 6; after a connection ends, the sender no longer holds it |
+| Description | The description the application writes equals `frontend/openapi.json`, so that an operation changed without generating the types again fails (06 section 7); every operation's `operationId` is its function's name |
+| `Host` header | A request naming another host is refused ([11 Configuration](11-config.md) section 2) |
+
+Not covered by these tests: the `progress` event and resuming with `Last-Event-ID`, which need the table of progress events; and the serving of the built interface, which is checked in a browser.
+
+## 4. Interface
+
+The tests in `frontend/` run with Vitest in jsdom, as create-vue sets it up. They cover logic that is wrong without any sign on the screen; how a screen looks and behaves is checked in a browser, because Vuetify's guide recommends a real browser for tests of its components.
+
+| Area | What the tests show |
+|---|---|
+| Dividers | The size after a drag or a key stays within the limits of [07 UI/UX Design](07-uiux.md) section 3; each key of 07 section 8 gives the size it should |
+| Refreshing | A `changed` event invalidates the queries of its resource and no others; a reconnection invalidates all (06 section 8) |
+| Errors | An error body becomes the translated message of its code, and `title` with `detail` when the code has no message |
+| Generated files | Generating `src/api/` again from `openapi.json` gives the committed files |
+
+Run them with `npm run test:unit -- --run` in `frontend/`, with `npm run type-check` and `npm run lint`.

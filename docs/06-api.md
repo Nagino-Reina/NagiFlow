@@ -149,7 +149,8 @@ An answer to a request for a project that does not exist:
 - A subsystem adds a code when the interface has to tell the case apart from others; each code is listed with its operation in section 9.
 - The interface shows the translated message for `code`. When it has none it shows `title` and `detail`.
 - The failure of an item of long work is not an HTTP error: the request that started the work was answered with 202. The item's error is recorded on its subtask and reaches the interface as a progress event ([04](04-architecture.md) section 6).
-- Three handlers in the backend produce every error: one for the errors the operations raise, one for the errors of the server framework such as an unknown path, and one for requests that fail validation.
+- Four handlers in the backend produce every error: one for the errors the operations raise, one for the errors of the server framework such as an unknown path, one for requests that fail validation, and one for any exception that nothing else handled, which is logged and answered as `internal_error` without its text.
+- A path under `/api` that matches no operation is answered with 404 in this format. Every other path is answered with the interface's page, because the interface routes its own addresses ([07](07-uiux.md) section 1).
 
 ## 6. The event stream
 
@@ -177,6 +178,8 @@ The stream lets every open page show progress and changes it did not cause, with
 
 **Shared by tabs.** A shared worker holds the connection and passes each event to every tab of the browser (ADR-0028 decision 6). It also tells the tabs when the connection is lost and when it returns, which the interface shows ([07](07-uiux.md) section 5). A private window has a worker and a connection of its own. Where the browser offers no shared worker, a tab holds a connection itself.
 
+The worker has to find out by itself that a tab is gone, because a message port gives no event when its other side closes: the `close` event was removed from the HTML specification on 2026-10-02 ([whatwg/html pull request 13016](https://github.com/whatwg/html/pull/13016)). A tab tells the worker when its page is hidden for good (`pagehide`), and the worker asks every tab at intervals whether it is still there and drops one that does not answer. The interval is given in [11 Configuration](11-config.md) section 3.
+
 ## 7. Types of the interface
 
 The interface's types and the functions that call the HTTP API are generated from the backend's OpenAPI description, so that a call with the wrong inputs fails the type check (ADR-0029 decisions 1 to 3).
@@ -189,6 +192,7 @@ The interface's types and the functions that call the HTTP API are generated fro
 
 - Both steps are run whenever an operation is added or its inputs or answer change. A test generates them again and fails when the result differs from the committed files ([09 Test Strategy](09-testing.md)).
 - The description states the error body of section 5 as the `default` answer of every operation under `application/problem+json`, so that the generated functions carry its type. FastAPI files a declared model under `application/json`, so the backend corrects this in the one place where it builds the description. With a `default` answer declared, FastAPI leaves its own description of a validation error out.
+- The generated functions are set to throw the error body when a request fails (`throwOnError`), because Pinia Colada takes a query or mutation as failed when its function throws (section 8). Left at the generator's default, a function returns the error beside the data and nothing would be shown as failed.
 - Generated files are not edited by hand.
 
 ## 8. Reading and changing data in the interface
@@ -216,3 +220,4 @@ Each subsystem lists its operations here when it is designed: name, method and p
 | Operation | Method and path | Purpose | Added by |
 |---|---|---|---|
 | `follow_events` | `GET /api/events` | The event stream of section 6 | The conventions |
+| `get_about` | `GET /api/about` | The tool's `name` and `version`, for the interface to show which backend it talks to. Reads only; no error codes of its own | The conventions |
