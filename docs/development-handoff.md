@@ -762,8 +762,10 @@ approved.
   cloud host, the assistant interface once switched on), ask when a
   destination is set up and not at each sending, and keep refusing protected
   assets. Only documents changed, so no tests were run.
-- Next bounded task: after the user approves the design of subsystem 2, plan
-  its code (the skeleton of `frontend/`, the error handlers, the event stream,
+- 2026-12-08: the user approved the design of subsystem 2: 06, 07, ADR-0028,
+  ADR-0029 and ADR-0030. The trial's servers and browser were closed; its
+  folder under `.logs/ai-workspaces/` remains.
+- Next bounded task: plan the code of subsystem 2 (the skeleton of `frontend/`, the error handlers, the event stream,
   the generation of types, the dividers); then the design pass of subsystem 3.
 
 The sections below predate the restart. The audiobook production request under
