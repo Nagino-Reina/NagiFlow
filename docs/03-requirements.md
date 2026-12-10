@@ -64,6 +64,7 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-3.8 | The output format options of FR-3.4 include further formats, for example mp4. | Should | 1 | Picking another format among the options produces the section in that format. |
 | FR-3.9 | Voice conversion: the voice in a recording, made by the creator or imported as audio or video, is converted into the voice of a chosen voice model, keeping the tone and rhythm of the source. Speech and singing are both covered. When the source has background music, the voice is separated from it, converted and put back; the backing vocals of a song stay as they are. | Should | 4 | A recorded line converted to a voice model appears as a take that can be reviewed, selected and used in a video, like generated speech. A song, or a clip of speech over music, comes back with the voice converted, the background unchanged and the timing of the original. |
 | FR-3.10 | When the source of FR-3.9 holds several voices, each is converted to a voice model chosen for it, or left as it is. For speech the tool tells the speakers apart and the creator corrects the result; for a song the creator marks the stretches of each singer. Voices that sound at the same time are not split. | Could | — | From a clip of two people speaking in turn, each stretch comes back in the voice chosen for its speaker. In a song, the stretches the creator marked come back in the voice chosen for each. |
+| FR-3.11 | A whole book is output as one audio file with a chapter mark at the start of each chapter, beside the one file per section of FR-3.4. m4b comes first among its formats. | Should | 1 | One file holds every section of the book in order. A player that reads chapter marks lists the chapters by title and jumps to each. |
 
 ## FR-4 Images
 
@@ -74,6 +75,8 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-4.3 | Prompt management: each element of a prompt (main character, scene, action, extra theme) can be saved on its own and reused. Prompts that were used are kept as history and can be marked as favourites, and tags are completed automatically while typing. | Should | 2 | A saved element, for example a character's appearance saved as a main character, can be picked when a later prompt is written. An earlier prompt can be found in the history and used again. Typing the start of a tag offers its completions. |
 | FR-4.4 | A fine-tuned image model (LoRA) for a character or a theme is trained from a small set of pictures. The training data set is a versioned asset. One training run keeps the models of several training stages; they are compared, one is selected, and the selection is recorded. | Should | 2 | A LoRA trained inside the tool can be selected when generating. The data set version and the training stage behind the selected model can be looked up. Whether training runs on the baseline hardware (NFR-2) depends on the engine. |
 | FR-4.5 | An image can be opened in an external image editor, and the edited result is brought back as a new version of that image. | Should | 2 | After editing in the external program and saving, the image in the tool has a new version, and the earlier version can still be opened. |
+| FR-4.6 | An image is extended beyond its edges by generation, on any side and by a chosen amount. | Should | 2 | Extending an image gives a new candidate that is larger on the chosen sides, with the original picture unchanged inside it. |
+| FR-4.7 | An exported image file carries the settings it was generated with, and an image file that carries such settings offers them when it is imported. | Should | 2 | An image exported from the tool and imported again shows the model, prompt, parameters and seed it was generated with, read from the file. |
 
 ## FR-5 Editing and output
 
@@ -94,6 +97,7 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-5.13 | A version of the video with the subtitles burned into the picture is output. | Should | 3 | Output offers a version with subtitles in the picture alongside the version without. |
 | FR-5.14 | After output a technical check runs on frame rate, encoding, complete decoding and loudness, and its result is recorded. | Should | 3 | Each output has a record of the check stating the result of every item. |
 | FR-5.15 | The list of FR-1.9 is exported with a video and covers everything placed on its timeline. | Should | 3 | The exported list names every asset placed on the video's timeline, and the modules and models behind them, with source and licence as recorded under FR-1.2. |
+| FR-5.16 | Two neighbouring clips on a track can change from one to the other by a cross-dissolve of a chosen length, in picture and in sound. | Should | 3 | A cross-dissolve placed between two clips shows in the preview and in the output video with the same length. |
 
 ## FR-6 Characters and 3D
 
@@ -120,6 +124,7 @@ The **Stage** column gives the earliest stage that needs the requirement. A stag
 | FR-7.9 | Projects and the asset library can be backed up to another location and restored from the backup. | Should | 1 | A project restored from a backup shows the same takes, selections, markers and passed states as when the backup was made. |
 | FR-7.10 | A project is packaged together with the assets it uses, taken to another computer and imported there; models that are missing are listed. | Should | — | A package imported on another computer opens as the same project, and any model it needs that is absent is named. |
 | FR-7.11 | The interface offers, as an option, to download the engine of a module, a model or an asset from its original source. | Should | 1 | At the creator's request the tool downloads the item from its original source, shows its licence before the download starts, and records the source and licence with the result (FR-1.2). Nothing is downloaded without that request. Where the source requires accepting terms or signing in, the creator does that. Until this exists, items are obtained by following the installation instructions (FR-7.4). |
+| FR-7.12 | The interface lists its keyboard shortcuts, grouped by the screen they apply to. | Should | 1 | One key opens the list from any screen, and every shortcut the interface has is in it. |
 
 ## FR-8 Functions to consider
 
@@ -176,6 +181,8 @@ Should, checked separately:
 - [ ] At the creator's request the tool downloads an engine, a model or an asset from its original source, showing the licence first and recording the source and licence (FR-7.11).
 - [ ] An asset lists the modules, models and assets that went into it with their sources and licences, and states the conditions gathered from them; an item with no recorded licence is listed as not known (FR-1.9).
 - [ ] Projects and assets are put in groups the creator names, and browsing or filtering by a group shows only its projects or assets (FR-1.11).
+- [ ] A whole book is output as one file whose chapters a player lists and jumps to (FR-3.11).
+- [ ] One key opens the list of keyboard shortcuts from any screen (FR-7.12).
 
 ### AI images (stage 2)
 
@@ -193,6 +200,7 @@ Should, checked separately:
 - [ ] A fine-tuned model is trained inside the tool, with a versioned data set, several training stages kept, and the selected one recorded (Flow 4, step 2; FR-4.4).
 - [ ] An image edited in an external image editor comes back as a new version, and the earlier version is still there (FR-4.5).
 - [ ] An image can carry a status and a content rating and be filtered by them (FR-1.8).
+- [ ] An image is extended beyond its edges by generation; an exported image file carries its generation settings, and they are read back at import (FR-4.6, FR-4.7).
 
 ### Videos (stage 3)
 
@@ -213,6 +221,7 @@ Should, checked separately:
 - [ ] For a recording without a script, speech recognition produces a subtitle draft, and the corrected text is the subtitle (FR-5.10).
 - [ ] A vertical short with its own layout is made from selected scenes, and a thumbnail is made in several versions (FR-5.11, FR-5.12).
 - [ ] A version with burned-in subtitles, the record of the technical check, and the list of assets and licences are output with the video (FR-5.13 to FR-5.15).
+- [ ] A cross-dissolve between two clips shows alike in the preview and in the output (FR-5.16).
 
 ### Character videos (stage 4)
 

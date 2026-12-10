@@ -647,10 +647,6 @@ export type NewProject = {
      */
     name: string;
     /**
-     * Kind
-     */
-    kind?: 'audiobook';
-    /**
      * Group Ids
      */
     group_ids?: Array<string>;
@@ -839,10 +835,6 @@ export type Project = {
      * Name
      */
     name: string;
-    /**
-     * Kind
-     */
-    kind: string;
     /**
      * Created At
      */

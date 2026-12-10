@@ -36,7 +36,6 @@ ProjectOrder = Literal["name", "name desc", "created_at", "created_at desc"]
 class Project(BaseModel):
     id: UUID
     name: str
-    kind: str
     created_at: datetime
     removed_at: datetime | None
     group_ids: list[UUID]
@@ -45,7 +44,6 @@ class Project(BaseModel):
 
 class NewProject(BaseModel):
     name: Name
-    kind: Literal["audiobook"] = "audiobook"
     group_ids: list[UUID] = []
 
 
@@ -111,7 +109,6 @@ def answer(session: Session, rows: list[tables.Project]) -> list[Project]:
         Project(
             id=row.id,
             name=row.name,
-            kind=row.kind,
             created_at=row.created_at,
             removed_at=row.removed_at,
             group_ids=groups[row.id],
@@ -151,7 +148,7 @@ def get_project(session: Session, id: UUID) -> Project:
 def create_project(change: Change, new: NewProject) -> Project:
     session = change.session
     check_groups_exist(session, new.group_ids)
-    row = tables.Project(name=new.name, kind=new.kind)
+    row = tables.Project(name=new.name)
     session.add(row)
     session.flush()
     if new.group_ids:

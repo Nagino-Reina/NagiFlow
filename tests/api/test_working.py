@@ -20,7 +20,7 @@ router = APIRouter()
 @router.post("/api/things")
 def create_thing(work: Working) -> dict[str, Any]:
     with work.change("create_thing") as change:
-        project = Project(name="A thing", kind="audiobook")
+        project = Project(name="A thing")
         change.session.add(project)
         change.session.flush()
         change.record("things", [(project.id, project.name)])

@@ -21,7 +21,7 @@ Every screen has an address, so that reloading the page, the browser's back butt
 | `/tasks` | The task overview: every long-running task of every project (FR-7.6) | Full page |
 | `/settings/{section}` | Settings: the tool, modules, the interface for AI assistants, language and appearance, licences | Full page |
 
-- **A project serves one piece of work** (FR-1.5), and its kind of work decides its steps. The steps of a kind of work are named by the subsystems that build it, from its flow in [02 User Flows](02-user-flows.md); for an audiobook they follow Flow 1, from preparing the recordings to output.
+- **A project serves one piece of work** (FR-1.5) and offers every step the tool has; the creator decides which to use, and a project is not given a kind of work ([ADR-0033](adr/0033-a-project-has-no-kind-of-work.md)). The steps are named by the subsystems that build them, from the flows in [02 User Flows](02-user-flows.md), and are listed in the order the flows use them.
 - **Steps are tabs, not a sequence to be completed in order**: the creator returns to an earlier step to correct something at any point of a flow (02). Every step of a project is reachable at any time; a step whose inputs are missing says what it needs.
 - **A full page** keeps the main menu and the status bar of section 2 and uses the rest of the window, with a way back to where the creator was.
 

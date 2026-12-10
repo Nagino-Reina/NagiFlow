@@ -41,7 +41,6 @@ def test_project_is_created_listed_renamed_removed_and_restored(
 ) -> None:
     first = create(client, "/api/projects", name="  The Long Road ")
     assert first["name"] == "The Long Road"
-    assert first["kind"] == "audiobook"
     assert first["created_at"].endswith("Z")
     assert first["removed_at"] is None and first["deletes_at"] is None
     assert len(first["id"]) == 36
@@ -104,7 +103,7 @@ def test_what_does_not_exist_or_is_not_valid_is_refused(client: Client) -> None:
     assert client.delete(f"/api/groups/{missing}").json()["code"] == "group_not_found"
     assert client.post("/api/actions/999/undo").json()["code"] == "action_not_found"
 
-    for body in ({"name": "   "}, {}, {"name": "x", "kind": "film"}):
+    for body in ({"name": "   "}, {}):
         assert client.post("/api/projects", json=body).status_code == 422
     project = create(client, "/api/projects", name="A")
     assert (

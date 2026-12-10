@@ -156,7 +156,6 @@ def test_time_is_stored_in_utc_and_read_back_with_its_zone(store: Store) -> None
     with Work(store) as work, work.change("create_project") as change:
         project = Project(
             name="A",
-            kind="audiobook",
             created_at=datetime(2026, 12, 8, 20, 0, tzinfo=taipei),
         )
         change.session.add(project)
@@ -238,13 +237,13 @@ def test_writers_in_many_threads_all_succeed(store: Store) -> None:
 def test_failed_change_leaves_nothing_and_releases_the_lock(store: Store) -> None:
     with Work(store) as work:
         with pytest.raises(RuntimeError), work.change("create_project") as change:
-            change.session.add(Project(name="A", kind="audiobook"))
+            change.session.add(Project(name="A"))
             change.record("projects", [])
             raise RuntimeError("stopped half way")
         assert work.session.scalars(select(Project)).all() == []
         assert work.session.scalars(select(Action)).all() == []
         with work.change("create_project") as change:
-            change.session.add(Project(name="B", kind="audiobook"))
+            change.session.add(Project(name="B"))
         assert [p.name for p in work.session.scalars(select(Project))] == ["B"]
 
 

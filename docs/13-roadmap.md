@@ -2,7 +2,7 @@
 
 > Doc ID: NF-13
 
-This document lists the order in which the tool is built, so that each subsystem can be taken up as a bounded task with its basis, its open questions and its experiments known in advance. Each subsystem is designed, approved and then built on the foundation in [04 System Architecture](04-architecture.md) and [05 Data Model & Storage](05-data-model.md). Progress itself is recorded in [the development handoff](development-handoff.md); the status column here changes only when a subsystem starts or ends.
+This document lists the order in which the tool is built, so that each subsystem can be taken up as a bounded task with its basis, its open questions and its experiments known in advance. Each subsystem is designed and then built on the foundation in [04 System Architecture](04-architecture.md) and [05 Data Model & Storage](05-data-model.md). Progress itself is recorded in [the development handoff](development-handoff.md); the status column here changes only when a subsystem starts or ends.
 
 ## Milestones
 
@@ -11,27 +11,54 @@ The stages are those of [03 Requirements](03-requirements.md); a stage is comple
 | Stage | Content | Requirements covered | Status (as of 2026-12-08) |
 |---|---|---|---|
 | Foundation | Architecture and data model, ADR-0024 and ADR-0025 | FR-1, FR-7 as structure | Approved 2026-12-04 |
-| 1 | Audiobooks in a particular person's voice | FR-1.1 to 1.5, 1.7, 1.9 to 1.11; FR-2.1, 2.3 to 2.5; FR-3.1 to 3.8; FR-5.7; FR-7.1 to 7.9, 7.11 | In progress: subsystem 1 built 2026-12-04; the trial of one sentence end to end run 2026-12-05 (04 section 8.1); subsystem 2 designed and built 2026-12-08; the design of subsystem 3 written and accepted 2026-12-08, its screens to be revised from use |
+| 1 | Audiobooks in a particular person's voice | FR-1.1 to 1.5, 1.7, 1.9 to 1.11; FR-2.1, 2.3 to 2.5; FR-3.1 to 3.8, 3.11; FR-5.7; FR-7.1 to 7.9, 7.11, 7.12 | In progress: subsystem 1 built 2026-12-04; the trial of one sentence end to end run 2026-12-05 (04 section 8.1); subsystem 2 designed and built 2026-12-08; the design of subsystem 3 written and accepted 2026-12-08, its screens to be revised from use |
 | 2 | AI images | FR-1.6, 1.8; FR-4 | Planned |
-| 3 | Videos | FR-2.2; FR-5.1 to 5.4, 5.6, 5.8 to 5.15 | Planned |
+| 3 | Videos | FR-2.2; FR-5.1 to 5.4, 5.6, 5.8 to 5.16 | Planned |
 | 4 | Character videos | FR-3.9; FR-6.1, 6.2, 6.4, 6.5 | Planned |
 | 5 | 3D animation | FR-6.3 | Planned |
+
+## The first version
+
+The first version is what the project owner tries in real use before giving feedback. On 2026-12-10 the project owner set its scope as stages 1 to 3 and its bar as the average of comparable products or better, and left the choice of Should requirements to the agent on two grounds: a requirement whose absence would put the tool below comparable products is included, and so is one that would make the tool clearly better at a reasonable cost. Stages 4 and 5 follow the first version.
+
+Every Must requirement of stages 1 to 3 is included. The Should requirements were compared on 2026-12-10 with the documentation of ElevenLabs Studio, Descript, ebook2audiobook, Pandrator, abogen, audiblez, GPT-SoVITS, Audacity, Stable Diffusion WebUI and Forge, ComfyUI, InvokeAI, SwarmUI, Fooocus, CapCut, DaVinci Resolve, Kdenlive and Clipchamp. The pages were read through a tool that summarises them, so "not found" means the page read did not say it.
+
+| Should requirement | In the first version | Ground |
+|---|---|---|
+| FR-1.11 groups; FR-3.8 further audio formats; FR-5.7 loudness; FR-7.6 task overview; FR-7.11 downloads | Yes | Common among the products compared |
+| FR-3.5 preparing recordings; FR-3.6 fine-tuning a voice model | Yes | GPT-SoVITS's own interface offers both, so leaving them out would offer less than the engine underneath |
+| FR-2.4 manuscript from a recording; FR-5.10 subtitle draft by recognition; FR-5.13 burned-in subtitles; FR-5.8 lowering music under narration | Yes | Common among the editing products compared |
+| FR-4.3 saved prompt elements, history and completion; FR-5.6 AI video generation | Yes | Common among the image tools compared |
+| FR-3.7 checks before and after generation | Yes | Found only after generation and in two products; flags before generation were found in none |
+| FR-1.9 and FR-5.15 licence list; FR-5.14 technical check | Yes | Found in none; the records they need exist already |
+| FR-1.6 comparing and ranking; FR-5.9 timing subtitles from a script and a recording | Yes | Rare, and each rests on a structure the tool has anyway (candidates and selections; recognition) |
+| FR-1.8 status and rating; FR-2.5 manuscript export; FR-7.7 system resources; FR-7.9 backup | Yes | Low cost |
+| FR-3.11, FR-4.6, FR-4.7, FR-5.16, FR-7.12 | Yes | Added to the requirements on 2026-12-10 because the products compared commonly have them |
+| FR-7.5 another host | After | Large; in the products compared it mostly means running the whole program elsewhere |
+| FR-4.4 LoRA training | After | Large; found inside one of the image tools compared, as a separate project |
+| FR-5.11 vertical short with its own layout | After | Large; the products compared crop or change the frame only |
+| FR-4.5 external image editor; FR-5.12 thumbnails | After | Not found in the products compared; neither blocks a piece of work |
+| FR-2.3 doc import | After | Found in one product; the file is saved as docx meanwhile |
+
+Functions the products compared commonly have and the requirements do not: keyframe animation, colour adjustment, editing a video through its transcript, keyboard shortcuts set by the creator and a canvas of layers for images. The project owner left them for after the first version on 2026-12-10.
 
 ## How each subsystem is done
 
 Each subsystem is designed in one pass before any of its code is written, so that its API, screens and tables are derived from its data model and checked against it. Links between subsystems are looked for first: a link found late changes the data model, and with it everything designed on it.
 
 1. Read the records it rests on, with their Follow-ups, and the parts of 04 and 05 it has to follow. Where the foundation does not suffice, propose a change to it rather than working around it.
-2. Work out how the subsystem links to the subsystems before and after it and to the flows of [02 User Flows](02-user-flows.md): which records it reads, writes or shares with them. Explain the understanding of the subsystem, these links and its open questions to the project owner and wait for confirmation.
-3. Propose any experiment and run it only with consent.
+2. Work out how the subsystem links to the subsystems before and after it and to the flows of [02 User Flows](02-user-flows.md): which records it reads, writes or shares with them. An open question that affects the overall structure is put to the project owner before the work it blocks; the others are settled in the design ([AGENT.md](../AGENT.md), working arrangement of 2026-12-10).
+3. Run the experiments the design needs, in an ignored workspace, and record what was run and found.
 4. Look up official documentation, authoritative guidance and similar projects for each choice of library or approach. A choice that affects the structure, a main quality requirement, or is hard to reverse becomes an ADR with its confidence and the conditions for revisiting it; the rest goes into the owning document.
-5. Write the design in this order, each part resting on the one before, and ask for approval of the whole:
+5. Write the design in this order, each part resting on the one before:
    1. the data model: what the subsystem records and how it relates to the existing records, in 05;
    2. its operations and the HTTP API, in `docs/06-api.md`;
    3. wireframes of its screens, in a feature specification, placed in the organisation of screens of `docs/07-uiux.md`;
    4. the database tables: columns, types, constraints and indexes, in 05.
 
    A subsystem that has no screens or no API says so and writes the parts it has.
+
+   Before any code, the design is checked once against what the creator needs: every table, operation and element of a screen names the step of a flow in [02 User Flows](02-user-flows.md) or the requirement in [03 Requirements](03-requirements.md) it serves, and every acceptance condition of the requirements it covers is walked through on the design. What serves no step or requirement is taken out; a condition the design cannot meet is a fault of the design. Then the design is questioned once more: whether the same need can be met better, with fewer or more direct actions for what the creator does most, or with the data shown in a form that is read at a glance. At least one other way is weighed for each screen and each main operation, and the feature specification records what was compared and why the chosen way won. The project owner asked for both checks on 2026-12-10, and their results are kept in the feature specification.
 6. When a subsystem needs the data model of an earlier one changed, change 05 first, then check and correct the documents and code that rest on it before going on.
 7. Write the code and its tests; update this document and the handoff.
 
@@ -54,7 +81,7 @@ Each subsystem is designed in one pass before any of its code is written, so tha
 
 ### Experiments known in advance
 
-Each needs the project owner's consent before it runs.
+Until 2026-12-10 each needed the project owner's consent before it ran; since then they run under the working arrangement of [AGENT.md](../AGENT.md).
 
 | Experiment | For | Source |
 |---|---|---|

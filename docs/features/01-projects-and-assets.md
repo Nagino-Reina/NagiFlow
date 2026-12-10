@@ -47,10 +47,10 @@ The creator arrives to continue a piece of work or to start one. Opening another
 | Removed content | Opens the page of 2.6. Shown when something is removed, with how many | 2 | `list_removed_items` |
 
 - The tool opens on the project that was open last. With no project at all, the work area says so and offers one button, New project.
-- A project of the first stage is an audiobook, and no screen asks or shows that. How the kind of work is chosen is designed when a second kind exists.
+- A project is not given a kind of work, and creating one asks for its name only ([ADR-0033](../adr/0033-a-project-has-no-kind-of-work.md)).
 - Two projects may have the same name. The menu then shows the date each was created beside its name.
 - Removing a project that is open leads to the project opened before it, and the message offers Undo.
-- Until a subsystem names the steps of the kind of work, an open project shows its assets as 2.3 describes for the screen without a project, limited by the scope chosen in the asset panel.
+- Until a subsystem adds the first step, an open project shows its assets as 2.3 describes for the screen without a project, limited by the scope chosen in the asset panel.
 
 ### 2.2 Bringing files in
 

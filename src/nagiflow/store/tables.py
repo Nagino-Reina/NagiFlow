@@ -22,7 +22,6 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from nagiflow.store.base import Base, UtcDateTime, now
 
-PROJECT_KINDS = ("audiobook",)
 COMMERCIAL_USES = ("allowed", "forbidden", "conditional", "unknown")
 ATTRIBUTIONS = ("required", "not_required", "unknown")
 LICENCE_SOURCES = ("module", "download", "creator")
@@ -53,13 +52,11 @@ class Project(Base):
     __tablename__ = "project"
     __table_args__ = (
         not_empty("name"),
-        one_of("kind", PROJECT_KINDS),
         removed_index("project"),
     )
 
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid7)
     name: Mapped[str] = mapped_column(String)
-    kind: Mapped[str] = mapped_column(String)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
     removed_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
 
