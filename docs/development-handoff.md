@@ -881,9 +881,39 @@ approved.
   reasonable cost. The user handed the uncommitted screens of subsystem 3 to
   the agent. Checked that day on those files as found: `npm run type-check`
   clean, `npm run test:unit -- --run` 36 passed, `npm run lint` clean.
-- Next bounded task: finish and commit the screens of subsystem 3, then
-  subsystem 4, after the structural decisions gathered on 2026-12-10 are ruled
-  on.
+- 2026-12-10, rulings on the structural decisions gathered that day:
+  - A project is not given a kind of work; the creator decides which flows
+    and operations to use ([ADR-0033](adr/0033-a-project-has-no-kind-of-work.md)).
+    `project.kind` left 05, 06, 07 section 1 and F01 section 2.1; migration
+    `0002` drops the column; `frontend/openapi.json` and `frontend/src/api/`
+    were generated again.
+  - Five functions that comparable products commonly have were added as
+    Should: FR-3.11 (a whole book as one file with chapter marks), FR-4.6
+    (extending an image beyond its edges), FR-4.7 (generation settings in an
+    exported image file), FR-5.16 (cross-dissolve between clips) and FR-7.12
+    (a list of keyboard shortcuts). PRD-NF was revised to v1.19. Keyframe
+    animation, colour adjustment, editing a video through its transcript,
+    shortcuts set by the creator and a canvas of layers stay out of the first
+    version.
+  - [13](13-roadmap.md) has a section on the first version with the Should
+    requirements chosen for it and the ground for each, and its steps no
+    longer wait for approval. At the user's request it also has two checks of
+    every design before its code: each table, operation and screen element
+    names the flow step or requirement it serves, and at least one other way
+    of meeting the same need is weighed.
+  - Sources: two helpers read the documentation of the comparable products
+    through a tool that summarises pages; the three quotations in ADR-0033
+    were read again on their pages. Adobe's help pages refused the requests.
+    Three pages carried text addressed to AI tools (the ElevenLabs and ComfyUI
+    documentation headers and Descript's help centre); it was not acted on.
+  - Checks: `uv run pytest tests/api -q` 47 passed; ruff check and format
+    clean. Commit `70aa776`.
+  - The visual direction, chosen by the agent from the same reading: dark by
+    default with near greys for layers, no shadows, small corner radius,
+    compact text, one accent colour, and the keys comparable tools share
+    (Space, J/K/L, Ctrl+Enter). Not built as of this entry.
+- Next bounded task: finish and commit the screens of subsystem 3 with the
+  visual direction applied, then the design of subsystem 4.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
