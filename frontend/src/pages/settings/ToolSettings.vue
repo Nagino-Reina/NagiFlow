@@ -5,6 +5,9 @@ import { useQuery } from '@pinia/colada'
 import { getAbout } from '@/api'
 import { errorMessage } from '@/data/errors'
 
+import DataFolderWarnings from './DataFolderWarnings.vue'
+import RemovalSettings from './RemovalSettings.vue'
+
 const i18n = useI18n()
 const { t } = i18n
 
@@ -15,6 +18,9 @@ const about = useQuery({
 </script>
 
 <template>
+  <DataFolderWarnings />
+  <RemovalSettings class="mb-8" />
+  <h2 class="text-title-medium mb-2">{{ t('settings.tool.about') }}</h2>
   <v-progress-linear v-if="about.isLoading.value" indeterminate />
   <v-alert v-if="about.error.value" type="error" variant="tonal" class="mb-4">
     {{ errorMessage(about.error.value, i18n) }}

@@ -135,6 +135,7 @@ watch(overlay, closeOverlaidPanels, { immediate: true })
 }
 .work {
   flex: 1 1 0;
+  background: rgb(var(--v-theme-background));
 }
 .overlay .side {
   position: absolute;

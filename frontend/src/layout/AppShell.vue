@@ -6,8 +6,14 @@ import { mdiCog } from '@mdi/js'
 
 import { usePreferencesStore } from '@/stores/preferences'
 
+import ProjectMenu from '@/projects/ProjectMenu.vue'
+
+import ConfirmDialog from './ConfirmDialog.vue'
 import ConnectionBanner from './ConnectionBanner.vue'
+import MessageQueue from './MessageQueue.vue'
+import NameDialog from './NameDialog.vue'
 import StatusBar from './StatusBar.vue'
+import UndoButtons from './UndoButtons.vue'
 
 const { t } = useI18n()
 const preferences = usePreferencesStore()
@@ -23,8 +29,9 @@ watch(
 <template>
   <v-app>
     <v-app-bar flat border="b" :aria-label="t('regions.mainMenu')">
-      <v-btn class="text-none ml-1" :to="{ name: 'home' }">{{ t('mainMenu.projects') }}</v-btn>
+      <ProjectMenu />
       <v-spacer />
+      <UndoButtons />
       <v-btn
         :icon="mdiCog"
         size="small"
@@ -40,6 +47,10 @@ watch(
       <ConnectionBanner />
       <router-view />
     </v-main>
+
+    <MessageQueue />
+    <ConfirmDialog />
+    <NameDialog />
   </v-app>
 </template>
 

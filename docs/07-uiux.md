@@ -126,7 +126,8 @@ The same dialog shows an operation that an assistant asked for and that waits fo
 | Property | Value | Basis |
 |---|---|---|
 | Density | Vuetify's `compact` for every component | The work is long tables and many small controls on a desktop screen |
-| Appearance | Light, dark, or following the system; following the system at first | Vuetify's themes |
+| Appearance | Dark, light, or following the system; dark at first | Vuetify's themes. The editing and generation tools the product is compared with ([13 Roadmap](13-roadmap.md), The first version) open dark, so that the picture or waveform stands out from the controls |
+| Colours and shapes | The work area is the darkest layer and the panels around it one step lighter; regions are told apart by borders, with no shadows; corners have Vuetify's `sm` radius; one accent colour marks what is selected and the main action of a screen; the base text size is 13 px | Set once as theme colours and component defaults in `frontend/src/plugins/vuetify.ts`, so that no screen sets colours of its own |
 | Language | Traditional Chinese first, with Vuetify's `zhHant` messages; every text of the interface is a message of Vue I18n, none is written in a component | NFR-9; ADR-0008 decision 3 |
 | Fonts and icons | The fonts of the operating system; icons shipped with the interface | NFR-4; ADR-0008 decision 4 |
 | Dates and numbers | Formatted by Vue I18n for the chosen language | — |

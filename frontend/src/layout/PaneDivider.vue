@@ -70,7 +70,7 @@ const icon = computed(() => {
 <template>
   <div
     class="divider"
-    :class="orientation"
+    :class="[orientation, { after: panelAfter }]"
     role="separator"
     tabindex="0"
     :aria-orientation="orientation"
@@ -127,16 +127,22 @@ const icon = computed(() => {
   cursor: pointer;
   padding: 0;
 }
+/* The toggle reaches from its divider towards the work area, so that it is
+   whole when its panel is collapsed and the divider lies at the window's edge. */
 .vertical .toggle {
   top: 50%;
-  left: -6px;
+  left: 0;
   width: 17px;
   height: 36px;
   transform: translateY(-50%);
 }
+.vertical.after .toggle {
+  left: auto;
+  right: 0;
+}
 .horizontal .toggle {
   left: 50%;
-  top: -6px;
+  bottom: 0;
   height: 17px;
   width: 36px;
   transform: translateX(-50%);

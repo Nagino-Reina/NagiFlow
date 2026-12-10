@@ -26,14 +26,14 @@ describe('message of a failed request', () => {
   it('is the title and the detail when the code has no message', () => {
     const problem = {
       type: 'about:blank',
-      title: 'Project not found',
+      title: 'Voice not found',
       status: 404,
-      detail: 'No project 7',
-      code: 'project_not_found',
+      detail: 'No voice 7',
+      code: 'voice_not_found',
     }
     const message = errorMessage(problem, translator)
-    expect(message).toContain('Project not found')
-    expect(message).toContain('No project 7')
+    expect(message).toContain('Voice not found')
+    expect(message).toContain('No voice 7')
   })
 
   it('is the title alone when there is no detail either', () => {

@@ -6,4 +6,17 @@
 
 html {
   overflow: hidden;
+  font-size: 13px;
+  scrollbar-color: rgba(128, 128, 128, 0.5) transparent;
+  scrollbar-width: thin;
+}
+
+/* Vuetify sets the text of a field in pixels, which would leave it larger
+   than the text around it. */
+.v-field {
+  font-size: 1rem;
+}
+
+a {
+  color: rgb(var(--v-theme-primary));
 }

@@ -1,0 +1,28 @@
+/** Identifiers of the SPDX licence list that are offered while one is typed.
+ * A selection for content and models; any other identifier can be typed. */
+export const SPDX_SUGGESTIONS = [
+  'CC0-1.0',
+  'CC-BY-4.0',
+  'CC-BY-SA-4.0',
+  'CC-BY-NC-4.0',
+  'CC-BY-NC-SA-4.0',
+  'CC-BY-ND-4.0',
+  'CC-BY-NC-ND-4.0',
+  'CC-BY-3.0',
+  'CC-PDDC',
+  'MIT',
+  'Apache-2.0',
+  'BSD-2-Clause',
+  'BSD-3-Clause',
+  'ISC',
+  'MPL-2.0',
+  'GPL-2.0-only',
+  'GPL-3.0-only',
+  'GPL-3.0-or-later',
+  'LGPL-3.0-only',
+  'AGPL-3.0-only',
+  'OFL-1.1',
+  'Unlicense',
+  '0BSD',
+  'Zlib',
+]

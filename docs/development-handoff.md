@@ -912,8 +912,37 @@ approved.
     default with near greys for layers, no shadows, small corner radius,
     compact text, one accent colour, and the keys comparable tools share
     (Space, J/K/L, Ctrl+Enter). Not built as of this entry.
-- Next bounded task: finish and commit the screens of subsystem 3 with the
-  visual direction applied, then the design of subsystem 4.
+- 2026-12-10, screens of subsystem 3 (F01 sections 2 and 3) and the dark
+  theme ([07](07-uiux.md) section 7):
+  - `frontend/src/library/` holds the asset panel, the detail panel and the
+    work area of `/assets`; `frontend/src/history/` the History tab;
+    `frontend/src/pages/RemovedPage.vue` and `pages/settings/` the removed
+    items and their time limit. The theme and component defaults are in
+    `frontend/src/plugins/vuetify.ts`.
+  - Checks: `npm run type-check` clean, `npm run lint` clean,
+    `npm run test:unit -- --run` 63 passed, `npm run build` succeeded.
+  - Observed in Edge at 1600 by 900 against a backend with a temporary data
+    folder: dropping two files on the asset panel made two assets, marked
+    both and put the cursor in the source field; one row marked showed its
+    fields in the detail panel; the row menu opened on a right-click;
+    removing gave a message with an undo button, and the asset was listed at
+    `/removed` with its deletion date; the History tab listed the actions.
+    The browser console stayed empty.
+  - Not observed: importing a model, tags and groups from the detail panel,
+    several rows with Ctrl and Shift, reading further pages of a long list,
+    exporting, deleting for good, the light theme, a narrow window.
+  - Where F01 and the API differ, found while writing the screens: deleting
+    for good has no confirmation round with the backend (the page asks from
+    `asks` of the listed items); the assets kept as global are known only
+    after the deletion; the description cannot be changed for several assets
+    at once; the kind of an asset cannot be corrected after import; a model
+    asset does not list its stored files; no control leads to `/assets`.
+    These are settled before subsystem 5 uses the panels.
+  - SPDX identifiers are suggested from a short list in
+    `frontend/src/library/spdx.ts`; the package F01 section 4 names is not
+    installed.
+- Next bounded task: the design of subsystem 4 (tasks, scheduling and module
+  management), then its code.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

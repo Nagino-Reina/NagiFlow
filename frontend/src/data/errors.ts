@@ -20,6 +20,6 @@ export function isProblem(value: unknown): value is Problem {
 export function errorMessage(error: unknown, { t, te }: Translator): string {
   if (!isProblem(error)) return t('errors.unreachable')
   const key = `errors.${error.code}`
-  if (te(key)) return t(key, { status: error.status })
+  if (te(key)) return t(key, { status: error.status, detail: error.detail ?? '' })
   return error.detail ? t('errors.untranslated', { ...error }) : error.title
 }

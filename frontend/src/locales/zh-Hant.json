@@ -11,8 +11,262 @@
     "statusBar": "狀態列"
   },
   "mainMenu": {
-    "projects": "專案",
     "settings": "設定"
+  },
+  "common": {
+    "cancel": "取消",
+    "create": "建立",
+    "rename": "重新命名",
+    "remove": "移除",
+    "restore": "還原",
+    "moreFor": "{name}的其他操作",
+    "delete": "刪除",
+    "save": "儲存"
+  },
+  "projects": {
+    "title": "專案",
+    "choose": "選擇專案",
+    "chooseHint": "從左上角的選單開啟一個專案，或建立新的。",
+    "search": "搜尋專案",
+    "noMatch": "沒有符合的專案。",
+    "new": "新增專案",
+    "newEllipsis": "新增專案…",
+    "name": "專案名稱",
+    "none": "還沒有專案",
+    "noneHint": "一件作品是一個專案。建立第一個專案之後，就可以把檔案拖進來。",
+    "removed": "專案「{name}」已經移除"
+  },
+  "groups": {
+    "title": "群組",
+    "filter": "依群組篩選",
+    "new": "新群組的名稱",
+    "name": "群組名稱",
+    "deleted": "已刪除群組「{name}」，裡面的專案和素材都還在。可以用復原取回。"
+  },
+  "tags": {
+    "title": "標籤"
+  },
+  "scope": {
+    "label": "素材的範圍：{scope}",
+    "project": "這個專案",
+    "global": "全域",
+    "otherProject": "另一個專案",
+    "projectNamed": "專案「{name}」",
+    "characterNamed": "角色「{name}」"
+  },
+  "characters": {
+    "title": "角色",
+    "new": "新增角色",
+    "newEllipsis": "新增角色…",
+    "name": "角色名稱",
+    "rename": "重新命名角色「{name}」"
+  },
+  "kinds": {
+    "text": "文字",
+    "audio": "音訊",
+    "model": "模型",
+    "image": "圖片",
+    "video": "影片",
+    "other": "其他"
+  },
+  "filter": {
+    "title": "篩選",
+    "kinds": "種類",
+    "active": "使用中的篩選"
+  },
+  "assets": {
+    "title": "素材",
+    "search": "依名稱搜尋",
+    "none": "這裡還沒有素材",
+    "noneHint": "把檔案拖進這個面板，或按下方的「匯入」。",
+    "noMatch": "沒有符合的素材。",
+    "import": "匯入",
+    "importOther": "其他匯入方式",
+    "export": "匯出",
+    "addToGroup": "加入群組",
+    "missing": "找不到這個素材的檔案，不能匯出。",
+    "protected": "不離開這台電腦"
+  },
+  "uploads": {
+    "title": "正在匯入的檔案",
+    "done": "已經匯入",
+    "progress": "「{name}」的上傳進度",
+    "percent": "{percent}%",
+    "giveUp": "放棄這個檔案",
+    "giveUpFor": "放棄「{name}」",
+    "sendAgain": "重新上傳",
+    "sendAgainFor": "重新上傳「{name}」"
+  },
+  "models": {
+    "import": "匯入模型",
+    "importEllipsis": "匯入模型…",
+    "format": "模型格式",
+    "formatIs": "格式：{format}",
+    "noFormats": "沒有由多個檔案組成的模型格式可以匯入。",
+    "sending": "模型檔案的上傳進度"
+  },
+  "detail": {
+    "nothing": "點選左邊的素材，就可以在這裡查看和修改它的內容。",
+    "count": "{count} 個素材",
+    "imported": "{count} 個素材，剛匯入",
+    "severalValues": "多個值",
+    "onSome": "只有部分素材有。點一下加到其餘的素材。",
+    "belongsTo": "歸屬",
+    "descriptionHint": "這個素材不離開這台電腦，助手拿到的是這段說明。"
+  },
+  "licences": {
+    "unknown": "未知",
+    "new": "新增授權",
+    "newEllipsis": "新增授權…",
+    "edit": "編輯授權",
+    "editEllipsis": "編輯…",
+    "editFor": "編輯授權「{name}」",
+    "spdxId": "SPDX 識別碼",
+    "spdxHint": "例如 CC-BY-4.0。授權沒有識別碼時留空，改填下面的名稱。",
+    "name": "授權名稱",
+    "nameHint": "授權沒有 SPDX 識別碼時填寫。",
+    "textLocation": "授權全文的位置（網址或檔案）",
+    "commercialUse": "商業使用",
+    "commercial": {
+      "unknown": "未知",
+      "allowed": "允許",
+      "forbidden": "禁止",
+      "conditional": "有條件"
+    },
+    "attribution": "標示出處",
+    "attributions": {
+      "unknown": "未知",
+      "required": "必須標示",
+      "not_required": "不必標示"
+    },
+    "otherConditions": "其他條件"
+  },
+  "file": {
+    "title": "檔案",
+    "kind": "種類",
+    "format": "格式",
+    "size": "大小",
+    "added": "加入時間",
+    "hash": "SHA-256",
+    "copyHash": "複製 SHA-256",
+    "hashCopied": "已複製 SHA-256。",
+    "hashNotCopied": "瀏覽器不允許複製，請手動選取。"
+  },
+  "sources": {
+    "title": "來源素材",
+    "none": "不是由其他素材做成的。",
+    "purged": "{role}（已永久刪除）"
+  },
+  "uses": {
+    "title": "使用處",
+    "titleCount": "使用處（{count}）",
+    "none": "還沒有專案使用它。",
+    "outsideProjects": "專案之外",
+    "source": "來源",
+    "candidate": "候選",
+    "selected": "已選用"
+  },
+  "assetWork": {
+    "choose": "選一個素材",
+    "chooseHint": "點選左邊的素材，這裡會顯示它的內容。",
+    "removed": "素材「{name}」已經移除",
+    "text": "內容",
+    "textTooLong": "這個檔案太大，這裡不顯示內容。可以匯出後再開啟。",
+    "model": "模型",
+    "file": "檔案",
+    "fileUse": "用途"
+  },
+  "removal": {
+    "dated": "已移除「{name}」，{date}會永久刪除。",
+    "kept": "已移除「{name}」。"
+  },
+  "removed": {
+    "title": "已移除的內容",
+    "entry": "已移除的內容（{count}）",
+    "period": "移除 {days} 天後會永久刪除。",
+    "keptUntilDeleted": "已移除的內容會一直保留，直到手動永久刪除。",
+    "change": "變更",
+    "none": "沒有已移除的內容",
+    "noneHint": "移除的專案、角色和素材會列在這裡，可以還原。",
+    "summary": "{count} 項 · {size}",
+    "restoreAll": "全部還原",
+    "purgeAll": "全部永久刪除",
+    "purge": "永久刪除",
+    "selected": "已選 {count} 項",
+    "name": "名稱",
+    "what": "類型",
+    "removedOn": "移除日期",
+    "deletedOn": "永久刪除日期",
+    "noDate": "不會自動刪除",
+    "size": "大小",
+    "project": "專案",
+    "character": "角色",
+    "itemNamed": "{what}「{name}」",
+    "restoreNamed": "還原「{name}」",
+    "restored": "已還原「{name}」。",
+    "restoredCount": "已還原 {count} 項。",
+    "purgeTitle": "永久刪除 {count} 項內容",
+    "purgeBody": "下面的內容刪除後無法取回。",
+    "purged": "已永久刪除 {count} 項。",
+    "purgedKept": "已永久刪除。其他專案還在使用的素材保留下來，改為全域：{names}"
+  },
+  "history": {
+    "undo": "復原",
+    "undoWhat": "復原：{what}（Ctrl+Z）",
+    "redoWhat": "重做：{what}（Ctrl+Y）",
+    "noUndo": "沒有可以復原的操作",
+    "noRedo": "沒有可以重做的操作",
+    "several": "{name}等 {count} 項",
+    "skipped": "有些值在這之後又被改過，維持現在的值：{members}",
+    "title": "歷程",
+    "none": "還沒有操作紀錄。",
+    "what": "做了什麼",
+    "when": "時間",
+    "origin": "來自",
+    "undone": "已復原",
+    "older": "載入更早的紀錄"
+  },
+  "origins": {
+    "screen": "畫面",
+    "assistant": "助手",
+    "backend": "後端自動"
+  },
+  "operations": {
+    "create_project": "建立專案「{name}」",
+    "update_project": "修改專案「{name}」",
+    "delete_project": "移除專案「{name}」",
+    "restore_project": "還原專案「{name}」",
+    "create_character": "建立角色「{name}」",
+    "update_character": "修改角色「{name}」",
+    "delete_character": "移除角色「{name}」",
+    "restore_character": "還原角色「{name}」",
+    "create_group": "建立群組「{name}」",
+    "update_group": "修改群組「{name}」",
+    "delete_group": "刪除群組「{name}」",
+    "create_asset": "匯入素材「{name}」",
+    "update_asset": "修改素材「{name}」",
+    "update_assets": "修改素材「{name}」",
+    "delete_asset": "移除素材「{name}」",
+    "delete_assets": "移除素材「{name}」",
+    "restore_asset": "還原素材「{name}」",
+    "create_licence": "新增授權「{name}」",
+    "update_licence": "修改授權「{name}」",
+    "update_settings": "修改設定",
+    "purge_removed_items": "永久刪除「{name}」"
+  },
+  "members": {
+    "name": "名稱",
+    "description": "說明",
+    "source": "來源",
+    "licence_id": "授權",
+    "protected": "不離開這台電腦",
+    "scope": "歸屬",
+    "project_id": "歸屬",
+    "character_id": "歸屬",
+    "tags": "標籤",
+    "group_ids": "群組",
+    "removed_at": "移除狀態",
+    "removal_period_days": "保留天數"
   },
   "divider": {
     "collapse": "收合{panel}",
@@ -30,7 +284,17 @@
     },
     "tool": {
       "name": "名稱",
-      "version": "後端版本"
+      "version": "後端版本",
+      "about": "關於",
+      "removal": "已移除的內容",
+      "removalOn": "過了保留期限就永久刪除已移除的內容",
+      "removalDays": "保留天數",
+      "days": "天",
+      "removalDue": "改成這個天數後，下次檢查時會永久刪除 {count} 項已移除的內容。",
+      "warnings": {
+        "network_drive": "資料資料夾在網路磁碟上，資料庫可能損壞。建議改放在這台電腦的磁碟。",
+        "cloud_folder": "資料資料夾在會同步到雲端的資料夾裡，同步程式可能弄壞資料庫。建議移到不同步的資料夾。"
+      }
     },
     "appearance": {
       "label": "外觀",
@@ -41,14 +305,34 @@
   },
   "notFound": {
     "title": "找不到這個頁面",
-    "body": "這個位址沒有對應的畫面。",
-    "home": "回到專案清單"
+    "body": "這個位址沒有對應的畫面。可以從左上角的選單開啟專案。",
+    "home": "回到上次的專案"
   },
   "errors": {
     "unreachable": "連不上後端。",
     "untranslated": "{title}：{detail}",
     "http_error": "請求失敗（{status}）。",
     "invalid_request": "送出的內容不符合要求。",
-    "internal_error": "後端發生錯誤，詳細內容記錄在後端的 log。"
+    "internal_error": "後端發生錯誤，詳細內容記錄在後端的 log。",
+    "project_not_found": "找不到這個專案。",
+    "project_removed": "這個專案已經移除，還原之後才能修改。",
+    "project_not_removed": "這個專案沒有被移除。",
+    "character_not_found": "找不到這個角色。",
+    "character_removed": "這個角色已經移除，還原之後才能修改。",
+    "character_not_removed": "這個角色沒有被移除。",
+    "asset_not_found": "找不到這個素材。",
+    "asset_removed": "這個素材已經移除，還原之後才能修改。",
+    "asset_not_removed": "這個素材沒有被移除。",
+    "asset_content_missing": "這個素材的檔案不在資料資料夾裡。",
+    "group_not_found": "找不到這個群組。",
+    "group_name_taken": "已經有同名的群組。",
+    "licence_not_found": "找不到這筆授權。",
+    "licence_not_editable": "這筆授權不是手動輸入的，不能修改。",
+    "upload_not_found": "找不到上傳的檔案，請重新上傳。",
+    "model_files_mismatch": "檔案和這個模型格式列出的不一樣：{detail}",
+    "insufficient_storage": "磁碟空間不夠放這個檔案。",
+    "item_not_removed": "只有已經移除的內容才能永久刪除。",
+    "action_not_found": "找不到這筆操作紀錄。",
+    "action_not_next": "這一步已經不是下一個可以復原或重做的操作，畫面已更新。"
   }
 }
