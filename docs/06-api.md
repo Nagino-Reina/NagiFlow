@@ -469,7 +469,19 @@ The audio itself is read with `get_asset_content` (section 9.1), which answers r
 
 **Notices.** The end of each subtask of `generate_speech` reaches the interface as a `progress` event that names the sentence's segment, on which the interface reads that sentence again. The other changes send `changed` for `manuscript` as in section 9.3; a change of a voice or a rule names no part, and the interface reads the part it shows again.
 
-**Codes added** by sections 9.3 and 9.4:
+### 9.5 Joining and audio output
+
+Designed on 2026-12-10; the screen is in [F06](features/06-joining-and-audio-output.md). Confirming a part is `set_review` on the part's segment, and the outputs of a part are read with `list_candidates` (section 9.4). The pauses, the format and the tags are set with `update_manuscript`, which takes the output fields of `manuscript` (05 section 12).
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_output_parts` | `GET /api/manuscripts/{id}/output-parts` | — | The parts that are output as one file each, in order: `sequence`, `title` with the chapter's, `segment_id`, `sentence_count`, `passed_count`, `missing_count`, the sentences without a selected take, `duration` of the joined audio in flicks, `confirmed`, `output_state`, one of `none`, `working`, `current`, `stale`, `failed`, and `output`, the selected output with its asset and `loudness`. Besides: `book`, the same for the whole book as one file, and `ffmpeg`, the path found or null | Reads |
+| `output_audio` | `POST /api/manuscripts/{id}/output` | One of `part_ids`; `needed` set to true for every part whose output is missing or stale; `book` set to true for the whole book as one file; `sentence_ids` for a sample | 202 with the task and `parts`, how many it covers. 409 `nothing_to_output`; 409 `output_sentences_missing` naming the parts; 409 `ffmpeg_not_found` | Starts long work |
+| `download_outputs` | `GET /api/manuscripts/{id}/outputs` | Query: `part_id`, repeatable; every part when left out | A ZIP archive of the selected output of each part, written without compression as it is sent. 409 `nothing_to_download` | Reads |
+
+**Notices.** The end of each part's subtask is a `progress` event naming the part's segment. A change of a pause, a volume, a tag or a take changes `output_state` without a notice of its own: the interface reads `list_output_parts` again on the `changed` notice of `manuscript`.
+
+**Codes added** by sections 9.3 to 9.5: besides those below, 409 `nothing_to_output`, `output_sentences_missing`, `ffmpeg_not_found`, `nothing_to_download`.
 
 | Status | Codes |
 |---|---|

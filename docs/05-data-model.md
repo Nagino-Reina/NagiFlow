@@ -454,6 +454,13 @@ One per manuscript; a project may have several.
 | text_voice_id | Uuid | The voice of body text (F05 section 2.2) | Foreign key to `speech_voice`, nullable |
 | title_voice_id | Uuid | The voice of headings | Foreign key to `speech_voice`, nullable |
 | reading_notation | Enum | `zhuyin` or `pinyin`: how readings are shown | Not null, default `zhuyin` |
+| pause_clause, pause_sentence, pause_paragraph, pause_title | Float | Seconds of silence after a sentence that ends a clause, after a sentence, after a paragraph, and around a heading ([F06](features/06-joining-and-audio-output.md) section 2.1) | Not null, defaults 0.3, 0.5, 0.9, 1.2 |
+| lead_in, tail | Float | Seconds of silence at the start and the end of an output file | Not null, defaults 0.5, 1 |
+| output_format | String | `m4a`, `mp3`, `flac` or `wav` | Not null, default `m4a` |
+| output_channels | Integer | 1 or 2 | Not null, default 1 |
+| book_title, author, narrator | String | Tags of the outputs; `book_title` null takes the asset's name | Nullable |
+| cover_asset_id | Uuid | The cover image | Foreign key to `asset`, nullable |
+| book_segment_id | Uuid | The segment of the whole book as one file (FR-3.11) | Foreign key to `segment`, nullable |
 
 ### manuscript_source
 
@@ -579,5 +586,7 @@ The outline of a piece of audio, kept so that the browser draws a waveform witho
 **What needs generating.** A sentence's inputs are hashed as F05 section 4 lists them; the hash is recorded on each candidate (`candidate.inputs_hash`), and a sentence needs generating when it has no selected candidate or the hash of its inputs as they stand differs from its selected candidate's. The comparison is made when sentences are listed; no flag is stored (ADR-0025 decision 6).
 
 **Passed.** `review.passed` on a sentence's segment is the creator's pass. It is shown only while the sentence does not need generating; the row is kept, so that passing again after a change is one key.
+
+**The output of a part.** A part without parts under it has a segment of the step `section-output`, made when the part is first listed for output, with a row of `segment_dependency` for each of its sentences' segments. Its candidates are the files output; `review.passed` on it is the creator's confirmation of the section; an output is out of date when the hash of F06 section 4 differs from its selected candidate's. What was measured on a file is kept in `generation.returned` under `loudness`: the integrated loudness, the true peak, the gain applied and whether a limiter was used.
 
 **The checks of a take** (ADR-0012 decision 7) are kept in `generation.returned` with what the module stated, under `checks`: the names of the checks that failed and the measured values.

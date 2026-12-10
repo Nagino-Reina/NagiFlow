@@ -55,6 +55,11 @@ These values are part of the code and are listed here so that they are found in 
 | Sentence length that the check before generation reports | 80 characters | F05 section 2.6 |
 | Sentences decoded ahead while a part is played on | 3 | F05 section 3 |
 | Points of a waveform outline | 100 a second | F05 section 4 |
+| Silence left at each end of a take | 0.03 s | [F06](features/06-joining-and-audio-output.md) section 2.1; the value of the scripts a book was produced with, as are the next two |
+| Silence inside a take after an enumeration comma, a comma, and a full stop | 0.16 s, 0.3 s, 0.5 s | F06 section 2.1 |
+| Silence inside a take that matches no punctuation | Kept between 0.28 s and 0.45 s | F06 section 2.1 |
+| Fade at each end of a take when it is joined | 5 ms | F06 section 2.4; to be confirmed by listening |
+| Loudness target and limit of the true peak | −16 LUFS, −1.5 dBTP | FR-5.7 |
 
 ## 4. Settings of the tool
 
@@ -65,5 +70,6 @@ These are kept in the database and read and changed through the HTTP API ([06](0
 | `removal_period_days` | `30` | The number of days after which removed content is deleted for good, a whole number of at least 1; `null` switches the deletion off, and removed content then stays until the creator deletes it ([ADR-0030](adr/0030-when-an-operation-asks-for-confirmation.md) decision 3) |
 | `queue_paused` | `false` | While true, running subtasks finish and no further one starts ([F02](features/02-tasks-and-system-resources.md) section 2.2). Kept here so that it holds across a restart |
 | `idle_module_minutes` | `10` | The minutes after which a loaded module that has had no work is ended to free its memory, a whole number of at least 1; `null` keeps modules loaded until room is needed ([04](04-architecture.md) section 4.3). The default is SwarmUI's for freeing graphics memory |
+| `ffmpeg_path` | `null` | The path of the FFmpeg executable; `null` looks for `ffmpeg` on the system's search path ([F06](features/06-joining-and-audio-output.md) section 2.4; [ADR-0011](adr/0011-audio-output.md) decision 1) |
 
 A period made shorter applies to what is already removed: content removed longer ago than the new length is deleted at the next check. The interface says so where the setting is changed.

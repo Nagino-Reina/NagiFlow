@@ -9,5 +9,6 @@ One doc per major capability, in an independent numbering series (from 01, Doc I
 | 03 | [Modules](03-modules.md) | FR-7.1, FR-7.4, FR-7.11 (engines) |
 | 04 | [Manuscript](04-manuscript.md) | FR-2.1, FR-2.5 |
 | 05 | [Speech Generation and Review](05-speech-generation-and-review.md) | FR-3.1 to FR-3.3, FR-1.4, FR-1.6 |
+| 06 | [Joining and Audio Output](06-joining-and-audio-output.md) | FR-3.4, FR-3.8, FR-3.11, FR-5.7 |
 
 To add: copy the [feature-spec template](00-feature-spec-template.md), take the highest number + 1.

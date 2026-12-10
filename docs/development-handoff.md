@@ -978,10 +978,20 @@ approved.
     GPT-SoVITS module has to declare `readings` and its own parameters, and
     its cut method inside the engine differs from the one a book was
     produced with.
+- 2026-12-10, design of subsystem 7 (joining and audio output), without code:
+  [F06](features/06-joining-and-audio-output.md); output fields of
+  `manuscript` in 05 section 12; 06 section 9.5; `ffmpeg_path` and fixed
+  values in 11. Decided there: playing a part on in the manuscript step is
+  the preview of the joined file; the output of a part is a candidate of the
+  part's segment and "out of date" is the hash comparison; pauses inside a
+  sentence are evened when a take is recorded; outputs leave as downloads,
+  one archive for all; soxr converts the sample rate. To settle by
+  listening: the 5 ms fade. Not confirmed from an official page: which
+  chapter marks Apple's players read (both kinds are written).
 - Next bounded task: the code of subsystem 4, backend first (the scheduler
   with a kind of work for installing a module, the figures of the computer,
   the operations of 06 section 9.2), then the status bar, `/tasks` and
-  `/settings/modules`; then the code of subsystems 5 and 6.
+  `/settings/modules`; then the code of subsystems 5 to 7.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.
