@@ -863,9 +863,27 @@ approved.
     from real use. The screens of F01 section 2 are therefore a first
     version to build and then revise, not a settled design; ADR-0031 and
     ADR-0032 were set to Accepted. The demo page was deleted.
-- Next bounded task: a plan for the code of subsystem 3
-  ([13](13-roadmap.md)), which builds the screens so that they are cheap to
-  change.
+- The plan for the code of subsystem 3 ([13](13-roadmap.md)) followed, built so
+  that the screens are cheap to change. Its backend was committed on
+  2026-12-08 (`c229d23`, `df228be`, `337724d`: the database and migrations,
+  projects, characters, groups, settings, undo and redo, uploads, assets,
+  licences, tags and deleting for good, with tests under `tests/api/`). The
+  session that wrote it ended with the screens part-written and not committed,
+  and without an entry here.
+- 2026-12-10: the user changed the working arrangement; it is in
+  [AGENT.md](../AGENT.md) under "Working arrangement until the first version".
+  The first version covers stages 1 to 3; the agent designs and builds without
+  sending plans or designs for approval and puts only decisions that affect the
+  overall structure to the user; local commits, experiments and installing
+  engines and models are allowed without asking. Should requirements within
+  scope are chosen by the agent: those whose absence would put the tool below
+  comparable products, and those that would make it clearly better at a
+  reasonable cost. The user handed the uncommitted screens of subsystem 3 to
+  the agent. Checked that day on those files as found: `npm run type-check`
+  clean, `npm run test:unit -- --run` 36 passed, `npm run lint` clean.
+- Next bounded task: finish and commit the screens of subsystem 3, then
+  subsystem 4, after the structural decisions gathered on 2026-12-10 are ruled
+  on.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

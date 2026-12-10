@@ -12,7 +12,8 @@ The user's current instructions take precedence.
 3. Read the [documentation index](docs/README.md), the owning document and
    applicable directory rules. Work follows a fixed order: requirements, evaluation
    of existing solutions (ADRs), architecture, implementation. Do not start a stage
-   before the documents of the stage before it are approved.
+   before the documents of the stage before it are written; who approves them is
+   set in [Working arrangement](#working-arrangement-until-the-first-version).
 4. Identify the authorized outcome and required evidence. Continue routine work
    within scope without repeated confirmation. Resolve material product ambiguity
    before implementing dependent behavior.
@@ -49,13 +50,33 @@ and commit messages in English; retain the language of existing non-English file
   provisional are not a premise until confirmed. No technology or model family
   outside the accepted ADRs is a premise; the Qt/PySide6 and MLT direction of the
   earlier design is historical.
-- Do not write new product code before the architecture stage is approved. After
-  that, subsystems follow the order in `docs/13-roadmap.md`, and a subsystem's
-  code waits for the approval of its design.
+- Subsystems follow the order in `docs/13-roadmap.md`. A subsystem's design is
+  written, from sources that were looked up, before its code.
   Maintaining the audiobook utilities in `tools/` for production work in progress
   continues when the user asks for it.
 - Preserve existing data and behavior tests. Work on copies; never run old and new
   writers against the same live data.
+
+## Working arrangement until the first version
+
+Set by the user on 2026-12-10. It holds until the first version is ready for the
+user to operate; the user then gives feedback from real use.
+
+- The first version covers stages 1 to 3 of `docs/03-requirements.md`:
+  audiobooks, AI images and videos. Character videos and 3D animation follow it.
+  `docs/13-roadmap.md` lists which Should requirements it includes and why.
+- Its bar: at or above the average of comparable products, and it reads as a
+  professional multimedia editing tool with the AI requirements implemented.
+- A decision that affects the overall structure, where a wrong choice would mean
+  redoing much work, is put to the user, gathered with others before the work
+  they block. Every other design choice is made by the agent, following the
+  design principles and the steps of `docs/13-roadmap.md`: sources are looked up
+  before a design is written, and the design is written before its code. Plans
+  and designs are not sent for approval.
+- Allowed without asking: local commits, experiments, and downloading,
+  installing and running engines and models on the development computer. A
+  source that needs a sign-in or the acceptance of terms is handed to the user.
+  Pushing to a remote is asked for first.
 
 ## Codex / Claude Code cooperation
 
@@ -97,4 +118,5 @@ Preserve existing user authorization; publication, new cloud destinations,
 destructive purges and untrusted-code installation need the relevant scope.
 
 Before finishing, inspect the final diff, update the shared handoff, and state
-tested results and remaining unknowns. Do not commit, push or publish unless asked.
+tested results and remaining unknowns. Do not push or publish unless asked; committing follows the
+[working arrangement](#working-arrangement-until-the-first-version).
