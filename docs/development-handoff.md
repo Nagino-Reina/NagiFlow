@@ -959,10 +959,29 @@ approved.
     confirmed and to be checked against the installed packages when the code
     is written: the Python name of NVML's call for the busy share of a card,
     and psutil's memory call in the installed version.
+- 2026-12-10, design of subsystems 5 and 6 (manuscript; speech generation and
+  review), written without code while the code of subsystem 4 was in work:
+  - [F04](features/04-manuscript.md) and
+    [F05](features/05-speech-generation-and-review.md); 05 section 12; 06
+    sections 9.3 and 9.4; fixed values in 11.
+  - Decided there: one step, "Manuscript", holds the text and its speech,
+    with one row per sentence; a voice is a named record of the manuscript;
+    readings are stored as Hanyu Pinyin with a tone digit; a reading rule is
+    a reading or other text for a phrase; the seed, the pause and the volume
+    are outside the hash of a sentence; marks are the creator's own; the
+    first version has no typo detector; a text is exported to CSV unchanged.
+  - Both checks of 13 step 5 are in F04 section 2.7 and F05 section 2.8.
+  - Not confirmed, to settle when the code is written: `regex` matching
+    `\p{Sentence_Break=STerm}` under Python 3.14; pypinyin on Python 3.14;
+    how a Chinese edition of Word names heading styles (outline level is
+    used); the direction of vertical PDF text from character origins. The
+    GPT-SoVITS module has to declare `readings` and its own parameters, and
+    its cut method inside the engine differs from the one a book was
+    produced with.
 - Next bounded task: the code of subsystem 4, backend first (the scheduler
   with a kind of work for installing a module, the figures of the computer,
   the operations of 06 section 9.2), then the status bar, `/tasks` and
-  `/settings/modules`.
+  `/settings/modules`; then the code of subsystems 5 and 6.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

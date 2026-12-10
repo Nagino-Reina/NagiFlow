@@ -229,7 +229,7 @@ A module checks the limits its engine sets on an input, such as the length of a 
 | `reference` | The reference recording: `path` of the recording; `text`, its transcript, which an engine may do without; `language` of the transcript, a BCP 47 tag |
 | `speed` | Factor, 1.0 for unchanged |
 | `seed` | Integer; the module returns the seed it used |
-| `readings` | Readings of individual characters, by position in `text`; their spelling is set with subsystem 6 |
+| `readings` | Readings of individual characters: a list of objects with `position`, counted in characters of `text` from 0, and `reading` in the spelling of [F05](features/05-speech-generation-and-review.md) section 4, such as `hao3`. The module converts the position and the spelling to what its engine takes |
 
 Each file returned is a WAV file; `properties` holds `sampleRate`, `channels` and `duration` in flicks ([05](05-data-model.md) section 2).
 

@@ -407,3 +407,72 @@ A module is answered with the fields of its table and these members besides: `st
 |---|---|
 | 404 | `task_not_found`, `module_not_found` |
 | 409 | `task_ended`, `task_not_ended`, `task_not_waiting`, `task_nothing_to_retry`, `module_installing`, `module_busy`, `module_not_loaded` |
+
+### 9.3 Manuscript
+
+Designed on 2026-12-10; the records are in [05](05-data-model.md) section 12, the screen in [F04](features/04-manuscript.md). Every operation that changes a manuscript is one action of its project and is covered by undo (05 section 10), except where the table says otherwise.
+
+A sentence is answered with the fields of `manuscript_sentence` and these members besides: `number`, its number in the manuscript; `flags`; `changed`, true when `imported_text` is set; and the members of section 9.4. A part is answered with its fields and `sentence_count`.
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_manuscripts` | `GET /api/projects/{id}/manuscripts` | — | The manuscripts of the project, each with its asset's `name`, its settings and its numbers of parts and sentences | Reads |
+| `get_manuscript` | `GET /api/manuscripts/{id}` | — | The manuscript with its sources in order. 404 `manuscript_not_found` | Reads |
+| `inspect_manuscript_files` | `POST /api/manuscripts/inspect` | `asset_ids` | For each file what an import would find: `converter`, `characters`, `headings` as a list of level and text, `tracked_changes`, and `problem` with a code when the file cannot be imported: `file_unreadable`, `file_protected`, `file_has_no_text`, `file_too_large`, `csv_invalid` | Reads |
+| `import_manuscript` | `POST /api/projects/{id}/manuscripts` | `name`; `files`, in order, each with `asset_id` and `choices`; or `manuscript_id` in place of `name` to add the files to a manuscript | The manuscript with `created`, the numbers of chapters, sections and sentences made. Nothing is kept when a file fails: 422 `manuscript_import_failed` with the file and the place | Changes, undo |
+| `update_manuscript` | `PATCH /api/manuscripts/{id}` | `name`, `text_voice_id`, `title_voice_id`, `reading_notation` | The manuscript | Changes, undo |
+| `list_manuscript_parts` | `GET /api/manuscripts/{id}/parts` | — | Every part in order, as a flat list with `parent_id`, and for each the numbers of section 9.4 | Reads |
+| `update_manuscript_part` | `PATCH /api/manuscript-parts/{id}` | `title` | The part | Changes, undo |
+| `split_manuscript_part` | `POST /api/manuscript-parts/split` | `sentence_id`, the first sentence of the new part; `level`, `chapter` or `section`; `title`, or `heading` set to true to make the sentence its heading | The new part | Changes, undo |
+| `merge_manuscript_parts` | `POST /api/manuscript-parts/{id}/merge` | — | The part before it, which now holds the sentences and sections of both. 409 `manuscript_part_is_first` | Changes, undo |
+| `list_manuscript_sentences` | `GET /api/manuscripts/{id}/sentences` | Query: `part_id`; `filter`, repeatable, one of `flagged`, `changed` and those of section 9.4; `page_size`, `page_token` | A page of sentences in order. With `part_id` and no `page_size`, every sentence of the part | Reads |
+| `get_manuscript_sentence` | `GET /api/manuscript-sentences/{id}` | — | The sentence. 404 `manuscript_sentence_not_found` | Reads |
+| `create_manuscript_sentence` | `POST /api/manuscript-sentences` | `after_id`, `text`, `starts_paragraph` | The sentence | Changes, undo |
+| `update_manuscript_sentence` | `PATCH /api/manuscript-sentences` | `ids`; `revision` when one sentence's `text` is set; any of `text`, `starts_paragraph`, `kind`, and of section 9.4 `spoken_text`, `voice_id`, `speed`, `pause_after`, `gain_db`; `restore` set to true to return to the imported text | The sentences. 409 `manuscript_sentence_changed` with the current sentence when `revision` is not its revision | Changes, undo |
+| `split_manuscript_sentence` | `POST /api/manuscript-sentences/{id}/split` | `at`, the number of characters in the first of the two; `revision` | The two sentences. The first keeps the identifier, the flags before `at` and the imported text; neither has a selected take | Changes, undo |
+| `merge_manuscript_sentences` | `POST /api/manuscript-sentences/{id}/merge` | — | The sentence before it, holding the text of both. 409 `manuscript_sentence_is_first` for the first of a part | Changes, undo |
+| `delete_manuscript_sentences` | `POST /api/manuscript-sentences/delete` | `ids` | `deleted` | Changes, undo |
+| `add_manuscript_flag` | `POST /api/manuscript-sentences/{id}/flags` | `start` and `length`, optional; `note` | The sentence | Changes, undo |
+| `remove_manuscript_flag` | `DELETE /api/manuscript-flags/{id}` | — | The sentence | Changes, undo |
+| `export_manuscript` | `POST /api/manuscripts/{id}/export` | — | The asset of the CSV file written (F04 section 4), which the interface then downloads (section 3.2) | Changes, no undo: the file is an asset that is removed like any other |
+
+**Notices.** Every change sends `changed` for `manuscript` with the manuscript's identifier, and with the identifiers of the parts whose sentences changed, so that a tab showing another part reads nothing again.
+
+### 9.4 Speech generation and review
+
+Designed on 2026-12-10; the screen is in [F05](features/05-speech-generation-and-review.md). The operations on candidates, selections, reviews and marks take a segment and are the same for every kind of work; they are listed here because speech is the first to use them.
+
+A sentence carries, besides the members of section 9.3: `state`, one of `none`, `working`, `current`, `stale`, `failed` (F05 section 2.1), where `failed` means that the selected take failed a check or the last generation failed, with `problem` giving the reason; `passed`; `selected`, the selected candidate with its asset, duration and checks, or null; `candidate_count`; `marks`; `readings`, the readings in force with the source of each, `rule` or `sentence`; `voice_name`; `advice`, the reasons of F05 section 2.6. A part carries `passed_count` and `stale_count` beside `sentence_count`. The filters added to `list_manuscript_sentences` are `no_take`, `stale`, `failed`, `marked` with `mark_kind_id` optional, `not_passed` and `advised`.
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_speech_voices` | `GET /api/manuscripts/{id}/voices` | — | The voices, each with `sentence_count`, the sentences that use it, and `problem` when it cannot generate: `voice_model_missing`, `voice_reference_missing`, `voice_reference_length`, `no_module_for_model`, or a reason of section 9.2's `waits_for` | Reads |
+| `create_speech_voice` | `POST /api/manuscripts/{id}/voices` | The fields of `speech_voice`; `copy_of` to start from another | The voice. The first voice of a manuscript becomes both of its defaults | Changes, undo |
+| `update_speech_voice` | `PATCH /api/speech-voices/{id}` | The fields | The voice | Changes, undo |
+| `delete_speech_voice` | `DELETE /api/speech-voices/{id}` | — | Nothing. 409 `speech_voice_in_use` while a sentence or a default names it | Changes, undo |
+| `describe_speech_parameters` | `GET /api/speech-voices/parameters` | Query: `model_asset_id` or `module_name` | The module that would generate, the common parameters it supports and the schema of its own ([15](15-module-protocol.md) section 11) | Reads |
+| `generate_speech` | `POST /api/manuscripts/{id}/generate` | One of `sentence_ids`, `part_id`, or neither for the manuscript; `scope`: `needed`, the sentences without a take or stale, or `again`, one more take of each; `voice_id`, to try a voice | 202 with the task (section 9.2) and `sentences`, how many it covers. 409 `nothing_to_generate`; 409 `speech_cannot_generate` with the voice's `problem` | Starts long work |
+| `list_reading_rules` | `GET /api/manuscripts/{id}/reading-rules` | — | The rules, each with `sentence_count`, the sentences that contain its phrase, and `stale_count` of those | Reads |
+| `preview_reading_rule` | `POST /api/manuscripts/{id}/reading-rules/preview` | `phrase` | `sentence_count`, the first sentences that contain it, and the rules that already cover part of it | Reads |
+| `create_reading_rule`, `update_reading_rule`, `delete_reading_rule` | `POST /api/manuscripts/{id}/reading-rules`; `PATCH` and `DELETE /api/reading-rules/{id}` | The fields of `reading_rule` | The rule. 422 `invalid_reading` | Changes, undo |
+| `suggest_readings` | `GET /api/readings` | Query: `text` | For each character of the text with more than one reading: its readings in order, in the stored spelling and in Zhuyin | Reads |
+| `set_sentence_readings` | `PUT /api/manuscript-sentences/{id}/readings` | `readings`, each with `position` and `reading`, in either notation; the list replaces the sentence's own | The sentence. 422 `invalid_reading` | Changes, undo |
+| `list_candidates` | `GET /api/segments/{id}/candidates` | — | The candidates of the segment, oldest first, each with its asset, `duration`, `checks`, `settings` as generated, `current`, whether it was made from the inputs as they stand, and `rank`, its position in the selection or null | Reads |
+| `select_candidate` | `POST /api/segments/{id}/select` | `asset_id`; `rank`, 1 when left out; or `asset_id` with `rank` null to take it out of the ranking | The selection of the segment | Changes, undo |
+| `set_review` | `POST /api/segments/review` | `segment_ids`, `passed` | The reviews | Changes, undo |
+| `list_mark_kinds`, `create_mark_kind`, `update_mark_kind`, `delete_mark_kind` | `GET` and `POST /api/projects/{id}/mark-kinds`; `PATCH` and `DELETE /api/mark-kinds/{id}` | `name`, `colour` | The kind. Deleting a kind keeps its marks as notes | Changes, undo |
+| `add_segment_mark` | `POST /api/segments/marks` | `segment_ids`; `kind_id` or `text` or both; `start` and `end` for a stretch, with one segment | The marks | Changes, undo |
+| `update_segment_mark`, `remove_segment_mark` | `PATCH` and `DELETE /api/segment-marks/{id}` | `kind_id`, `text`, `start`, `end` | The mark | Changes, undo |
+| `get_audio_peaks` | `GET /api/assets/{id}/peaks` | — | `points_per_second`, `duration` in flicks and `peaks`, the lowest and highest value of each point as integers from −128 to 127. Computed and kept on the first request for an audio asset that has none | Reads |
+
+The audio itself is read with `get_asset_content` (section 9.1), which answers ranges and marks the content as unchanging.
+
+**Notices.** The end of each subtask of `generate_speech` reaches the interface as a `progress` event that names the sentence's segment, on which the interface reads that sentence again. The other changes send `changed` for `manuscript` as in section 9.3; a change of a voice or a rule names no part, and the interface reads the part it shows again.
+
+**Codes added** by sections 9.3 and 9.4:
+
+| Status | Codes |
+|---|---|
+| 404 | `manuscript_not_found`, `manuscript_part_not_found`, `manuscript_sentence_not_found`, `speech_voice_not_found`, `reading_rule_not_found`, `segment_not_found`, `candidate_not_found`, `mark_kind_not_found` |
+| 409 | `manuscript_sentence_changed`, `manuscript_sentence_is_first`, `manuscript_part_is_first`, `speech_voice_in_use`, `nothing_to_generate`, `speech_cannot_generate` |
+| 422 | `manuscript_import_failed`, `invalid_reading` |

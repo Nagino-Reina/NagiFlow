@@ -437,3 +437,147 @@ A foreign key refuses the deletion of the row it refers to, except where the tab
 - A list in order of creation reads the rows by `id`: an identifier of UUID version 7 begins with its time, and its stored form of 32 hexadecimal characters sorts the same way, so the primary key serves as the index and as the position a page continues from ([06](06-api.md) section 4).
 - A search by part of a name is a `LIKE` with the text between wildcards, which SQLite matches without regard to case for ASCII letters only. Full-text search was not used: the tokenizer of SQLite's FTS5 that matches parts of words finds nothing for a query "of fewer than 3 unicode characters" ([FTS5](https://sqlite.org/fts5.html#the_trigram_tokenizer)), and a search for a Chinese name is often two characters. Immich, InvokeAI and ComfyUI search names the same way, as read on 2026-12-08. The index on `name` serves sorting, not this search; the time of the search is measured with the code on a table of several hundred thousand rows.
 - `group` is a reserved word of SQL, which SQLAlchemy quotes; a statement written by hand in a migration has to quote it too.
+
+## 12. Tables of the manuscript and its speech
+
+Designed on 2026-12-10 with the subsystems of manuscript import and of speech generation and review; the screens are in [F04](features/04-manuscript.md) and [F05](features/05-speech-generation-and-review.md). They follow section 5: a manuscript is an asset held as records, and each sentence has a segment for its speech. Every table has `id` (Uuid, primary key) unless a primary key is named.
+
+### manuscript
+
+One per manuscript; a project may have several.
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| asset_id | Uuid | The asset that is this manuscript; its name, project and removal are the asset's | Foreign key to `asset`, unique |
+| quoted_terminator_ends | Boolean | Whether a sentence terminator inside quotation marks ends a sentence ([ADR-0009](adr/0009-manuscript-import.md) decision 6) | Not null, default true |
+| ellipsis_ends | Boolean | Whether an ellipsis ends a sentence | Not null, default false |
+| text_voice_id | Uuid | The voice of body text (F05 section 2.2) | Foreign key to `speech_voice`, nullable |
+| title_voice_id | Uuid | The voice of headings | Foreign key to `speech_voice`, nullable |
+| reading_notation | Enum | `zhuyin` or `pinyin`: how readings are shown | Not null, default `zhuyin` |
+
+### manuscript_source
+
+A file the manuscript was made from, so that a sentence can name its place in the original (FR-2.1).
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| manuscript_id | Uuid | | Foreign key to `manuscript`, not null |
+| asset_id | Uuid | The imported file | Foreign key to `asset`, not null |
+| ordinal | Integer | Its place in the order of joining | Unique with `manuscript_id` |
+| converter | String | `docx`, `pdf`, `text` or `csv`, and its version, so that a later change of a converter can be told from the result | Not null |
+| choices | JSON | What the creator chose at import, such as `tracked_changes`: `accepted` or `rejected` | Nullable |
+| imported_at | DateTime | | Not null |
+
+### manuscript_part
+
+A chapter or a section. A part without parts under it is what is joined and output as one file.
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| manuscript_id | Uuid | | Foreign key to `manuscript`, not null |
+| parent_id | Uuid | The chapter of a section; null for a chapter | Foreign key to `manuscript_part`, nullable |
+| position | Float | Its place among the parts of the same parent | Not null |
+| title | String | Shown in the contents. For a part whose heading is a sentence, the text of that sentence | Not null |
+| segment_id | Uuid | The segment of its output, made by the subsystem of joining and output | Foreign key to `segment`, nullable |
+
+### manuscript_sentence
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| manuscript_id | Uuid | | Foreign key to `manuscript`, not null |
+| part_id | Uuid | | Foreign key to `manuscript_part`, not null |
+| position | Float | Its place among the sentences of its part; a sentence put between two takes a value between theirs | Not null; indexed with `part_id` |
+| starts_paragraph | Boolean | True on the first sentence of a paragraph | Not null |
+| kind | Enum | `title`, the heading of its part, or `text` | Not null |
+| text | String | The sentence. As imported unless the creator changed it | Not null |
+| imported_text | String | The text as imported, set when the creator first changes `text` | Nullable |
+| source_id | Uuid | The file it came from | Foreign key to `manuscript_source`; null for a sentence added by hand |
+| source_place | JSON | Where in the file: for docx the paragraph and the characters within it, for PDF the page and the characters, for CSV the row | Nullable |
+| annotations | JSON | What the original carried beside the text: each with the characters concerned, a `kind` of `ruby` or `footnote`, and the content (ADR-0009 decision 3) | Nullable |
+| start, end | Integer | Flicks in the recording, for a manuscript made from a recording ([ADR-0014](adr/0014-speaker-diarization.md) decision 8) | Nullable |
+| speaker | String | The speaker's label, for the same | Nullable |
+| segment_id | Uuid | The segment of its speech | Foreign key to `segment`, unique, not null |
+| spoken_text | String | The text sent to the engine where it differs from `text` (FR-3.2) | Nullable |
+| voice_id | Uuid | Its own voice | Foreign key to `speech_voice`, nullable |
+| speed | Float | Its own speed | Nullable |
+| pause_after | Float | Seconds of silence after it when its part is joined; null takes the rule of the subsystem of joining | Nullable |
+| gain_db | Float | Change of its volume when its part is joined | Nullable |
+| revision | Integer | Raised by every change, so that a save made from an older state is refused | Not null, default 0 |
+
+The number of a sentence in the book is counted from the order of parts and positions and is not stored. A sentence removed by the creator is deleted with its segment's review and marks; its takes stay as assets of the project, and undo restores the row from the action's `changes` (section 10).
+
+### manuscript_flag
+
+Something the creator or an assistant noted as wrong in the original (FR-2.1).
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| sentence_id | Uuid | | Foreign key to `manuscript_sentence`, not null |
+| start, length | Integer | The characters of `text` concerned | Nullable |
+| note | String | Such as the character that was meant | Not null |
+| created_at | DateTime | | Not null |
+
+### speech_voice
+
+What a sentence is spoken with (F05 section 2.2).
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| manuscript_id | Uuid | | Foreign key to `manuscript`, not null |
+| name | String | | Not null; unique with `manuscript_id` |
+| model_asset_id | Uuid | The voice model; null for a module that brings its own ([ADR-0026](adr/0026-choosing-the-module-for-a-step.md) decision 4) | Foreign key to `asset`, nullable |
+| reference_asset_id | Uuid | The reference recording | Foreign key to `asset`, nullable |
+| reference_text | String | What is said in the reference recording | Nullable |
+| language | String | A BCP 47 tag | Not null |
+| speed | Float | | Not null, default 1 |
+| module_name | String | Set when the creator fixed the module; null follows the default of the function | Nullable |
+| parameters | JSON | The module's further parameters, valid against its schema | Nullable |
+
+### reading_rule
+
+A reading decided for the whole manuscript (FR-3.3).
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| manuscript_id | Uuid | | Foreign key to `manuscript`, not null |
+| phrase | String | The characters it applies to | Not null; unique with `manuscript_id` |
+| kind | Enum | `reading`: one character of the phrase is read as given; `alias`: other text is sent in place of the phrase | Not null |
+| offset | Integer | For `reading`: which character of the phrase, from 0 | Nullable |
+| value | String | The reading, as F05 section 4 spells it, or the text to send | Not null |
+
+### sentence_reading
+
+A reading set on one sentence, which wins over a rule.
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| sentence_id | Uuid | | Foreign key to `manuscript_sentence`; primary key with `position` |
+| position | Integer | The character of the text sent to the engine, from 0 | |
+| character | String | The character there, so that a reading left behind by a change of the text is recognised and dropped | Not null |
+| reading | String | | Not null |
+
+### mark_kind
+
+The creator's own marks (F05 section 2.4). `segment_mark` gains `kind_id`, a foreign key to `mark_kind`, nullable for a note without a mark.
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| project_id | Uuid | | Foreign key to `project`, not null |
+| name | String | | Not null; unique with `project_id` |
+| colour | String | One of the interface's named colours | Not null |
+
+### audio_peaks
+
+The outline of a piece of audio, kept so that the browser draws a waveform without the file ([ADR-0013](adr/0013-waveform-and-playback.md) decision 4).
+
+| Field | Type | Description | Constraints |
+|---|---|---|---|
+| asset_id | Uuid | | Primary key; foreign key to `asset` |
+| points_per_second | Integer | 100 | Not null |
+| data | Binary | For each point the lowest and the highest sample of the first channel, as two signed 8-bit values | Not null |
+
+**What needs generating.** A sentence's inputs are hashed as F05 section 4 lists them; the hash is recorded on each candidate (`candidate.inputs_hash`), and a sentence needs generating when it has no selected candidate or the hash of its inputs as they stand differs from its selected candidate's. The comparison is made when sentences are listed; no flag is stored (ADR-0025 decision 6).
+
+**Passed.** `review.passed` on a sentence's segment is the creator's pass. It is shown only while the sentence does not need generating; the row is kept, so that passing again after a change is one key.
+
+**The checks of a take** (ADR-0012 decision 7) are kept in `generation.returned` with what the module stated, under `checks`: the names of the checks that failed and the measured values.

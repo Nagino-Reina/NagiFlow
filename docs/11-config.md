@@ -48,6 +48,13 @@ These values are part of the code and are listed here so that they are found in 
 | How long the progress events of an ended task are kept | One hour | 04 section 4.5 |
 | How often the figures of the computer are read | Every second while a page follows the event stream | 04 section 4.6 |
 | Free space of the data folder's disk under which the status bar warns | 10 GiB | 04 section 4.6; [F02](features/02-tasks-and-system-resources.md) section 2.1 |
+| Unpacked size above which a docx file is refused | 200 MiB | [F04](features/04-manuscript.md) section 3 |
+| Length above which a sentence is cut again at secondary punctuation | 80 characters | F04 section 5; [ADR-0009](adr/0009-manuscript-import.md) decision 6 |
+| A take counts as silent | Peak under 0.01 of full scale, or RMS under 0.001: the limits of the scripts a book was produced with | [F05](features/05-speech-generation-and-review.md) section 2.6 |
+| A take's length counts as out of proportion | Characters a second under half or over twice the median of the run | F05 section 2.6 |
+| Sentence length that the check before generation reports | 80 characters | F05 section 2.6 |
+| Sentences decoded ahead while a part is played on | 3 | F05 section 3 |
+| Points of a waveform outline | 100 a second | F05 section 4 |
 
 ## 4. Settings of the tool
 
