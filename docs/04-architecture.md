@@ -159,6 +159,77 @@ The rules decided for every kind of long work ([ADR-0005](adr/0005-job-schedulin
 - Progress events are written to a table and pushed to the browser as Server-Sent Events; a browser that reconnects continues from the last event it received.
 - Output never overwrites earlier output. Records and files are written so that a record never points at a file that is not complete.
 
+The parts below were designed on 2026-12-10 with the subsystem for tasks and scheduling; the screens are in [F02](features/02-tasks-and-system-resources.md) and [F03](features/03-modules.md). The figures they name are in [11 Configuration](11-config.md) section 3.
+
+### 4.1 What a task is to the scheduler
+
+The scheduler runs any long work the same way, so that a subsystem adds a kind of work without changing it.
+
+- An operation that starts long work creates a task with its subtasks in one transaction and answers at once. The task names its kind of work, the module function it needs where it needs one, the tasks whose results it waits for, and a summary for the list.
+- Each kind of work registers one routine with the scheduler, which runs one subtask: it reads the subtask's input, does the work or sends it to a module, and returns the asset that resulted. The scheduler owns everything else: order, starting and ending modules, states, progress, retrying and cancelling.
+- The module of a task is chosen when its first subtask is about to run, by the rule of [ADR-0026](adr/0026-choosing-the-module-for-a-step.md), so that a default changed while the task waits is followed.
+- Tasks that use a module with graphics memory run one at a time. On the baseline card two engines computing at once would each slow the other, and Ollama, read on 2026-12-10, likewise brings one waiting request at a time to a running model (`processPending` in [`sched.go`](https://github.com/ollama/ollama/blob/main/server/sched.go)). Tasks that use no such module, such as an installation or an output by FFmpeg, run beside them, up to the number in 11.
+- A subtask that fails does not stop its task: the others run, and the task ends as failed with the failures listed. After several failures in a row the task stops, since the cause is then the engine and not the input.
+
+### 4.2 Which waiting task runs next
+
+The order has to reload models as little as possible without ever overriding the creator ([ADR-0017](adr/0017-graphics-memory-sharing.md) decisions 5 and 6).
+
+Every task has a place in one order: a new task is placed last, and a task the creator moves is marked as placed by the creator. Among the waiting tasks whose awaited tasks have finished and whose module can be started, the scheduler takes, in this order:
+
+1. The first task in the order, if the creator placed it.
+2. Otherwise, of the tasks before the first one the creator placed: the first whose module is loaded; failing that, the first whose module fits beside the loaded ones; failing that, the first.
+3. A task that has been passed over under rule 2 for longer than the limit in 11 is taken as if the creator had placed it, so that a steady supply of work for a loaded module cannot hold another task back for good.
+
+The scheduler changes no task's place: the list the creator sees is the order, and rule 2 only chooses within it. None of the comparable tools read reorders waiting work to save reloads; each takes work as it arrives and unloads what is idle when room is needed. The rule above is therefore this project's own and the simplest that meets the two decisions; ADR-0017 holds it revisable if the orders it produces surprise the creator.
+
+### 4.3 Graphics memory and system memory
+
+- **The room there is.** Before a module is loaded the scheduler reads the free graphics memory of the whole card and takes off a margin; what is left is the budget sent with `load` ([15](15-module-protocol.md) section 6). The reading is of the whole card because the memory of one process cannot be read under WDDM ([NVML](https://docs.nvidia.com/deploy/nvml-api/latest/api/structnvmlProcessInfo__t.html): "Under WDDM, NVML_VALUE_NOT_AVAILABLE is always reported"), and because other programs' use of the card is then counted without the tool knowing of them.
+- **The margin** is the amount ComfyUI keeps back on Windows, 600 MiB, for the same reason it gives: on Windows a card that is nearly full spills into shared memory and slows greatly ([`model_management.py`](https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/model_management.py), `EXTRA_RESERVED_VRAM`). InvokeAI's documentation advises switching that spilling off in the driver for the same reason ([low-VRAM mode](https://v6.invoke.ai/configuration/low-vram-mode/)).
+- **Whether a module fits.** A module fits when one of its ways of running needs no more than the budget, by the figure measured on this computer where there is one and the declared figure otherwise ([05](05-data-model.md) `module_memory`).
+- **Making room.** When the module of the next task does not fit, idle modules are ended, the one used longest ago first, until it does. After ending a process the scheduler waits for the card's figure to show the memory as free, up to the limit in 11, because the figure lags (Ollama waits in the same way, `waitForVRAMRecovery`).
+- **When it still does not fit** with every other module ended, the task fails with what it needs and what was free.
+- **Measuring.** While a module runs with no other module loaded, the rise of the card's used memory over the reading before its `load` is kept as its measured figure when it exceeds the one held.
+- **Running out all the same.** A subtask answered with `OutOfMemory` is run once more with the other modules ended, and the module's figure is raised to what was free then (ADR-0017 decision 7); Ollama retries a failed load once in the same way.
+- **Idle modules** are also ended after the time in the setting `idle_module_minutes`, so that the tool does not hold the card through the hours the creator does something else. SwarmUI frees graphics memory after 10 idle minutes by default and Ollama after 5.
+- **System memory** follows the same rules with psutil's figure of available memory and its own margin. Whether it needs them in practice is checked with the first engine that moves model parts into it (ADR-0017 Follow-ups).
+- **No readable card.** Where NVML is absent or fails, the budget is the declared total of the largest way of running, modules are loaded one at a time, and the status bar says the figures are not available ([ADR-0005](adr/0005-job-scheduling.md) decision 7).
+
+### 4.4 States, cancelling and restarting
+
+| From | To | When |
+|---|---|---|
+| — | waiting | The task is created; or the backend starts and finds it running; or the creator tries it again |
+| waiting | running | The scheduler takes it (section 4.2) |
+| running | finished | Every subtask is finished |
+| running | failed | Its subtasks have all ended and at least one failed; or the failures in a row reached the limit |
+| waiting, running | cancelled | The creator cancels it; or a task it waits for failed or was cancelled; or its project is removed |
+
+A subtask has the same states. A subtask is marked finished in the transaction that records its asset, after the file is in the data folder, so that a restart never finds a finished subtask without its result and never runs one twice. Cancelling a running task sends the module the cancellation and waits for its answer for the module's `longest_step` and a margin before ending its processes (15 section 8).
+
+While the queue is paused (`queue_paused`), running subtasks finish and no subtask is started.
+
+### 4.5 What a progress event holds
+
+One row of `progress_event` reports one of three things, told apart by `kind`:
+
+| `kind` | Sent when | Payload |
+|---|---|---|
+| `task` | A task changes state, or one of its subtasks ends | `state`; the numbers of subtasks `done`, `failed` and `total`; `reason` when it waits for something or was cancelled by the tool |
+| `step` | A module reports progress inside a subtask, at most as often as the interval in 11 | `ordinal` of the subtask; `progress` and `total`, `section` and `sections` as the module sent them (15 section 7) |
+| `log` | A module sends a message, or the installer writes a line | `text` |
+
+The three comparable tools read send the state of the queue and the progress of one step as separate messages in the same way ([ComfyUI](https://docs.comfy.org/development/comfyui-server/comms_messages): `status`, `progress` with `value` and `max`; InvokeAI: `queue_item_status_changed`, `invocation_progress`). The time left is computed by the interface from the task's times and counts, so no event carries it.
+
+Rows of a task are deleted an hour after it ends, and at each start for tasks that ended before: a page that connects later reads the state through `list_tasks`, and only a page that was briefly disconnected needs the rows.
+
+### 4.6 The figures of the computer
+
+- A reading holds the CPU usage, the system memory used and in total, for each graphics card its name, the share of time it was busy and its memory used and in total, and the free space of the disk that holds the data folder, with whether that is under the limit of 11.
+- The backend takes a reading once a second while at least one page follows the event stream and none otherwise, and sends it as the event `resources` ([06](06-api.md) section 6). A reading is not kept.
+- CPU usage is measured between two readings; psutil's first figure after a start is meaningless by its own documentation and is not sent.
+
 ## 5. Integration points
 
 | With | How | Basis |

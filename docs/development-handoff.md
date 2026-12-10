@@ -941,8 +941,28 @@ approved.
   - SPDX identifiers are suggested from a short list in
     `frontend/src/library/spdx.ts`; the package F01 section 4 names is not
     installed.
-- Next bounded task: the design of subsystem 4 (tasks, scheduling and module
-  management), then its code.
+- 2026-12-10, design of subsystem 4 (tasks, scheduling, system resources and
+  the modules page), written without code:
+  - [F02](features/02-tasks-and-system-resources.md) and
+    [F03](features/03-modules.md); [04](04-architecture.md) sections 4.1 to
+    4.6; `task`, `task_dependency`, `subtask` and `progress_event` in 05;
+    [06](06-api.md) section 9.2 and the `resources` event; fixed values and
+    two settings in 11; 07 section 12.
+  - Decided there: tasks with a graphics module run one at a time; the
+    scheduler chooses within the creator's order and changes no place; the
+    margin is 600 MiB; a task is moved with buttons and no library for
+    dragging is added; an installation is a task.
+  - Both checks of 13 step 5 are recorded in section 2.4 of F02 and section
+    2.5 of F03.
+  - Sources were read by a helper through a tool that summarises pages, so
+    source files are cited by function name without line numbers. Not
+    confirmed and to be checked against the installed packages when the code
+    is written: the Python name of NVML's call for the busy share of a card,
+    and psutil's memory call in the installed version.
+- Next bounded task: the code of subsystem 4, backend first (the scheduler
+  with a kind of work for installing a module, the figures of the computer,
+  the operations of 06 section 9.2), then the status bar, `/tasks` and
+  `/settings/modules`.
 
 The sections below predate the restart. The audiobook production request under
 "Current objective" continues with the utilities in `tools/`.

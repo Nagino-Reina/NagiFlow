@@ -167,14 +167,16 @@ The stream lets every open page show progress and changes it did not cause, with
 |---|---|
 | Path | `GET /api/events`, answered as Server-Sent Events |
 | Operation name | `follow_events` |
-| Events | `progress` and `changed` |
+| Events | `progress`, `changed` and `resources` |
 | Keeping the connection open | The server sends a comment line at intervals, as FastAPI's support for Server-Sent Events does |
 | Opening | The server sends a comment line as soon as a connection opens. A proxy on the way, such as the development server's, can hold an answer back until its first bytes, and the browser reports the connection as open only when they arrive: without the line the interface showed the connection as lost for up to the interval above after every reconnection |
 
 **`progress`** reports on long work.
 
 - Its `id` is the identifier of its row in `progress_event`.
-- Its data names the task and, where there is one, the subtask, with the row's payload. What a payload holds is designed with tasks and scheduling.
+- Its data names the task and, where there is one, the subtask, with the row's `kind` and payload: `task`, `step` or `log`, as [04](04-architecture.md) section 4.5 lays out.
+
+**`resources`** carries one reading of the computer's figures, in the form `get_resources` answers (section 9.2), once a second while a page follows the stream. It has no `id` and is not sent again after a reconnection.
 
 **`changed`** reports that an operation changed data.
 
@@ -349,3 +351,59 @@ The backend's own deletion at the end of the period is not an operation. It writ
 | 409 | `project_removed`, `character_removed`, `asset_removed`, `project_not_removed`, `character_not_removed`, `asset_not_removed`, `item_not_removed`, `group_name_taken`, `licence_not_editable`, `action_not_next` |
 | 422 | `model_files_mismatch` |
 | 507 | `insufficient_storage` |
+
+### 9.2 Tasks, system resources and modules
+
+Designed on 2026-12-10; the records are in [05](05-data-model.md), the rules of the scheduler in [04](04-architecture.md) section 4, the screens in [F02](features/02-tasks-and-system-resources.md) and [F03](features/03-modules.md). "Nature" is as in section 9.1. None of these operations is covered by undo: a task is taken back by cancelling it, and what a module holds on this computer is set again.
+
+A task is answered with the fields of its table and these members besides: `project_name`; `module_name`, once a module was chosen; `done`, `failed` and `total`, the numbers of its subtasks; `waits_for`, the reason a waiting task cannot start, or null: `module_not_installed`, `module_needs_setting`, `module_not_usable`, `module_missing`, `other_task`, `queue_paused`.
+
+**Tasks**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_tasks` | `GET /api/tasks` | Query: `project_id`; `state`, repeatable; `page_size`, `page_token` | A page of tasks that were not cleared: the running, then the waiting in their order, then the ended with the latest first | Reads |
+| `get_task` | `GET /api/tasks/{id}` | — | The task. 404 `task_not_found` | Reads |
+| `list_subtasks` | `GET /api/tasks/{id}/subtasks` | Query: `state`, repeatable; `page_size`, `page_token` | A page of subtasks by `ordinal`, each with its state, `segment_id`, `asset_id`, `error` and times | Reads |
+| `cancel_task` | `POST /api/tasks/{id}/cancel` | — | The task. A waiting task is cancelled in the answer; a running one is answered while it stops, and its `progress` event reports the end. 409 `task_ended` | Changes, no undo |
+| `retry_task` | `POST /api/tasks/{id}/retry` | — | The task, waiting again with its failed and cancelled subtasks waiting and its finished ones kept. 409 `task_not_ended` for a waiting or running task; 409 `task_nothing_to_retry` for a finished one | Changes, no undo |
+| `move_task` | `POST /api/tasks/{id}/move` | `to`: `first`, `up` or `down` | The task with its new `position`, marked as placed by the creator. `first` places it before every waiting task; `up` and `down` exchange it with the waiting task next to it and change nothing at an end. 409 `task_not_waiting` | Changes, no undo |
+| `clear_tasks` | `POST /api/tasks/clear` | `ids`, or `ended` set to true for every finished and cancelled task | `cleared`, the number of tasks taken out of the list. Failed tasks are cleared only by `ids`. Nothing a task produced is removed. 409 `task_not_ended` when an identifier names a waiting or running task | Changes, no undo |
+
+Pausing and resuming the queue is `update_settings` with `queue_paused`.
+
+**System resources**
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `get_resources` | `GET /api/resources` | — | One reading (04 section 4.6): `cpu_percent`; `memory` with `used` and `total` in MiB; `graphics_cards`, each with `name`, `busy_percent` and `memory` with `used` and `total` in MiB, or null with `graphics_unavailable`, the reason, when the cards cannot be read; `storage` with `free` in MiB and `low` | Reads |
+
+The interface shows the readings of the `resources` event (section 6); this operation serves a caller without the stream, such as an assistant.
+
+**Modules**
+
+A module is answered with the fields of its table and these members besides: `state`, one of `not_installed`, `installing`, `needs_setting`, `ready`, `loaded`, `working`, `not_usable`, `missing`; `reason` for `needs_setting`, `not_usable` and `missing`; `task_id` while installing or working; the declared `engine`, `licences`, `functions` with their names, `modes`, `models`, `storage` and the schema of `settings`; `measured`, the rows of `module_memory`; and while loaded, `mode`, `graphics_memory` and `idle_since`.
+
+| Operation | Method and path | Inputs | Answer | Nature |
+|---|---|---|---|---|
+| `list_modules` | `GET /api/modules` | — | The newest version of every module, by name | Reads |
+| `get_module` | `GET /api/modules/{id}` | — | The module. 404 `module_not_found` | Reads |
+| `update_module` | `PATCH /api/modules/{id}` | `settings`; `interpreter_path` | The module. 422 with `errors` naming the refused settings (section 5) | Changes, no undo |
+| `install_module` | `POST /api/modules/{id}/install` | `offline`, optional | 201 with the task that builds the environment. 409 `module_installing` when one is waiting or running; 507 `insufficient_storage` when the disk has less room than the declaration states | Changes, no undo; fetches from outside the computer |
+| `stop_module` | `POST /api/modules/{id}/stop` | — | The module, no longer loaded. 409 `module_busy` while it works; 409 `module_not_loaded` | Changes, no undo |
+| `scan_modules` | `POST /api/modules/scan` | — | `found`, the number of modules, and `set_aside`, the number of folders with a problem | Changes, no undo |
+| `list_module_problems` | `GET /api/module-problems` | — | The folders set aside at the last reading, each with `folder` and `reason` | Reads |
+| `get_module_log` | `GET /api/modules/{id}/log` | Query: `lines`, at most 500, 100 when left out | `lines`, the last lines the module wrote to its log | Reads |
+| `list_function_defaults` | `GET /api/function-defaults` | Query: `project_id`, optional | For every function that some installed module provides: `function`, `modules` that provide it, the tool's `default` and, with `project_id`, the project's | Reads |
+| `set_function_default` | `POST /api/function-defaults` | `function`; `module_name`, or null to clear it; `project_id` for a project's default | The function's entry as `list_function_defaults` gives it. 422 when the module does not provide the function | Changes, no undo |
+
+`install_module` is the one operation here that fetches from outside the computer; the interface shows the licences and the size before calling it (FR-7.11), and an assistant's call waits for the creator's confirmation by the rule of [ADR-0007](adr/0007-assistant-interface.md) decision 3.
+
+**Notices.** A change to a task is reported by its `progress` events and sends no `changed` notice. `update_module`, `stop_module`, `scan_modules`, the end of an installation and every change of a module's state send `changed` for `modules`; `set_function_default` sends it for `function-defaults`.
+
+**Codes added**, each with a message in the interface:
+
+| Status | Codes |
+|---|---|
+| 404 | `task_not_found`, `module_not_found` |
+| 409 | `task_ended`, `task_not_ended`, `task_not_waiting`, `task_nothing_to_retry`, `module_installing`, `module_busy`, `module_not_loaded` |

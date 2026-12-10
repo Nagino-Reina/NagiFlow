@@ -263,9 +263,12 @@ From [ADR-0005](adr/0005-job-scheduling.md) and [ADR-0017](adr/0017-graphics-mem
 
 | Table | Fields |
 |---|---|
-| task | `id`; `project_id` (nullable: the task list spans projects, FR-7.6); `operation` that created it; `state`: `waiting`, `running`, `finished`, `cancelled`, `failed`; `position` set by the creator (nullable); `created_at`, `started_at`, `ended_at` |
-| subtask | `id`; `task_id`; `ordinal`; `segment_id` (nullable); `state` as for a task; `asset_id` of its result once the file is written (nullable); `error` of a failed subtask, with the error's `code` and `message` as the module or the backend gave them (JSON, nullable) |
-| progress_event | `id`, an increasing integer that a reconnecting browser sends back; `task_id`; `subtask_id` (nullable); `payload` (JSON); `created_at` |
+| task | `id`; `project_id` (nullable: the task list spans projects, FR-7.6); `operation` that created it; `kind`, the kind of work, which names the routine that runs its subtasks ([04](04-architecture.md) section 4.1); `function`, the module function it needs (nullable: an installation or an output by FFmpeg needs none); `module_id` of the module chosen when it first ran (nullable); `summary` for showing it in a list: what it is about, as for `action` (JSON); `state`: `waiting`, `running`, `finished`, `cancelled`, `failed`; `reason` it was cancelled or stopped by the tool (nullable); `position`, its place in the one order of tasks (04 section 4.2), a number set after the last task when it is created; `placed_by_creator` (Boolean, default false); `passed_over_since`, when the scheduler first took a later task before it (nullable); `cleared_at`, when the creator took it out of the list (nullable); `created_at`, `started_at`, `ended_at` |
+| task_dependency | `task_id`; `depends_on`, a task whose result it waits for (ADR-0017 decision 5); primary key of both |
+| subtask | `id`; `task_id`; `ordinal`; `segment_id` (nullable); `input`, what the routine of the task's kind needs to run it (JSON); `state` as for a task; `attempts`, how often it was started; `asset_id` of its result once the file is written (nullable); `error` of a failed subtask, with the error's `code` and `message` as the module or the backend gave them (JSON, nullable); `started_at`, `ended_at` (nullable) |
+| progress_event | `id`, an increasing integer that a reconnecting browser sends back; `task_id`; `subtask_id` (nullable); `kind`: `task`, `step` or `log`; `payload` (JSON; 04 section 4.5); `created_at`. Rows are deleted an hour after their task ends |
+
+`position` was nullable and set only by the creator until 2026-12-10; a place for every task, with a mark for those the creator moved, lets the list and the scheduler read one order ([F02](features/02-tasks-and-system-resources.md) section 2.2). The settings of a generation are not in `subtask.input` alone: the routine records them with the asset it makes (`generation`), which is what generating again reads.
 
 ### action
 
@@ -306,6 +309,7 @@ erDiagram
     segment ||--o{ segment_mark : ""
     segment ||--o{ segment_dependency : "depends on"
     task ||--o{ subtask : ""
+    task ||--o{ task_dependency : "waits for"
     subtask ||--o| candidate : "produces"
     task ||--o{ progress_event : ""
     project ||--o{ action : ""
