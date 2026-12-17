@@ -62,4 +62,11 @@ def test_every_operation_id_is_the_name_of_its_function() -> None:
         "list_removed_items": ("get", "/api/removed-items"),
         "get_settings": ("get", "/api/settings"),
         "update_settings": ("patch", "/api/settings"),
+        "list_tasks": ("get", "/api/tasks"),
+        "clear_tasks": ("post", "/api/tasks/clear"),
+        "get_task": ("get", "/api/tasks/{id}"),
+        "list_subtasks": ("get", "/api/tasks/{id}/subtasks"),
+        "cancel_task": ("post", "/api/tasks/{id}/cancel"),
+        "retry_task": ("post", "/api/tasks/{id}/retry"),
+        "move_task": ("post", "/api/tasks/{id}/move"),
     }

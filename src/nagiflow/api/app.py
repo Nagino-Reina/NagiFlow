@@ -20,12 +20,14 @@ from nagiflow.api import (
     events,
     groups,
     projects,
+    tasks,
     uploads,
 )
 from nagiflow.api.events import EventSender
 from nagiflow.api.problems import DEFAULT_RESPONSE, install_problems
 from nagiflow.operations.housekeeping import CHECK_EVERY, clear_leftovers, run_checks
 from nagiflow.store.startup import open_store
+from nagiflow.tasks.scheduler import Scheduler
 
 logger = logging.getLogger(__name__)
 
@@ -73,12 +75,14 @@ def create_app(
                         logger.exception("The check of removed content failed")
 
             checks = asyncio.create_task(check_at_intervals())
+            await app.state.scheduler.start(store, sender)
         try:
             yield
         finally:
             if checks is not None:
                 checks.cancel()
             if app.state.store is not None:
+                await app.state.scheduler.stop()
                 app.state.store.close()
                 app.state.store = None
 
@@ -94,6 +98,9 @@ def create_app(
     )
     app.state.event_sender = EventSender()
     app.state.store = None
+    # Its modules, its readings and the routines of the kinds of work are
+    # set on it before the application starts.
+    app.state.scheduler = Scheduler()
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS, www_redirect=False
     )
@@ -108,6 +115,7 @@ def create_app(
         uploads.router,
         assets.router,
         actions.router,
+        tasks.router,
         *more_routers,
     ):
         app.include_router(router)

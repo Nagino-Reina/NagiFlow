@@ -283,6 +283,8 @@ def test_undo_works_after_the_backend_starts_again(app: FastAPI) -> None:
 def test_period_setting_moves_the_date_of_deletion(client: Client) -> None:
     assert client.get("/api/settings").json() == {
         "removal_period_days": 30,
+        "queue_paused": False,
+        "idle_module_minutes": 10,
         "warnings": [],
     }
     project = create(client, "/api/projects", name="A")

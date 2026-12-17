@@ -1,4 +1,4 @@
-"""The tables of projects and assets."""
+"""The tables of projects and assets, of modules and of tasks."""
 
 from collections.abc import Sequence
 from datetime import datetime
@@ -14,6 +14,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
     Uuid,
     false,
     text,
@@ -29,6 +30,8 @@ ASSET_KINDS = ("text", "audio", "image", "video", "model", "other")
 HELD_AS = ("file", "folder", "records")
 SCOPES = ("global", "project", "character")
 ORIGINS = ("screen", "assistant", "backend")
+TASK_STATES = ("waiting", "running", "finished", "cancelled", "failed")
+PROGRESS_KINDS = ("task", "step", "log")
 
 
 def one_of(column: str, values: Sequence[str]) -> CheckConstraint:
@@ -250,4 +253,140 @@ class Action(Base):
     changes: Mapped[Any | None] = mapped_column(JSON(none_as_null=True))
     undone: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     applies_to: Mapped[int | None] = mapped_column(ForeignKey("action.id"))
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+
+
+class Module(Base):
+    __tablename__ = "module"
+    __table_args__ = (UniqueConstraint("name", "version"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid7)
+    name: Mapped[str] = mapped_column(String)
+    version: Mapped[str] = mapped_column(String)
+    folder: Mapped[str] = mapped_column(String)
+    licence_id: Mapped[UUID] = mapped_column(ForeignKey("licence.id"))
+    engine_licence_id: Mapped[UUID | None] = mapped_column(ForeignKey("licence.id"))
+    protocol_version: Mapped[str] = mapped_column(String)
+    declaration_sha256: Mapped[str] = mapped_column(String)
+    interpreter_path: Mapped[str | None] = mapped_column(String)
+    settings: Mapped[Any | None] = mapped_column(JSON(none_as_null=True))
+    environment_built_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+
+
+class ModuleMemory(Base):
+    __tablename__ = "module_memory"
+
+    module_id: Mapped[UUID] = mapped_column(
+        ForeignKey("module.id", ondelete="CASCADE"), primary_key=True
+    )
+    mode: Mapped[str] = mapped_column(String, primary_key=True)
+    graphics_memory: Mapped[int | None] = mapped_column(Integer)
+    system_memory: Mapped[int | None] = mapped_column(Integer)
+    measured_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+
+
+class FunctionDefault(Base):
+    __tablename__ = "function_default"
+    __table_args__ = (
+        UniqueConstraint("function", "project_id"),
+        # A unique constraint takes two rows without a project as different.
+        Index(
+            "ix_function_default_function",
+            "function",
+            unique=True,
+            sqlite_where=text("project_id IS NULL"),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid7)
+    function: Mapped[str] = mapped_column(String)
+    project_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("project.id", ondelete="CASCADE")
+    )
+    module_name: Mapped[str] = mapped_column(String)
+
+
+class Task(Base):
+    __tablename__ = "task"
+    __table_args__ = (
+        one_of("state", TASK_STATES),
+        Index("ix_task_state_position", "state", "position"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid7)
+    project_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("project.id", ondelete="CASCADE"), index=True
+    )
+    operation: Mapped[str] = mapped_column(String)
+    kind: Mapped[str] = mapped_column(String)
+    function: Mapped[str | None] = mapped_column(String)
+    module_id: Mapped[UUID | None] = mapped_column(ForeignKey("module.id"))
+    summary: Mapped[Any] = mapped_column(JSON)
+    state: Mapped[str] = mapped_column(String, default="waiting")
+    reason: Mapped[str | None] = mapped_column(String)
+    position: Mapped[int] = mapped_column(Integer)
+    placed_by_creator: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=false()
+    )
+    passed_over_since: Mapped[datetime | None] = mapped_column(UtcDateTime)
+    cleared_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)
+    started_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+    ended_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+
+
+class TaskDependency(Base):
+    __tablename__ = "task_dependency"
+    __table_args__ = (CheckConstraint("task_id <> depends_on", name="not_on_itself"),)
+
+    task_id: Mapped[UUID] = mapped_column(
+        ForeignKey("task.id", ondelete="CASCADE"), primary_key=True
+    )
+    depends_on: Mapped[UUID] = mapped_column(
+        ForeignKey("task.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+
+
+class Subtask(Base):
+    __tablename__ = "subtask"
+    __table_args__ = (
+        one_of("state", TASK_STATES),
+        UniqueConstraint("task_id", "ordinal"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid7)
+    task_id: Mapped[UUID] = mapped_column(ForeignKey("task.id", ondelete="CASCADE"))
+    ordinal: Mapped[int] = mapped_column(Integer)
+    # The table of segments comes with speech generation, and the foreign
+    # key with it.
+    segment_id: Mapped[UUID | None] = mapped_column(Uuid)
+    input: Mapped[Any] = mapped_column(JSON)
+    state: Mapped[str] = mapped_column(String, default="waiting")
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    asset_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("asset.id", ondelete="SET NULL"), index=True
+    )
+    error: Mapped[Any | None] = mapped_column(JSON(none_as_null=True))
+    started_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+    ended_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+
+
+class ProgressEvent(Base):
+    __tablename__ = "progress_event"
+    __table_args__ = (
+        one_of("kind", PROGRESS_KINDS),
+        # A browser that reconnects sends an identifier back, which must not
+        # have been given again to a later row after its own was deleted.
+        {"sqlite_autoincrement": True},
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    task_id: Mapped[UUID] = mapped_column(
+        ForeignKey("task.id", ondelete="CASCADE"), index=True
+    )
+    subtask_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("subtask.id", ondelete="CASCADE")
+    )
+    kind: Mapped[str] = mapped_column(String)
+    payload: Mapped[Any] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=now)

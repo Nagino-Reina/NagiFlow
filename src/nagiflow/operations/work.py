@@ -9,7 +9,7 @@ from uuid import UUID
 from sqlalchemy.orm import Session
 
 from nagiflow.store.startup import Store
-from nagiflow.store.tables import Action
+from nagiflow.store.tables import Action, ProgressEvent
 
 NAMED_IN_SUMMARY = 3
 
@@ -18,6 +18,18 @@ class Notices(Protocol):
     def send_changed(
         self, operation: str, resource: str, id: str | None = None
     ) -> None: ...
+
+    def send_progress(self, id: int, data: dict[str, Any]) -> None: ...
+
+
+def progress_data(event: ProgressEvent) -> dict[str, Any]:
+    """What a progress event carries to the browser."""
+    return {
+        "task_id": str(event.task_id),
+        "subtask_id": None if event.subtask_id is None else str(event.subtask_id),
+        "kind": event.kind,
+        "payload": event.payload,
+    }
 
 
 def summarise(resource: str, records: Sequence[tuple[UUID, str]]) -> dict[str, Any]:
@@ -39,6 +51,24 @@ class Change:
         self.operation = operation
         self.origin = origin
         self._changed: dict[str, set[str | None]] = {}
+        self._progress: list[ProgressEvent] = []
+
+    def progress(
+        self,
+        task_id: UUID,
+        kind: str,
+        payload: dict[str, Any],
+        subtask_id: UUID | None = None,
+    ) -> None:
+        """Writes a progress event, which is sent once the change is kept."""
+        event = ProgressEvent(
+            task_id=task_id, subtask_id=subtask_id, kind=kind, payload=payload
+        )
+        self.session.add(event)
+        self._progress.append(event)
+
+    def progress_events(self) -> list[tuple[int, dict[str, Any]]]:
+        return [(event.id, progress_data(event)) for event in self._progress]
 
     def notify(self, resource: str, id: UUID | None = None) -> None:
         self._changed.setdefault(resource, set()).add(None if id is None else str(id))
@@ -101,10 +131,17 @@ class Work:
             change = Change(self.session, operation, self.origin)
             try:
                 yield change
+                self.session.flush()
+                progress = change.progress_events()
                 self.session.commit()
             except BaseException:
                 self.session.rollback()
                 raise
+            # Sent before the next writer can commit, so that the events
+            # leave in the order of their identifiers.
+            if self._notices is not None:
+                for id, data in progress:
+                    self._notices.send_progress(id, data)
         if self._notices is not None:
             for resource, id in change.notices():
                 self._notices.send_changed(operation, resource, id)

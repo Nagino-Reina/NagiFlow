@@ -6,6 +6,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Query
 
+from nagiflow.api.tasks import Scheduling
 from nagiflow.api.working import Working
 from nagiflow.operations import actions as ops
 from nagiflow.operations import removed, settings
@@ -60,6 +61,11 @@ def get_settings(work: Working) -> settings.Settings:
 
 
 @router.patch("/api/settings", openapi_extra=CHANGES)
-def update_settings(work: Working, body: settings.SettingsUpdate) -> settings.Settings:
+def update_settings(
+    work: Working, scheduler: Scheduling, body: settings.SettingsUpdate
+) -> settings.Settings:
     with work.change("update_settings") as change:
-        return settings.update_settings(change, work.store, body)
+        changed = settings.update_settings(change, work.store, body)
+    # The queue may have been paused or resumed.
+    scheduler.wake()
+    return changed
