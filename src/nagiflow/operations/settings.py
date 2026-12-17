@@ -10,16 +10,25 @@ from nagiflow.operations.work import Change
 from nagiflow.store import tables
 from nagiflow.store.startup import Store
 
-DEFAULTS: dict[str, Any] = {"removal_period_days": 30}
+DEFAULTS: dict[str, Any] = {
+    "removal_period_days": 30,
+    "queue_paused": False,
+    "idle_module_minutes": 10,
+}
 
 
 class Settings(BaseModel):
     removal_period_days: int | None
+    queue_paused: bool
+    idle_module_minutes: int | None
     warnings: list[str]
 
 
 class SettingsUpdate(BaseModel):
     removal_period_days: Annotated[int, Field(ge=1)] | None = None
+    # Left out it keeps its value; it cannot be cleared.
+    queue_paused: bool = Field(default=None)  # type: ignore[assignment]
+    idle_module_minutes: Annotated[int, Field(ge=1)] | None = None
 
 
 def read_setting(session: Session, key: str) -> Any:
@@ -30,6 +39,15 @@ def read_setting(session: Session, key: str) -> Any:
 def removal_period(session: Session) -> timedelta | None:
     days = read_setting(session, "removal_period_days")
     return None if days is None else timedelta(days=days)
+
+
+def queue_paused(session: Session) -> bool:
+    return bool(read_setting(session, "queue_paused"))
+
+
+def idle_module_period(session: Session) -> timedelta | None:
+    minutes = read_setting(session, "idle_module_minutes")
+    return None if minutes is None else timedelta(minutes=minutes)
 
 
 def deletes_at(
@@ -43,6 +61,8 @@ def deletes_at(
 def get_settings(session: Session, store: Store) -> Settings:
     return Settings(
         removal_period_days=read_setting(session, "removal_period_days"),
+        queue_paused=read_setting(session, "queue_paused"),
+        idle_module_minutes=read_setting(session, "idle_module_minutes"),
         warnings=list(store.warnings),
     )
 

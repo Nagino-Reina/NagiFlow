@@ -86,10 +86,11 @@ def test_migrations_build_the_tables_the_code_declares(tmp_path: Path) -> None:
     assert set(built) == set(Base.metadata.tables)
     assert built == schema(declared)
     # Every constraint has a name, which a later migration needs to drop it.
-    # The key of `action` is the exception: SQLite takes AUTOINCREMENT only
-    # in the definition of the column, where a key has no name.
+    # The keys of `action` and `progress_event` are the exception: SQLite
+    # takes AUTOINCREMENT only in the definition of the column, where a key
+    # has no name.
     for name, table in built.items():
-        assert table["primary_key"]["name"] or name == "action"
+        assert table["primary_key"]["name"] or name in ("action", "progress_event")
         assert all(key[0] for key in table["foreign_keys"])
         assert all(check[0] for check in table["checks"])
         assert all(unique[0] for unique in table["unique"])
